@@ -1,0 +1,20 @@
+{
+  "runs": [
+    "20261130-201758-engine-arabizi-llama3.2-1b-v5-dev",
+    "20261130-202201-engine-arabizi-llama3.2-1b-v5-dev-others"
+  ],
+  "wrong_words": 266,
+  "by_class": {
+    "fallback": 0,
+    "rare reference spelling": 7,
+    "spelling variant": 5,
+    "model: one letter": 141,
+    "model: different word": 113
+  },
+  "by_consequence": {
+    "check the meaning": 141,
+    "meaning changed": 113,
+    "spelling only": 5,
+    "check the reference": 7
+  }
+}

@@ -452,6 +452,44 @@ that line up (8,321 words, 495 wrong):
 - **What the rest needs.** The ↑ list already starts on the least sure word and fixes most wrong words with one pick
   (README); the words no flag finds are mostly the model being confidently wrong about a rare word, which only more
   data from new writers fixes (report section 10).
+## Error analysis: every wrong word, by cause and consequence (30 Nov 2026)
+
+`python -m arabizi_eval.error_analysis` lists every wrong word of v5 on both dev sets (10 s deadline; the 260
+messages whose words line up with the reference, 266 wrong words of 2,380) with a suggested class from the records:
+
+| Suggested class | Wrong words | How it is suggested |
+|---|---|---|
+| Model: a different word | 113 | More than one letter from every accepted reference |
+| Model: one letter off | 141 | One letter from the reference, once spelling choices are folded away |
+| Spelling variant | 5 | The same word once ة/ه, ى/ي, hamza forms and doubled letters are folded |
+| Rare reference spelling | 7 | The reference's word is (almost) never in the training sentences, the model's is common |
+| Fallback (pipeline) | 0 | The model's answer was not used |
+
+Reading the suggestions shows why a person must label them. Most "rare reference spelling" rows are model
+mistakes that change the meaning: تحطو for تحطوه drops "it", بموت for بيموت says "I die" for "he dies". In
+Arabic one letter is often a pronoun, a person or a different word (ل "to" against لا "no"). One is a real reference
+fault: `profilo` typed, `profile` in the reference, which corrected the writer's English. The labelled sheet is
+`eval/results/20261130-205252-error-analysis/errors.csv` (`label` column: model: meaning changed, model: spelling
+only, reference wrong, both acceptable, pipeline); `--labelled` counts it. *The final counts by cause and
+consequence go here once the sheet is labelled.*
+
+## Accuracy differs by writer group more than the intervals say (30 Nov 2026)
+
+The intervals in this file resample sentences as if each were independent. Sentences by one writer are not: they
+share habits. The held-out sets do not record who wrote each sentence (the frozen sets are one writer, the others sets
+are labelled only "friends-and-family"), so an interval over writers cannot be computed. The real chats record three
+writer groups, and v5 (10 s deadline) differs between them by more than the pooled interval:
+
+| Writer group (real chats) | Messages | Word accuracy [95%] | Exactly right |
+|---|---|---|---|
+| SenZi (public Lebanese comments, many writers) | 1,378 | 0.930 [0.924, 0.937] | 72.0% |
+| WhatsApp writer 2 | 228 | 0.896 [0.876, 0.914] | 61.0% |
+| WhatsApp writer 1 | 36 | 0.926 [0.884, 0.961] | 63.9% |
+| All, sentence bootstrap | 1,642 | 0.925 [0.919, 0.932] | 70.3% |
+
+The groups span 0.034, about six times the pooled interval's half-width. So a new writer should expect roughly
+0.89 to 0.93, not 0.919 to 0.932. Recording a writer id on each held-out sentence would allow a proper interval over
+writers; with three groups, a bootstrap over them would mean little.
 
 ## Reproducing a baseline from a fresh clone (11 Nov 2026)
 
