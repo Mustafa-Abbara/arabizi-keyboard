@@ -117,6 +117,25 @@ func mixedTokensAreSplit(input: String, answer: String, repaired: String, count:
     #expect(reason == "repaired: \(count) token(s)")
 }
 
+/// Found from a trace (docs/OBSERVABILITY.md, "A fault found from a trace"): dev hw-0019 fell back to the rules
+/// because the model wrote `régime` for the typed `regime`, and the repair looked for `rgime`.
+@Test(arguments: [
+    ("3amte 3emle regime mn 3 snen", "عمتي عاملة régime من ⟦0⟧ سنين", "عمتي عاملة regime من 3 سنين"),
+    ("Cafe hala2?", "Café هلق؟", "Cafe هلق؟"),  // the typed capital is kept
+])
+func anInputWordWrittenWithAccentsGetsItsTypedSpellingBack(input: String, answer: String, repaired: String) throws {
+    let model = ScriptedModel { _ in finished(answer) }
+    let (response, reason) = try engine(model).convertExplained(request(input))
+    #expect(response.outcome == .model && response.text == repaired)
+    #expect(reason == "repaired: 1 token(s)")
+}
+
+@Test func anAccentedWordThatWasNotTypedStillGivesTheRules() throws {
+    let model = ScriptedModel { _ in finished("كيفك café") }
+    let response = try engine(model).convert(request("kifak"))
+    #expect(response.outcome == .fallbackCheckFailed && response.text == rules.convert("kifak"))
+}
+
 @Test func aMisreadArabiziWordLeftInLatinIsConvertedByTheRules() throws {
     // `3a` + `jen` looks like a prefix glued to an English word, but `jen` is short and not kept in Latin.
     let model = ScriptedModel { _ in finished("اللت و Jen") }

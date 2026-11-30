@@ -355,6 +355,14 @@ public final class Engine: @unchecked Sendable {  // immutable after init; the g
                 output.append(word)
                 continue
             }
+            // An input word the model wrote with accents (`régime` for `regime`): put back the word as it was typed.
+            let unaccented = withoutAccents(core).lowercased()
+            if unaccented != core.lowercased(),
+               let typed = inputTokens.map({ Self.core(of: $0).core }).first(where: { $0.lowercased() == unaccented }) {
+                output.append(lead + typed + trail)
+                repaired += 1
+                continue
+            }
             let latin = String(String.UnicodeScalarView(core.unicodeScalars.filter { $0.isASCII })).lowercased()
             if let match = core.wholeMatch(of: /(\p{Arabic}+)([A-Za-z][A-Za-z0-9'-]*)/),
                OutputChecks.isInputWord(String(match.2), allowed, keptLatin: kept) {
@@ -374,6 +382,12 @@ public final class Engine: @unchecked Sendable {  // immutable after init; the g
             repaired += 1
         }
         return repaired > 0 ? (output.joined(separator: " "), repaired) : nil
+    }
+
+    /// The word without accents or other combining marks (`régime` → `regime`).
+    static func withoutAccents(_ word: String) -> String {
+        String(String.UnicodeScalarView(word.decomposedStringWithCanonicalMapping.unicodeScalars
+            .filter { $0.properties.generalCategory != .nonspacingMark }))
     }
 
     private static func isLatinLetter(_ scalar: Unicode.Scalar) -> Bool {
