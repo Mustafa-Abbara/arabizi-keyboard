@@ -1,267 +1,267 @@
-﻿id,typed,predicted,reference,class,consequence,training_count_predicted,training_count_reference,label
-hw-0003,,نعيمان,نعيما,model: one letter,check the meaning,0,0,
-hw-0003,,الحلقة,الحلاقة,model: one letter,check the meaning,105,3,
-hw-0009,,الشلة,الshaleh,model: different word,meaning changed,26,7769,
-hw-0009,,بلبلة,بالليلة,model: different word,meaning changed,0,0,
-hw-0009,,ع,على,model: different word,meaning changed,2506,272,
-hw-0023,,عمل,عامل,model: one letter,check the meaning,493,237,
-hw-0029,,فيها,فيي,model: different word,meaning changed,489,1157,
-hw-0033,,حفرة,حافرة,model: one letter,check the meaning,5,0,
-hw-0033,,وتركتي,وتاركتها,model: different word,meaning changed,0,0,
-hw-0033,,جربة,جرافة,model: different word,meaning changed,0,1,
-hw-0046,,بتجديلي,بتجددلي,model: one letter,check the meaning,0,0,
-hw-0046,,قصير,عصير,model: one letter,check the meaning,29,29,
-hw-0049,,التلح,التصليح,model: different word,meaning changed,0,11,
-hw-0887,kare2,طريق,قارئ,model: different word,meaning changed,68,1,
-hw-0170,eh,ايه,اي,model: one letter,check the meaning,1181,173,
-hw-0268,tshfle,تشوفلي,تشفلي,model: one letter,check the meaning,0,0,
-hw-0268,3nkon,عنكن,عندكن,model: one letter,check the meaning,16,107,
-hw-1874,,المنحنيص,المناحة,model: different word,meaning changed,0,0,
-hw-1874,,بتكتب,بتكتسب,model: one letter,check the meaning,5,0,
-hw-0899,,تحضر,تحضير,model: one letter,check the meaning,25,2,
-hw-0899,,ادرس,دروس,model: different word,meaning changed,94,0,
-hw-1774,tt5wz2o,تتخزقو,تتخوزقو,model: one letter,check the meaning,0,0,
-hw-1251,Eh,ايه,اي,model: one letter,check the meaning,1181,173,
-hw-1439,kawnak,كنك,كونك,model: one letter,check the meaning,0,0,
-hw-1439,ha,رح,ها,model: different word,meaning changed,3160,16,
-hw-0944,y7jjr,يحرج,يحجر,model: different word,meaning changed,0,0,
-hw-1028,karrer,كرر,قرر,model: one letter,check the meaning,0,11,
-hw-1426,,منحرا,منحررا,spelling variant,spelling only,0,0,
-hw-0954,,اوصل,يوصل,model: one letter,check the meaning,27,207,
-hw-0232,nzro,نزرو,نظرو,model: one letter,check the meaning,0,2,
-hw-0444,,زابطة,ظابطة,model: one letter,check the meaning,17,2,
-hw-0444,,تحتتن,تحطن,model: one letter,check the meaning,0,9,
-hw-0468,,للعادم,للقديم,model: different word,meaning changed,0,4,
-hw-0503,,قلي,يلي,model: one letter,check the meaning,227,783,
-hw-0503,,وامن,وآمن,spelling variant,spelling only,2,0,
-hw-0503,,ببلا,باللي,model: different word,meaning changed,0,2,
-hw-0753,jem3a,الجمعة,الجامعة,model: one letter,check the meaning,155,180,
-hw-0839,ela,الا,الها,model: one letter,check the meaning,246,45,
-hw-1069,,فاق,فيق,model: one letter,check the meaning,3,15,
-hw-1069,,بلاحق,بلحق,model: one letter,check the meaning,0,2,
-hw-1093,het,حط,هات,model: different word,meaning changed,259,2,
-hw-1488,,سقلي,سالني,model: different word,meaning changed,0,26,
-hw-1641,,نايتك,نيتك,model: one letter,check the meaning,0,0,
-hw-1658,te3eto,تعطو,تعيتو,model: different word,meaning changed,1,0,
-hw-1728,beka,بكي,بكى,spelling variant,spelling only,6,2,
-hw-1795,d2r,دقر,دار,model: one letter,check the meaning,0,3,
-hw-1845,,لك,ليك,model: one letter,check the meaning,395,18,
-hw-1849,waraye,وراية,ورايي,model: one letter,check the meaning,0,0,
-hw-7033,,فاضي,فادي,model: one letter,check the meaning,125,18,
-hw-7033,,بدلني,بضلني,model: one letter,check the meaning,0,1,
-hw-7033,,تيرا,طايرة,model: different word,meaning changed,0,1,
-hw-7033,,لمطرح,ل,model: different word,meaning changed,2,308,
-hw-7033,,لالحق,الحق,model: one letter,check the meaning,5,131,
-hw-7034,,تيور,طيور,model: one letter,check the meaning,0,1,
-hw-7034,,وبتحب,وبحب,model: one letter,check the meaning,3,7,
-hw-7034,,نطزعت,انتزعت,model: different word,meaning changed,0,0,
-hw-7036,,محبة,محبي,model: one letter,check the meaning,2,0,
-hw-7036,,عيسا,عيسى,model: one letter,check the meaning,0,0,
-hw-7036,,ولجد,ولجاد,model: one letter,check the meaning,0,0,
-hw-7049,,تقيت,توقيت,model: one letter,check the meaning,0,1,
-hw-7049,,تحطو,تحطوه,rare reference spelling,check the reference,26,1,
-hw-7049,,بعض,بعد,model: one letter,check the meaning,561,2907,
-hw-7049,,بلطلع,بالتالي,model: different word,meaning changed,0,0,
-hw-7049,,بروجرمة,program,model: different word,meaning changed,0,0,
-hw-7054,,احسنو,احساسو,model: different word,meaning changed,0,0,
-hw-7057,,بذكرني,بيذكرني,model: one letter,check the meaning,1,5,
-hw-7057,,حضرو,احضرو,model: one letter,check the meaning,21,34,
-hw-7057,,بموت,بيموت,rare reference spelling,check the reference,15,1,
-hw-7064,,ناسب,نصب,model: different word,meaning changed,0,2,
-hw-7071,,بخليج,بالخليج,model: different word,meaning changed,0,9,
-hw-7071,,شي,الشي,model: different word,meaning changed,5758,200,
-hw-7073,,بتترجم,بيترجم,model: one letter,check the meaning,0,1,
-hw-7077,,عميغو,amigoo,model: different word,meaning changed,0,0,
-hw-7077,,كشفة😂😂😂,كاشة😂😂😂,model: different word,meaning changed,0,0,
-hw-7078,,صرلون,صرلن,model: one letter,check the meaning,1,9,
-hw-7078,,ظبطوها,زبطوها,model: one letter,check the meaning,2,0,
-hw-7079,,لاا,لاه,model: one letter,check the meaning,8,12,
-hw-7079,,لح,لاه,model: different word,meaning changed,1,12,
-hw-7079,,لاا,لاه,model: one letter,check the meaning,8,12,
-hw-7079,,فيكترك,فكرك,model: different word,meaning changed,0,6,
-hw-7082,,بضيت,بداية,model: different word,meaning changed,0,5,
-hw-7082,,عم,عام,model: one letter,check the meaning,8804,31,
-hw-7084,,محلاظة,ملاحظة,model: different word,meaning changed,0,1,
-hw-7084,,شغلي,شغلة,model: one letter,check the meaning,25,107,
-hw-7084,,فاتت,فتت,model: one letter,check the meaning,24,22,
-hw-7084,,عال,ع,model: different word,meaning changed,1787,2506,
-hw-7084,,profilo,profile,spelling variant,spelling only,0,0,
-hw-7084,,للزلمة,الزلمة,model: one letter,check the meaning,8,57,
-hw-7084,,عملتو,عاملتلو,model: different word,meaning changed,59,0,
-hw-7084,,قد,add,model: different word,meaning changed,106,0,
-hw-7088,,ليش,لشو,model: different word,meaning changed,458,11,
-hw-7088,,يشوفو,يخافو,model: different word,meaning changed,47,2,
-hw-7091,,بقرر,بيقرر,model: one letter,check the meaning,2,2,
-hw-7091,,لو,هوي,model: different word,meaning changed,208,585,
-hw-7091,,عامل,عمل,model: one letter,check the meaning,237,493,
-hw-7093,,لبنان,liban,model: different word,meaning changed,74,0,
-hw-7093,,مسجلي,مسجلة,model: one letter,check the meaning,0,0,
-hw-7093,,احرف,حروف,model: different word,meaning changed,0,0,
-hw-7094,,بحلا,بحالا,model: one letter,check the meaning,0,3,
-hw-7098,skito,سكتو,اسكتو,model: one letter,check the meaning,9,1,
-hw-7101,,وفتت,وفاتت,model: one letter,check the meaning,3,2,
-hw-7106,,تنتسلى,ت,model: different word,meaning changed,0,50,
-hw-7106,,وانتسكف,نتسلى,model: different word,meaning changed,0,5,
-hw-7106,,مشمش,ونتثقف,model: different word,meaning changed,3,0,
-hw-7106,,ضروري,مش,model: different word,meaning changed,108,4517,
-hw-7106,,نحضر,ضروري,model: different word,meaning changed,49,108,
-hw-7106,,شي,نحضر,model: different word,meaning changed,5758,49,
-hw-7106,,ما,شي,model: different word,meaning changed,20543,5758,
-hw-7106,,من,ما,model: one letter,check the meaning,7336,20543,
-hw-7106,,حبو,منحبو,model: different word,meaning changed,15,2,
-hw-7108,,فشريتي,فشرتي,model: one letter,check the meaning,0,0,
-hw-7111,hata,حتى,حاطة,model: different word,meaning changed,276,15,
-hw-7111,khdouda,خدودة,خدودا,model: one letter,check the meaning,0,0,
-hw-7125,cynthia,cynthia,سينتيا,model: different word,meaning changed,0,0,
-hw-7125,kahia,kahia,كحيا,model: different word,meaning changed,0,0,
-hw-7131,,عاملة,عملي,model: different word,meaning changed,87,17,
-hw-7131,,عاملة,عملت,model: different word,meaning changed,87,518,
-hw-7131,,لجد,لجاد,model: one letter,check the meaning,0,1,
-hw-7133,bi2ello,بيقلو,يقلو,model: one letter,check the meaning,3,13,
-hw-7134,wrj3a,ورجعا,وراجعة,model: different word,meaning changed,2,4,
-hw-7134,dekene,دكانة,الدكانة,model: different word,meaning changed,10,44,
-hw-7134,lkaleb,الكلاب,الكلب,model: one letter,check the meaning,12,104,
-hw-7134,waray,وري,ورايي,model: one letter,check the meaning,0,0,
-hw-7135,,ركبة,رقابة,model: different word,meaning changed,0,2,
-hw-7135,,صايرن,صايرين,model: one letter,check the meaning,0,4,
-hw-7135,,بيزودوها,بيزيدوها,model: one letter,check the meaning,0,0,
-hw-7135,,بالناسب,بالنصب,model: different word,meaning changed,0,0,
-hw-7146,,بوب,bob,model: different word,meaning changed,0,0,
-hw-7149,,شادان,شادن,model: one letter,check the meaning,0,0,
-hw-7154,,خايفن,خايف,model: one letter,check the meaning,3,34,
-hw-7158,7abeb,حابب,حبيبي,model: different word,meaning changed,17,167,
-hw-7158,koura,كورة,قرى,model: different word,meaning changed,1,0,
-hw-7158,bejnoub,بجنوب,بالجنوب,model: different word,meaning changed,0,16,
-hw-7164,katar,كتر,قطر,model: different word,meaning changed,48,1,
-hw-7169,,فخفا,فخفخة,model: different word,meaning changed,0,0,
-hw-7180,,داخيل,دخيل,model: one letter,check the meaning,0,2,
-hw-7181,,بتصرقو,بتقصرو,model: different word,meaning changed,0,0,
-hw-7181,,بيكل,بكل,model: one letter,check the meaning,0,110,
-hw-7181,,بالكعق👍,بالقاع👍,model: different word,meaning changed,0,0,
-hw-7190,,نوحة,nouha,model: different word,meaning changed,0,0,
-hw-7190,,بالغيط,belghith,model: different word,meaning changed,0,0,
-hw-7192,,دراما,drama,model: different word,meaning changed,3,0,
-hw-7192,,دغري,ضغري,model: one letter,check the meaning,105,9,
-hw-7192,,ومالح😒,وملح😒,model: one letter,check the meaning,0,4,
-hw-7194,,حالكنا,هلكونا,model: different word,meaning changed,0,0,
-hw-7195,,محا,مها,model: one letter,check the meaning,0,0,
-hw-7195,,سلما,سلمى,model: one letter,check the meaning,1,0,
-hw-7195,,وسغيري,وزغيرة,model: different word,meaning changed,0,7,
-hw-7195,,بحضرك,نحضرك,model: one letter,check the meaning,2,8,
-hw-7206,,نكاتة,نكات,model: one letter,check the meaning,0,5,
-hw-7214,,مزبوط,مظبوط,model: one letter,check the meaning,42,54,
-hw-7216,awwason,اوسن,قوسن,model: one letter,check the meaning,0,0,
-hw-7218,,الانحطات,الانحطاط,model: one letter,check the meaning,0,0,
-hw-7220,,بغنى,بغنيا,model: one letter,check the meaning,0,0,
-hw-7221,,وخففت,وخفيفة,model: different word,meaning changed,0,4,
-hw-7221,,مو,مش,model: one letter,check the meaning,0,4517,
-hw-7221,,مرطب,مرتب,model: one letter,check the meaning,2,36,
-hw-7221,,حد,هيدا,model: different word,meaning changed,387,1252,
-hw-7224,wazefe😂,وظفي😂,وظيفة😂,model: different word,meaning changed,0,7,
-hw-7235,,ايييه,ايه,spelling variant,spelling only,13,1181,
-hw-7235,,نشوفا,نشوفها,model: one letter,check the meaning,4,5,
-hw-7236,,يصورو,يصوروه,rare reference spelling,check the reference,14,1,
-hw-7247,,مشي,ماشي,model: one letter,check the meaning,64,196,
-hw-7253,,اقري,اقرا,model: one letter,check the meaning,1,50,
-hw-7254,add,قد,add,model: different word,meaning changed,106,0,
-hw-7256,bdal,بدل,بضل,model: one letter,check the meaning,42,3,
-hw-7257,,تعملي,تعمليلي,model: different word,meaning changed,69,3,
-hw-7257,,اعمول,اعمل,model: one letter,check the meaning,11,434,
-hw-7262,,ليك,ليكو,model: one letter,check the meaning,18,5,
-hw-7262,,خفيفو,خففو,model: different word,meaning changed,0,3,
-hw-7262,,لط,اللت,model: different word,meaning changed,0,0,
-hw-7262,,والعجين,والعجن,model: one letter,check the meaning,3,0,
-hw-7262,,بيحك,بهيك,model: different word,meaning changed,0,38,
-hw-7268,jad,جاد,جد,model: one letter,check the meaning,54,43,
-hw-7270,,تتومح,تتوحم,model: different word,meaning changed,0,0,
-hw-7274,etnaba2,اتنبق,اتنبا,model: one letter,check the meaning,0,0,
-hw-7280,mnitshakaro,منتشكرو,منتشكرن,model: one letter,check the meaning,0,0,
-hw-7282,,تنكشي,تتناقشي,model: different word,meaning changed,0,0,
-hw-7287,,بقش,بقيش,model: one letter,check the meaning,0,0,
-hw-7287,,هول,هوا,model: one letter,check the meaning,50,36,
-hw-7287,,شرب,شارب,model: one letter,check the meaning,8,0,
-hw-7288,l,ال,l,model: different word,meaning changed,7769,0,
-hw-7288,aime,ايمي,aime,model: different word,meaning changed,0,0,
-hw-7291,,بالتمتيل,بالتمثيل,model: one letter,check the meaning,0,2,
-hw-7293,,الساعة,للساعة,model: one letter,check the meaning,196,15,
-hw-7297,,اغاني,اغانيه,rare reference spelling,check the reference,22,1,
-hw-7307,,بروجرمة,programme,model: different word,meaning changed,0,0,
-hw-7312,,بكل,بكامل,model: different word,meaning changed,110,2,
-hw-7317,habe,حبة,حابة,model: one letter,check the meaning,17,6,
-hw-7317,le,يلي,ليه,model: different word,meaning changed,783,512,
-hw-7317,be,ب,be,rare reference spelling,check the reference,310,0,
-hw-7318,3alya,عليي,عليها,model: different word,meaning changed,281,186,
-hw-7320,hadan,حدا,حدن,model: one letter,check the meaning,4492,85,
-hw-7320,nomet,نومت,نمرة,model: different word,meaning changed,0,3,
-hw-7320,telefonhon,تلفونين,تلفونن,model: different word,meaning changed,0,0,
-hw-7320,bsa3dhoun,بساعدهن,بساعدن,model: one letter,check the meaning,0,2,
-hw-7326,7azk,حزك,حظك,model: one letter,check the meaning,0,2,
-hw-7329,,بالصرامة,بالصرامي,model: one letter,check the meaning,0,0,
-hw-7329,,ننشرح,ننشحط,model: different word,meaning changed,0,0,
-hw-7331,,بكفي,بيكفي,model: one letter,check the meaning,11,43,
-hw-7331,,لان,لانو,model: one letter,check the meaning,550,1662,
-hw-7331,,عين,عن,model: one letter,check the meaning,24,1388,
-hw-7331,,كان,كانا,model: one letter,check the meaning,1683,6,
-hw-7339,,بالروس,بالروسي,model: one letter,check the meaning,0,0,
-hw-7339,,ليه,leh,model: different word,meaning changed,512,0,
-hw-7346,,حكي,هاكي,model: different word,meaning changed,167,0,
-hw-7346,,اشتركوه,اشتركو,model: one letter,check the meaning,0,0,
-hw-7346,,بيبلش,ببلاش,model: different word,meaning changed,21,14,
-hw-7350,,ولعانة,والعة,model: different word,meaning changed,1,1,
-hw-7350,,صري,صار,model: different word,meaning changed,0,1094,
-hw-7358,,هيديك,هيداك,model: one letter,check the meaning,21,7,
-hw-7362,,بيتلاقى,بيتلقط,model: different word,meaning changed,0,0,
-hw-7369,,تهدية,تهددي,model: one letter,check the meaning,0,0,
-hw-7374,,بالزلقطة,بالزلقا,model: different word,meaning changed,0,1,
-hw-7377,li,اللي,يلي,model: one letter,check the meaning,1025,783,
-hw-7389,,دوريك,دورك,model: one letter,check the meaning,0,1,
-hw-7390,madboubin,مدبوبين,مضبوبين,model: one letter,check the meaning,0,0,
-hw-7390,madboub,مدبوب,مضبوب,model: one letter,check the meaning,0,0,
-hw-7396,,رجعي,ارجعي,model: one letter,check the meaning,0,7,
-hw-7397,,وتهجمو,وتهاجمو,model: one letter,check the meaning,0,0,
-hw-7401,,طلبنا,طالبنا,rare reference spelling,check the reference,37,0,
-hw-7401,,يكوني,يكون,model: one letter,check the meaning,0,362,
-hw-7402,,نايمة,نقمة,model: different word,meaning changed,33,0,
-hw-7413,,الا,الها,model: one letter,check the meaning,246,45,
-hw-7413,,هالعادات,هالعادة,model: different word,meaning changed,0,2,
-hw-7416,moustawi,مستوي,مستواه,model: different word,meaning changed,3,2,
-hw-7424,3etlenin,عطيلين,عاتلين,model: different word,meaning changed,0,0,
-hw-7427,3ayle,عيلة,العيلة,model: different word,meaning changed,28,396,
-hw-7429,zetoun,زيتون,ذاتن,model: different word,meaning changed,19,2,
-hw-7429,zelmoun,زلمون,زلمن,model: one letter,check the meaning,0,0,
-hw-7432,,والاحدث,والاحداث,model: one letter,check the meaning,0,0,
-hw-7432,,شايفو,شايف,model: one letter,check the meaning,8,72,
-hw-7432,,مرا,مرة,model: one letter,check the meaning,6,745,
-hw-7432,,مريينا,مريانا,model: one letter,check the meaning,0,0,
-hw-7432,,شايفو,الشي,model: different word,meaning changed,8,200,
-hw-7434,ye,ياه,يا,model: one letter,check the meaning,170,2426,
-hw-7446,,برقيك,برايك,model: one letter,check the meaning,0,2,
-hw-7449,,غبرني,خبرني,model: one letter,check the meaning,0,37,
-hw-7450,be5ala,بخلى,بخلا,model: one letter,check the meaning,0,0,
-hw-7450,iktisadiyin,اكتصديمين,اقتصاديين,model: different word,meaning changed,0,0,
-hw-7465,lbara,البرة,لبرا,model: different word,meaning changed,0,16,
-hw-7468,,ايد,ايدي,model: one letter,check the meaning,9,20,
-hw-7478,,قضي,ادي,model: different word,meaning changed,1,12,
-hw-7482,,كمان,كمونة,model: different word,meaning changed,783,0,
-hw-7482,,للفركة,للفراكة,model: one letter,check the meaning,0,0,
-hw-7485,,هالزمان,هالزمن,model: one letter,check the meaning,3,0,
-hw-7485,,اللي,يلي,model: one letter,check the meaning,1025,783,
-hw-7485,,القطل,القتل,model: one letter,check the meaning,0,2,
-hw-7490,,بدومة,بداومي,model: different word,meaning changed,0,0,
-hw-7490,,باجاز,بآجز,model: one letter,check the meaning,0,0,
-hw-7492,,عبوكرا,عابكرا,model: different word,meaning changed,0,0,
-hw-7494,maw23,موقعة,موقع,model: one letter,check the meaning,2,2,
-hw-7494,tene,تانية,تاني,model: one letter,check the meaning,191,378,
-hw-7495,,الزابط,الظابط,model: one letter,check the meaning,0,2,
-hw-7512,7at,حط,حتى,model: different word,meaning changed,259,276,
-hw-7514,angel,انجل,angel,model: different word,meaning changed,0,0,
-hw-7515,,ننزل,انزل,model: one letter,check the meaning,59,87,
-hw-7519,,واعي,وعي,model: one letter,check the meaning,3,3,
-hw-7522,,بلاقي,بيلاقي,model: one letter,check the meaning,17,4,
-hw-7522,,شكليت,شكلات,model: one letter,check the meaning,0,0,
-hw-7524,,منطقة,منطق,model: one letter,check the meaning,4,7,
-hw-7524,,يبارر,يبرر,model: one letter,check the meaning,0,0,
-hw-7524,,استعمل,استعمال,rare reference spelling,check the reference,15,0,
-hw-7526,,يرففو,يرجفو,model: one letter,check the meaning,0,0,
-hw-7527,,بيتضربوه,بيتضاربو,model: different word,meaning changed,0,0,
-hw-7527,,بيقتصلحوه,بيتصالحو,model: different word,meaning changed,0,0,
+﻿id,typed,predicted,reference,class,consequence,training_count_predicted,training_count_reference,label,reason
+hw-0003,,نعيمان,نعيما,model: one letter,check the meaning,0,0,model: spelling only,"same greeting (na3iman), extra letter"
+hw-0003,,الحلقة,الحلاقة,model: one letter,check the meaning,105,3,model: meaning changed,haircut (حلاقة) vs episode (حلقة)
+hw-0009,,الشلة,الshaleh,model: different word,meaning changed,26,7769,model: meaning changed,"chalet vs ""the gang""; reference should be الشاليه, not mixed script"
+hw-0009,,بلبلة,بالليلة,model: different word,meaning changed,0,0,model: meaning changed,"nonsense word for ""per night"""
+hw-0009,,ع,على,model: different word,meaning changed,2506,272,both acceptable,ع is the usual short form of على for typed 3a
+hw-0023,,عمل,عامل,model: one letter,check the meaning,493,237,model: meaning changed,"""acting/pretending"" (عامل) vs ""did"" (عمل)"
+hw-0029,,فيها,فيي,model: different word,meaning changed,489,1157,model: meaning changed,"""I can"" vs ""in it"""
+hw-0033,,حفرة,حافرة,model: one letter,check the meaning,5,0,model: meaning changed,"""has dug"" vs ""a hole"""
+hw-0033,,وتركتي,وتاركتها,model: different word,meaning changed,0,0,model: meaning changed,wrong person and object
+hw-0033,,جربة,جرافة,model: different word,meaning changed,0,1,model: meaning changed,a different word (bulldozer)
+hw-0046,,بتجديلي,بتجددلي,model: one letter,check the meaning,0,0,model: spelling only,"same verb, one letter off"
+hw-0046,,قصير,عصير,model: one letter,check the meaning,29,29,model: meaning changed,juice vs short
+hw-0049,,التلح,التصليح,model: different word,meaning changed,0,11,model: meaning changed,not a word
+hw-0887,kare2,طريق,قارئ,model: different word,meaning changed,68,1,model: meaning changed,road vs reader
+hw-0170,eh,ايه,اي,model: one letter,check the meaning,1181,173,both acceptable,"ايه and اي both used for ""yes"""
+hw-0268,tshfle,تشوفلي,تشفلي,model: one letter,check the meaning,0,0,both acceptable,long vowel written or not
+hw-0268,3nkon,عنكن,عندكن,model: one letter,check the meaning,16,107,both acceptable,عنكن is how it is said
+hw-1874,,المنحنيص,المناحة,model: different word,meaning changed,0,0,model: meaning changed,not a word
+hw-1874,,بتكتب,بتكتسب,model: one letter,check the meaning,5,0,model: meaning changed,writes vs acquires
+hw-0899,,تحضر,تحضير,model: one letter,check the meaning,25,2,model: meaning changed,verb vs noun
+hw-0899,,ادرس,دروس,model: different word,meaning changed,94,0,model: meaning changed,"""study"" vs ""lessons"""
+hw-1774,tt5wz2o,تتخزقو,تتخوزقو,model: one letter,check the meaning,0,0,model: spelling only,"same word, missing و"
+hw-1251,Eh,ايه,اي,model: one letter,check the meaning,1181,173,both acceptable,"ايه and اي both used for ""yes"""
+hw-1439,kawnak,كنك,كونك,model: one letter,check the meaning,0,0,model: spelling only,"same word, missing و"
+hw-1439,ha,رح,ها,model: different word,meaning changed,3160,16,model: meaning changed,"""will"" vs ""this"""
+hw-0944,y7jjr,يحرج,يحجر,model: different word,meaning changed,0,0,model: meaning changed,"""be embarrassed"" vs ""turn to stone"""
+hw-1028,karrer,كرر,قرر,model: one letter,check the meaning,0,11,model: meaning changed,repeat vs decide
+hw-1426,,منحرا,منحررا,spelling variant,spelling only,0,0,model: spelling only,"same word, missing ر"
+hw-0954,,اوصل,يوصل,model: one letter,check the meaning,27,207,reference wrong,"typed 2osal = ""I arrive""; the reference corrected the writer"
+hw-0232,nzro,نزرو,نظرو,model: one letter,check the meaning,0,2,model: spelling only,"same word, ز for ظ"
+hw-0444,,زابطة,ظابطة,model: one letter,check the meaning,17,2,both acceptable,زابطة is the common Lebanese spelling
+hw-0444,,تحتتن,تحطن,model: one letter,check the meaning,0,9,model: meaning changed,not a word
+hw-0468,,للعادم,للقديم,model: different word,meaning changed,0,4,model: meaning changed,exhaust vs old one
+hw-0503,,قلي,يلي,model: one letter,check the meaning,227,783,model: meaning changed,"""tell me"" vs ""that which"""
+hw-0503,,وامن,وآمن,spelling variant,spelling only,2,0,both acceptable,آمن with or without madda
+hw-0503,,ببلا,باللي,model: different word,meaning changed,0,2,model: meaning changed,not the word
+hw-0753,jem3a,الجمعة,الجامعة,model: one letter,check the meaning,155,180,model: meaning changed,Friday/association vs university
+hw-0839,ela,الا,الها,model: one letter,check the meaning,246,45,model: meaning changed,"""except"" vs ""has (no)"""
+hw-1069,,فاق,فيق,model: one letter,check the meaning,3,15,model: meaning changed,"""woke up"" vs ""wake up"""
+hw-1069,,بلاحق,بلحق,model: one letter,check the meaning,0,2,both acceptable,two spellings of the same verb
+hw-1093,het,حط,هات,model: different word,meaning changed,259,2,model: meaning changed,put vs give
+hw-1488,,سقلي,سالني,model: different word,meaning changed,0,26,model: meaning changed,not a word
+hw-1641,,نايتك,نيتك,model: one letter,check the meaning,0,0,model: spelling only,"same word, extra alef"
+hw-1658,te3eto,تعطو,تعيتو,model: different word,meaning changed,1,0,model: meaning changed,not the word (tired)
+hw-1728,beka,بكي,بكى,spelling variant,spelling only,6,2,both acceptable,ى or ي at the end
+hw-1795,d2r,دقر,دار,model: one letter,check the meaning,0,3,model: meaning changed,unsure: typed d2r could be دقر; check
+hw-1845,,لك,ليك,model: one letter,check the meaning,395,18,both acceptable,لك and ليك both used
+hw-1849,waraye,وراية,ورايي,model: one letter,check the meaning,0,0,model: spelling only,"same word, wrong last letter"
+hw-7033,,فاضي,فادي,model: one letter,check the meaning,125,18,model: meaning changed,"""free/empty"" vs the name Fadi"
+hw-7033,,بدلني,بضلني,model: one letter,check the meaning,0,1,model: meaning changed,wrong verb
+hw-7033,,تيرا,طايرة,model: different word,meaning changed,0,1,model: meaning changed,not a word
+hw-7033,,لمطرح,ل,model: different word,meaning changed,2,308,model: meaning changed,the model repeated a word
+hw-7033,,لالحق,الحق,model: one letter,check the meaning,5,131,model: spelling only,joined vs split ل
+hw-7034,,تيور,طيور,model: one letter,check the meaning,0,1,model: spelling only,"same word, ت for ط"
+hw-7034,,وبتحب,وبحب,model: one letter,check the meaning,3,7,reference wrong,"typed btheb = ""you love""; the reference corrected the writer"
+hw-7034,,نطزعت,انتزعت,model: different word,meaning changed,0,0,model: meaning changed,not a word
+hw-7036,,محبة,محبي,model: one letter,check the meaning,2,0,model: meaning changed,wrong form (love vs lovers of)
+hw-7036,,عيسا,عيسى,model: one letter,check the meaning,0,0,model: spelling only,name spelled with ا for ى
+hw-7036,,ولجد,ولجاد,model: one letter,check the meaning,0,0,model: meaning changed,grandfather vs the name Jad
+hw-7049,,تقيت,توقيت,model: one letter,check the meaning,0,1,model: meaning changed,not a word
+hw-7049,,تحطو,تحطوه,rare reference spelling,check the reference,26,1,model: meaning changed,"drops ""it"""
+hw-7049,,بعض,بعد,model: one letter,check the meaning,561,2907,model: meaning changed,"""some"" vs ""after"""
+hw-7049,,بلطلع,بالتالي,model: different word,meaning changed,0,0,model: meaning changed,not the word
+hw-7049,,بروجرمة,program,model: different word,meaning changed,0,0,model: spelling only,English word should stay Latin; reference also changed the typed spelling
+hw-7054,,احسنو,احساسو,model: different word,meaning changed,0,0,model: meaning changed,not the word
+hw-7057,,بذكرني,بيذكرني,model: one letter,check the meaning,1,5,both acceptable,بي prefix written or not
+hw-7057,,حضرو,احضرو,model: one letter,check the meaning,21,34,both acceptable,imperative with or without alef
+hw-7057,,بموت,بيموت,rare reference spelling,check the reference,15,1,model: meaning changed,"""I die"" vs ""makes one die (laughing)"""
+hw-7064,,ناسب,نصب,model: different word,meaning changed,0,2,model: meaning changed,suits vs scam
+hw-7071,,بخليج,بالخليج,model: different word,meaning changed,0,9,both acceptable,typed without the article
+hw-7071,,شي,الشي,model: different word,meaning changed,5758,200,both acceptable,typed without the article
+hw-7073,,بتترجم,بيترجم,model: one letter,check the meaning,0,1,model: meaning changed,she/you vs he translates
+hw-7077,,عميغو,amigoo,model: different word,meaning changed,0,0,model: spelling only,Spanish word should stay Latin
+hw-7077,,كشفة😂😂😂,كاشة😂😂😂,model: different word,meaning changed,0,0,model: meaning changed,discovery vs a different word
+hw-7078,,صرلون,صرلن,model: one letter,check the meaning,1,9,both acceptable,vowel written or not
+hw-7078,,ظبطوها,زبطوها,model: one letter,check the meaning,2,0,both acceptable,ظ or ز
+hw-7079,,لاا,لاه,model: one letter,check the meaning,8,12,model: spelling only,"same word, stretched"
+hw-7079,,لح,لاه,model: different word,meaning changed,1,12,model: meaning changed,not a word
+hw-7079,,لاا,لاه,model: one letter,check the meaning,8,12,model: spelling only,"same word, stretched"
+hw-7079,,فيكترك,فكرك,model: different word,meaning changed,0,6,model: meaning changed,not a word
+hw-7082,,بضيت,بداية,model: different word,meaning changed,0,5,model: meaning changed,not the word (beginning)
+hw-7082,,عم,عام,model: one letter,check the meaning,8804,31,model: meaning changed,"progressive marker vs ""year"""
+hw-7084,,محلاظة,ملاحظة,model: different word,meaning changed,0,1,model: meaning changed,"letters swapped, not a word"
+hw-7084,,شغلي,شغلة,model: one letter,check the meaning,25,107,model: meaning changed,"""my work"" vs ""a thing"""
+hw-7084,,فاتت,فتت,model: one letter,check the meaning,24,22,model: meaning changed,she entered vs I entered
+hw-7084,,عال,ع,model: different word,meaning changed,1787,2506,both acceptable,عال or ع for typed aa
+hw-7084,,profilo,profile,spelling variant,spelling only,0,0,reference wrong,typed profilo; the reference changed it to profile
+hw-7084,,للزلمة,الزلمة,model: one letter,check the meaning,8,57,reference wrong,typed lal (لل); the reference dropped it
+hw-7084,,عملتو,عاملتلو,model: different word,meaning changed,59,0,model: meaning changed,wrong tense and object
+hw-7084,,قد,add,model: different word,meaning changed,106,0,model: meaning changed,"English ""add"" turned into قد"
+hw-7088,,ليش,لشو,model: different word,meaning changed,458,11,model: spelling only,"synonym (ليش for لشو), same meaning"
+hw-7088,,يشوفو,يخافو,model: different word,meaning changed,47,2,model: meaning changed,see vs fear
+hw-7091,,بقرر,بيقرر,model: one letter,check the meaning,2,2,both acceptable,بي prefix written or not
+hw-7091,,لو,هوي,model: different word,meaning changed,208,585,model: meaning changed,"""if"" vs ""he"""
+hw-7091,,عامل,عمل,model: one letter,check the meaning,237,493,both acceptable,عامل and عمل both fit typed 3emil
+hw-7093,,لبنان,liban,model: different word,meaning changed,74,0,model: spelling only,French word kept Latin in the reference; same meaning
+hw-7093,,مسجلي,مسجلة,model: one letter,check the meaning,0,0,model: spelling only,wrong ending letter
+hw-7093,,احرف,حروف,model: different word,meaning changed,0,0,reference wrong,typed a7rof = احرف; the reference changed the word
+hw-7094,,بحلا,بحالا,model: one letter,check the meaning,0,3,model: meaning changed,sweetness vs herself
+hw-7098,skito,سكتو,اسكتو,model: one letter,check the meaning,9,1,both acceptable,imperative with or without alef
+hw-7101,,وفتت,وفاتت,model: one letter,check the meaning,3,2,model: meaning changed,I entered vs she entered
+hw-7106,,تنتسلى,ت,model: different word,meaning changed,0,50,both acceptable,typed glued; reference split
+hw-7106,,وانتسكف,نتسلى,model: different word,meaning changed,0,5,model: meaning changed,not a word
+hw-7106,,مشمش,ونتثقف,model: different word,meaning changed,3,0,model: meaning changed,مشمش (apricot) for مش
+hw-7106,,ضروري,مش,model: different word,meaning changed,108,4517,not a real error (words shifted),words shifted after the join above
+hw-7106,,نحضر,ضروري,model: different word,meaning changed,49,108,not a real error (words shifted),words shifted after the join above
+hw-7106,,شي,نحضر,model: different word,meaning changed,5758,49,not a real error (words shifted),words shifted after the join above
+hw-7106,,ما,شي,model: different word,meaning changed,20543,5758,not a real error (words shifted),words shifted after the join above
+hw-7106,,من,ما,model: one letter,check the meaning,7336,20543,not a real error (words shifted),words shifted after the join above
+hw-7106,,حبو,منحبو,model: different word,meaning changed,15,2,model: meaning changed,"ما من حبو does not read as ""we don't like it"""
+hw-7108,,فشريتي,فشرتي,model: one letter,check the meaning,0,0,model: spelling only,"same word, extra ي"
+hw-7111,hata,حتى,حاطة,model: different word,meaning changed,276,15,model: meaning changed,even vs placed
+hw-7111,khdouda,خدودة,خدودا,model: one letter,check the meaning,0,0,model: spelling only,wrong ending letter
+hw-7125,cynthia,cynthia,سينتيا,model: different word,meaning changed,0,0,both acceptable,name kept in Latin as typed
+hw-7125,kahia,kahia,كحيا,model: different word,meaning changed,0,0,both acceptable,name kept in Latin as typed
+hw-7131,,عاملة,عملي,model: different word,meaning changed,87,17,reference wrong,"typed 3emle = ""you have done"" (عاملة); the reference reads it as ""do!"""
+hw-7131,,عاملة,عملت,model: different word,meaning changed,87,518,both acceptable,عاملة and عملت both fit
+hw-7131,,لجد,لجاد,model: one letter,check the meaning,0,1,model: meaning changed,grandfather vs the name Jad
+hw-7133,bi2ello,بيقلو,يقلو,model: one letter,check the meaning,3,13,both acceptable,بي prefix written or not
+hw-7134,wrj3a,ورجعا,وراجعة,model: different word,meaning changed,2,4,model: meaning changed,not the word
+hw-7134,dekene,دكانة,الدكانة,model: different word,meaning changed,10,44,both acceptable,typed without the article
+hw-7134,lkaleb,الكلاب,الكلب,model: one letter,check the meaning,12,104,model: meaning changed,dogs vs dog
+hw-7134,waray,وري,ورايي,model: one letter,check the meaning,0,0,model: meaning changed,not the word (behind me)
+hw-7135,,ركبة,رقابة,model: different word,meaning changed,0,2,model: meaning changed,knee vs monitoring
+hw-7135,,صايرن,صايرين,model: one letter,check the meaning,0,4,model: spelling only,"same word, missing ي"
+hw-7135,,بيزودوها,بيزيدوها,model: one letter,check the meaning,0,0,both acceptable,Lebanese pronunciation written
+hw-7135,,بالناسب,بالنصب,model: different word,meaning changed,0,0,model: meaning changed,suits vs scam
+hw-7146,,بوب,bob,model: different word,meaning changed,0,0,both acceptable,name kept in Latin as typed
+hw-7149,,شادان,شادن,model: one letter,check the meaning,0,0,model: spelling only,name spelled with an extra alef
+hw-7154,,خايفن,خايف,model: one letter,check the meaning,3,34,model: spelling only,"same word, wrong ending"
+hw-7158,7abeb,حابب,حبيبي,model: different word,meaning changed,17,167,model: meaning changed,"""wanting"" vs ""my dear"""
+hw-7158,koura,كورة,قرى,model: different word,meaning changed,1,0,model: meaning changed,a different word (villages)
+hw-7158,bejnoub,بجنوب,بالجنوب,model: different word,meaning changed,0,16,model: spelling only,article missing
+hw-7164,katar,كتر,قطر,model: different word,meaning changed,48,1,model: meaning changed,much vs Qatar
+hw-7169,,فخفا,فخفخة,model: different word,meaning changed,0,0,model: meaning changed,"cut short, not a word"
+hw-7180,,داخيل,دخيل,model: one letter,check the meaning,0,2,model: spelling only,"same word, extra ي"
+hw-7181,,بتصرقو,بتقصرو,model: different word,meaning changed,0,0,model: meaning changed,not the word
+hw-7181,,بيكل,بكل,model: one letter,check the meaning,0,110,model: spelling only,"same word, extra ي"
+hw-7181,,بالكعق👍,بالقاع👍,model: different word,meaning changed,0,0,model: meaning changed,not the place name
+hw-7190,,نوحة,nouha,model: different word,meaning changed,0,0,model: meaning changed,name rendered as another word
+hw-7190,,بالغيط,belghith,model: different word,meaning changed,0,0,model: meaning changed,name rendered as another word
+hw-7192,,دراما,drama,model: different word,meaning changed,3,0,both acceptable,loanword in Arabic letters
+hw-7192,,دغري,ضغري,model: one letter,check the meaning,105,9,both acceptable,دغري is the usual spelling
+hw-7192,,ومالح😒,وملح😒,model: one letter,check the meaning,0,4,model: meaning changed,salty vs salt
+hw-7194,,حالكنا,هلكونا,model: different word,meaning changed,0,0,model: meaning changed,not the word
+hw-7195,,محا,مها,model: one letter,check the meaning,0,0,model: meaning changed,name rendered wrongly
+hw-7195,,سلما,سلمى,model: one letter,check the meaning,1,0,model: spelling only,name spelled with ا for ى
+hw-7195,,وسغيري,وزغيرة,model: different word,meaning changed,0,7,model: spelling only,"same word, wrong letters"
+hw-7195,,بحضرك,نحضرك,model: one letter,check the meaning,2,8,reference wrong,"typed behdarik = ""I watch you""; the reference corrected the writer"
+hw-7206,,نكاتة,نكات,model: one letter,check the meaning,0,5,model: spelling only,wrong ending letter
+hw-7214,,مزبوط,مظبوط,model: one letter,check the meaning,42,54,both acceptable,ز or ظ
+hw-7216,awwason,اوسن,قوسن,model: one letter,check the meaning,0,0,model: meaning changed,not the word
+hw-7218,,الانحطات,الانحطاط,model: one letter,check the meaning,0,0,model: spelling only,"same word, ت for ط"
+hw-7220,,بغنى,بغنيا,model: one letter,check the meaning,0,0,model: meaning changed,wealth vs singing
+hw-7221,,وخففت,وخفيفة,model: different word,meaning changed,0,4,model: meaning changed,"""lightened"" vs ""light"""
+hw-7221,,مو,مش,model: one letter,check the meaning,0,4517,reference wrong,typed mo (مو); the reference changed it to مش
+hw-7221,,مرطب,مرتب,model: one letter,check the meaning,2,36,model: meaning changed,moisturiser vs tidy
+hw-7221,,حد,هيدا,model: different word,meaning changed,387,1252,model: meaning changed,"""limit"" vs ""this"""
+hw-7224,wazefe😂,وظفي😂,وظيفة😂,model: different word,meaning changed,0,7,model: meaning changed,not the word
+hw-7235,,ايييه,ايه,spelling variant,spelling only,13,1181,both acceptable,stretched as typed
+hw-7235,,نشوفا,نشوفها,model: one letter,check the meaning,4,5,both acceptable,ه dropped as said
+hw-7236,,يصورو,يصوروه,rare reference spelling,check the reference,14,1,both acceptable,typed without the object
+hw-7247,,مشي,ماشي,model: one letter,check the meaning,64,196,model: meaning changed,walked vs moving
+hw-7253,,اقري,اقرا,model: one letter,check the meaning,1,50,both acceptable,typed feminine imperative
+hw-7254,add,قد,add,model: different word,meaning changed,106,0,model: meaning changed,"English ""add"" turned into قد"
+hw-7256,bdal,بدل,بضل,model: one letter,check the meaning,42,3,model: meaning changed,instead vs keep
+hw-7257,,تعملي,تعمليلي,model: different word,meaning changed,69,3,reference wrong,typed ta3mili; the reference added لي
+hw-7257,,اعمول,اعمل,model: one letter,check the meaning,11,434,both acceptable,اعمول is common
+hw-7262,,ليك,ليكو,model: one letter,check the meaning,18,5,model: meaning changed,"dropped ""you all"""
+hw-7262,,خفيفو,خففو,model: different word,meaning changed,0,3,model: meaning changed,not the word
+hw-7262,,لط,اللت,model: different word,meaning changed,0,0,model: meaning changed,not the word
+hw-7262,,والعجين,والعجن,model: one letter,check the meaning,3,0,model: meaning changed,dough vs kneading (idiom)
+hw-7262,,بيحك,بهيك,model: different word,meaning changed,0,38,model: meaning changed,not the word
+hw-7268,jad,جاد,جد,model: one letter,check the meaning,54,43,both acceptable,"the name Jad or ""seriously"": ambiguous"
+hw-7270,,تتومح,تتوحم,model: different word,meaning changed,0,0,model: meaning changed,"letters swapped, not a word"
+hw-7274,etnaba2,اتنبق,اتنبا,model: one letter,check the meaning,0,0,model: meaning changed,not the word
+hw-7280,mnitshakaro,منتشكرو,منتشكرن,model: one letter,check the meaning,0,0,reference wrong,typed ends -o (him); the reference changed it to them
+hw-7282,,تنكشي,تتناقشي,model: different word,meaning changed,0,0,model: meaning changed,not the word
+hw-7287,,بقش,بقيش,model: one letter,check the meaning,0,0,model: spelling only,"same word, missing ي"
+hw-7287,,هول,هوا,model: one letter,check the meaning,50,36,model: meaning changed,these vs air
+hw-7287,,شرب,شارب,model: one letter,check the meaning,8,0,model: meaning changed,drank vs having drunk
+hw-7288,l,ال,l,model: different word,meaning changed,7769,0,model: meaning changed,French turned into Arabic letters
+hw-7288,aime,ايمي,aime,model: different word,meaning changed,0,0,model: meaning changed,French turned into Arabic letters
+hw-7291,,بالتمتيل,بالتمثيل,model: one letter,check the meaning,0,2,model: spelling only,"ت for ث, as said"
+hw-7293,,الساعة,للساعة,model: one letter,check the meaning,196,15,model: meaning changed,"""at"" vs ""until"""
+hw-7297,,اغاني,اغانيه,rare reference spelling,check the reference,22,1,both acceptable,typed without the ه
+hw-7307,,بروجرمة,programme,model: different word,meaning changed,0,0,model: spelling only,English word should stay Latin; reference also changed the typed spelling
+hw-7312,,بكل,بكامل,model: different word,meaning changed,110,2,model: meaning changed,"""every"" vs ""full"""
+hw-7317,habe,حبة,حابة,model: one letter,check the meaning,17,6,model: meaning changed,"pill vs ""I'd like"""
+hw-7317,le,يلي,ليه,model: different word,meaning changed,783,512,model: meaning changed,"""that"" vs ""why"""
+hw-7317,be,ب,be,rare reference spelling,check the reference,310,0,model: meaning changed,"English ""be"" turned into ب"
+hw-7318,3alya,عليي,عليها,model: different word,meaning changed,281,186,model: meaning changed,on me vs on her
+hw-7320,hadan,حدا,حدن,model: one letter,check the meaning,4492,85,both acceptable,حدا and حدن both used
+hw-7320,nomet,نومت,نمرة,model: different word,meaning changed,0,3,model: meaning changed,not a word
+hw-7320,telefonhon,تلفونين,تلفونن,model: different word,meaning changed,0,0,model: meaning changed,two phones vs their phones
+hw-7320,bsa3dhoun,بساعدهن,بساعدن,model: one letter,check the meaning,0,2,both acceptable,typed with the h
+hw-7326,7azk,حزك,حظك,model: one letter,check the meaning,0,2,model: spelling only,ز for ظ
+hw-7329,,بالصرامة,بالصرامي,model: one letter,check the meaning,0,0,model: meaning changed,strictness vs a different word
+hw-7329,,ننشرح,ننشحط,model: different word,meaning changed,0,0,model: meaning changed,a different word
+hw-7331,,بكفي,بيكفي,model: one letter,check the meaning,11,43,both acceptable,بي prefix written or not
+hw-7331,,لان,لانو,model: one letter,check the meaning,550,1662,reference wrong,typed la2an; the reference added و
+hw-7331,,عين,عن,model: one letter,check the meaning,24,1388,model: meaning changed,eye vs off (your head)
+hw-7331,,كان,كانا,model: one letter,check the meaning,1683,6,reference wrong,كان is كأن in spelling v2.0; the reference wrote كانا
+hw-7339,,بالروس,بالروسي,model: one letter,check the meaning,0,0,model: meaning changed,Russians vs Russian
+hw-7339,,ليه,leh,model: different word,meaning changed,512,0,reference wrong,leh is Arabizi (ليه); the reference kept it Latin
+hw-7346,,حكي,هاكي,model: different word,meaning changed,167,0,model: meaning changed,"talk vs ""that one"""
+hw-7346,,اشتركوه,اشتركو,model: one letter,check the meaning,0,0,model: meaning changed,"added ""it"""
+hw-7346,,بيبلش,ببلاش,model: different word,meaning changed,21,14,model: meaning changed,not a word
+hw-7350,,ولعانة,والعة,model: different word,meaning changed,1,1,both acceptable,ولعانة and والعة both used
+hw-7350,,صري,صار,model: different word,meaning changed,0,1094,model: meaning changed,not a word
+hw-7358,,هيديك,هيداك,model: one letter,check the meaning,21,7,model: meaning changed,"feminine vs masculine ""that"""
+hw-7362,,بيتلاقى,بيتلقط,model: different word,meaning changed,0,0,model: meaning changed,meets vs is picked up
+hw-7369,,تهدية,تهددي,model: one letter,check the meaning,0,0,model: meaning changed,"""gift"" vs threatening"
+hw-7374,,بالزلقطة,بالزلقا,model: different word,meaning changed,0,1,model: meaning changed,not the place name
+hw-7377,li,اللي,يلي,model: one letter,check the meaning,1025,783,model: spelling only,اللي for يلي
+hw-7389,,دوريك,دورك,model: one letter,check the meaning,0,1,model: spelling only,"same word, extra ي"
+hw-7390,madboubin,مدبوبين,مضبوبين,model: one letter,check the meaning,0,0,model: spelling only,د for ض
+hw-7390,madboub,مدبوب,مضبوب,model: one letter,check the meaning,0,0,model: spelling only,د for ض
+hw-7396,,رجعي,ارجعي,model: one letter,check the meaning,0,7,both acceptable,imperative with or without alef
+hw-7397,,وتهجمو,وتهاجمو,model: one letter,check the meaning,0,0,both acceptable,typed thejmo
+hw-7401,,طلبنا,طالبنا,rare reference spelling,check the reference,37,0,both acceptable,طلبنا and طالبنا both fit
+hw-7401,,يكوني,يكون,model: one letter,check the meaning,0,362,model: spelling only,wrong ending
+hw-7402,,نايمة,نقمة,model: different word,meaning changed,33,0,model: meaning changed,asleep vs curse
+hw-7413,,الا,الها,model: one letter,check the meaning,246,45,model: meaning changed,"""except"" vs ""has"""
+hw-7413,,هالعادات,هالعادة,model: different word,meaning changed,0,2,reference wrong,typed 3adet (plural); the reference made it singular
+hw-7416,moustawi,مستوي,مستواه,model: different word,meaning changed,3,2,model: meaning changed,my level vs his level
+hw-7424,3etlenin,عطيلين,عاتلين,model: different word,meaning changed,0,0,model: meaning changed,not the word
+hw-7427,3ayle,عيلة,العيلة,model: different word,meaning changed,28,396,both acceptable,typed without the article
+hw-7429,zetoun,زيتون,ذاتن,model: different word,meaning changed,19,2,model: meaning changed,olives vs the same ones
+hw-7429,zelmoun,زلمون,زلمن,model: one letter,check the meaning,0,0,model: spelling only,"same word, wrong vowel"
+hw-7432,,والاحدث,والاحداث,model: one letter,check the meaning,0,0,model: spelling only,missing alef
+hw-7432,,شايفو,شايف,model: one letter,check the meaning,8,72,reference wrong,typed sheyfo; the reference dropped the و
+hw-7432,,مرا,مرة,model: one letter,check the meaning,6,745,model: spelling only,ا for ة
+hw-7432,,مريينا,مريانا,model: one letter,check the meaning,0,0,model: spelling only,name spelled with an extra ي
+hw-7432,,شايفو,الشي,model: different word,meaning changed,8,200,model: meaning changed,"a word repeated for ""the thing"""
+hw-7434,ye,ياه,يا,model: one letter,check the meaning,170,2426,model: spelling only,extra ه
+hw-7446,,برقيك,برايك,model: one letter,check the meaning,0,2,model: meaning changed,not the word
+hw-7449,,غبرني,خبرني,model: one letter,check the meaning,0,37,both acceptable,typed 8 (غ) where خ was meant
+hw-7450,be5ala,بخلى,بخلا,model: one letter,check the meaning,0,0,model: spelling only,ى for ا
+hw-7450,iktisadiyin,اكتصديمين,اقتصاديين,model: different word,meaning changed,0,0,model: meaning changed,not a word
+hw-7465,lbara,البرة,لبرا,model: different word,meaning changed,0,16,model: meaning changed,"""the outside"" vs ""to outside"""
+hw-7468,,ايد,ايدي,model: one letter,check the meaning,9,20,model: meaning changed,hand vs my hand
+hw-7478,,قضي,ادي,model: different word,meaning changed,1,12,model: meaning changed,not the word
+hw-7482,,كمان,كمونة,model: different word,meaning changed,783,0,model: meaning changed,"""also"" vs cumin"
+hw-7482,,للفركة,للفراكة,model: one letter,check the meaning,0,0,model: spelling only,missing alef
+hw-7485,,هالزمان,هالزمن,model: one letter,check the meaning,3,0,both acceptable,"two forms of ""time"""
+hw-7485,,اللي,يلي,model: one letter,check the meaning,1025,783,model: spelling only,اللي for يلي
+hw-7485,,القطل,القتل,model: one letter,check the meaning,0,2,model: spelling only,ط for ت
+hw-7490,,بدومة,بداومي,model: different word,meaning changed,0,0,model: meaning changed,not a word
+hw-7490,,باجاز,بآجز,model: one letter,check the meaning,0,0,model: spelling only,"same word, misspelled"
+hw-7492,,عبوكرا,عابكرا,model: different word,meaning changed,0,0,model: spelling only,"same word, misspelled"
+hw-7494,maw23,موقعة,موقع,model: one letter,check the meaning,2,2,model: meaning changed,battle vs website
+hw-7494,tene,تانية,تاني,model: one letter,check the meaning,191,378,model: spelling only,wrong gender ending
+hw-7495,,الزابط,الظابط,model: one letter,check the meaning,0,2,both acceptable,ز or ظ
+hw-7512,7at,حط,حتى,model: different word,meaning changed,259,276,model: meaning changed,put vs even
+hw-7514,angel,انجل,angel,model: different word,meaning changed,0,0,model: spelling only,English word should stay Latin
+hw-7515,,ننزل,انزل,model: one letter,check the meaning,59,87,reference wrong,"typed nenzal = ""we go down""; the reference corrected the writer"
+hw-7519,,واعي,وعي,model: one letter,check the meaning,3,3,both acceptable,واعي and وعي both fit
+hw-7522,,بلاقي,بيلاقي,model: one letter,check the meaning,17,4,model: meaning changed,I find vs he finds
+hw-7522,,شكليت,شكلات,model: one letter,check the meaning,0,0,model: spelling only,"same word, other vowels"
+hw-7524,,منطقة,منطق,model: one letter,check the meaning,4,7,model: meaning changed,region vs logic
+hw-7524,,يبارر,يبرر,model: one letter,check the meaning,0,0,model: spelling only,"same word, misspelled"
+hw-7524,,استعمل,استعمال,rare reference spelling,check the reference,15,0,model: meaning changed,verb vs noun
+hw-7526,,يرففو,يرجفو,model: one letter,check the meaning,0,0,model: meaning changed,not the word
+hw-7527,,بيتضربوه,بيتضاربو,model: different word,meaning changed,0,0,model: meaning changed,"""beat him"" vs ""fight each other"""
+hw-7527,,بيقتصلحوه,بيتصالحو,model: different word,meaning changed,0,0,model: meaning changed,not a word

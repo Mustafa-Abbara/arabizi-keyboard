@@ -39,7 +39,8 @@ from arabizi_eval import run
 
 CLASSES = ("fallback", "rare reference spelling", "spelling variant", "model: one letter", "model: different word")
 # The labels a person gives each wrong word (the `label` column), from which the final counts are made.
-LABELS = ("model: meaning changed", "model: spelling only", "reference wrong", "both acceptable", "pipeline")
+LABELS = ("model: meaning changed", "model: spelling only", "reference wrong", "both acceptable", "pipeline",
+          "not a real error (words shifted)")
 
 
 def _latin(token: str) -> str:
