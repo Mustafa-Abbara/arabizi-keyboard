@@ -56,6 +56,7 @@ class EngineSystem(System):
         self.reasons: Counter = Counter()
         self.repairs: Counter = Counter()
         self.last_trace: dict | None = None
+        self.last_confidence: list[float] | None = None  # the model's per-word confidence (wordConfidence)
 
     def start(self) -> None:
         args = [str(cli_path()), "--config", str(P.ROOT / "config"), "--rules", str(P.ROOT / "data" / "rules"),
@@ -102,6 +103,7 @@ class EngineSystem(System):
         self.outcomes[response["outcome"]] += 1
         explained = json.loads(self.process.stderr.readline())  # --explain --trace: one line per request
         reason, self.last_trace = explained.get("reason"), explained.get("trace")
+        self.last_confidence = response.get("wordConfidence")
         if response["outcome"] not in ("model", "passthrough"):
             self.reasons[reason or "?"] += 1
         elif reason:  # a model answer repaired token by token (ADR 0023)

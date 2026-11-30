@@ -67,6 +67,8 @@ def score_outputs(rows: list[dict], outputs: dict[str, dict]) -> tuple[list[dict
                         "prediction": result["prediction"], **metrics.to_dict(score)})
         if result.get("trace"):
             records[-1]["trace"] = result["trace"]
+        if result.get("word_confidence"):
+            records[-1]["word_confidence"] = result["word_confidence"]
     summary = metrics.aggregate(scores)
     if scores:
         _, low, high = bootstrap.ratio_ci([s.words_correct for s in scores], [s.words_total for s in scores])
@@ -127,6 +129,9 @@ def cmd_run(args: argparse.Namespace) -> int:
             trace = getattr(system, "last_trace", None)  # the engine's trace of this sentence (no text)
             if trace:
                 outputs[row["id"]]["trace"] = trace
+            confidence = getattr(system, "last_confidence", None)  # how sure the model was of each word
+            if confidence:
+                outputs[row["id"]]["word_confidence"] = confidence
             if n % 25 == 0:
                 print(f"  {n}/{len(rows)} sentences", flush=True)
     finally:
