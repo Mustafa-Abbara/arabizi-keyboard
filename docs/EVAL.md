@@ -396,6 +396,63 @@ Each shipped model added one data step to the one before, with the same base mod
   - These are cumulative steps, not leave-one-out ablations, so a step's gain depends on what came before it.
   - The others test was written by the group that also wrote most of the friends-and-family rows (ADR 0021), so part of that step's gain is shared writing habits.
 
+## Acceptance, and when the person should review (30 Nov 2026)
+
+**The acceptance test.** A conversion is accepted as it stands when every word is right (exact match): the person can
+send it without changing anything. Anything less needs the person's fix before sending. That review is always
+possible, because converting never sends: the person reads the Arabic and presses Enter again.
+
+**What a wrong word costs.** Most wrong words are spelling (a word written another valid way). Some change the
+meaning: `la` read as لا ("no") instead of ل ("to") turns a sentence negative, and a misread name or verb says
+something else. Amounts and times are placeholders the model cannot change, and an invented number fails the output
+check (THREAT_MODEL.md, "Security tests").
+
+**The question.** Can Harfi tell the person when a message is safe to send unread, or at least which words to check?
+The signal: an unsure word (an Arabic word never written in training, ADR 0034), or a word the model was less than
+*t* sure of (its per-word confidence), or a fallback. `python -m arabizi_eval.acceptance` measures it.
+
+**Chosen on dev only.** Both dev sets with v5 (304 messages; word level on the 260 whose words line up one to one
+with the reference, 2,380 words, 266 wrong). The plan's costs, recorded there as an assumption
+(`docs/archive/ROADMAP_v1_agentic.md`): 1 for a wrong word the person is not pointed at, 0.3 for pointing at a right
+word.
+
+| Rule | Wrong words flagged | Flagged words that are wrong | Cost per 100 words |
+|---|---|---|---|
+| Unsure words only (today's keyboard) | 0.568 | 0.434 | 7.32 |
+| Unsure words, or confidence < 0.5 (**chosen**) | 0.620 | 0.429 | 7.02 |
+| Unsure words, or confidence < 0.8 | 0.782 | 0.338 | 7.57 |
+| Confidence < 0.9 only | 0.808 | 0.335 | 7.51 |
+
+The choice depends on the assumed weight: if pointing at a right word cost 0.2 or less, a confidence-only rule with a
+high threshold (0.9 to 0.95) would win; at 0.3 to 0.5 the chosen rule (0.4 to 0.5) wins. The costs near the minimum
+are close (7.0 to 7.6), so the weight matters more than the exact threshold. At the message level, only 27% of dev
+messages carry no flag at all, and 70% of those are fully right: dev messages are long and only 37% are exact.
+
+**Applied once to fresh messages.** The 1,642 real chats by new writers (not in the repository; aggregates only), v5,
+10 s deadline: word accuracy 0.925, 70.3% of messages exactly right, 3 fallbacks. Word level on the 1,569 messages
+that line up (8,321 words, 495 wrong):
+
+| Rule | Wrong words flagged | Flagged words that are wrong | Cost per 100 words | Messages with no flag that are fully right |
+|---|---|---|---|---|
+| Unsure words only (today's keyboard) | 0.384 | 0.369 | 4.84 | 78.4% (72% of messages) |
+| Unsure words, or confidence < 0.5 (chosen on dev) | **0.444** | 0.381 | **4.60** | **81.0%** (69% of messages) |
+
+**What this means.**
+
+- **Sending unread is not supported.** One message in five with no flag still has a wrong word, so the person must
+  read before the second Enter. Harfi is built that way: converting never sends (and an Enter too soon after a
+  conversion to have read it does not send either, THREAT_MODEL.md).
+- **The flags are a reading aid.** The chosen rule points at 44% of the wrong words on fresh text, with fewer than two
+  needless flags for every wrong word found. It is better than today's unsure-word rule (+6 points of wrong words
+  found, lower cost), so the keyboard's "Not sure about…" tip should also use the confidence below 0.5. That is a
+  product change, not made here.
+- **Dev flattered the signal.** It found 62% of wrong words on dev but 44% on the real chats, which are shorter
+  messages by other writers. This is why the threshold was chosen on dev and applied to the
+  real chats only once.
+- **What the rest needs.** The ↑ list already starts on the least sure word and fixes most wrong words with one pick
+  (README); the words no flag finds are mostly the model being confidently wrong about a rare word, which only more
+  data from new writers fixes (report section 10).
+
 ## Reproducing a baseline from a fresh clone (11 Nov 2026)
 
 `git clone` of `main` at `0b8ca02`, then `uv run --project eval evalrun run --system b0 --split dev`, against the committed run of 29 Oct (`20261029-153707-b0-dev`): the same data (`data_sha256` 08b3a640…), and every accuracy metric identical (word accuracy 0.756, lenient 0.762). Latency p50 0.019 → 0.021 ms (+10%), p95 0.047 → 0.051 ms (+9%), within the 20% the P3 gate allows. Run: `eval/results/20261111-221425-b0-dev`.
