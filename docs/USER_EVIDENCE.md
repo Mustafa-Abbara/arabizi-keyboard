@@ -39,7 +39,30 @@ answer.
 | 5. Would you send a message converted for you if you could read it before sending? | Yes / only after checking / no |
 | 6. Would you mind if what you type went to an online service to be converted? | Yes / no / depends |
 
-Results: *(to fill in: number asked, the count for each answer, the date)*
+**Results, 30 Nov 2026:** 15 people who text in Lebanese, reached by Moustafa over WhatsApp (his contacts: not a
+random sample; not counting Moustafa or Mohammad), answering before seeing Harfi.
+
+| Question | Answers |
+|---|---|
+| 1. Usually type | Arabizi 4, Arabic letters 3, both 8 |
+| 2. Need Arabic script | daily 2, weekly 3, monthly 4, rarely 4, never 2 (9 at least monthly) |
+| 3. When they need it | Arabic keyboard 9, a site such as Yamli 0, ChatGPT or similar 1, avoid it or send Arabizi anyway 5 |
+| 4. Speed on the Arabic keyboard | much slower 2, slower 8, about the same 5, faster 0 |
+| 5. Would use a converter they read before sending | yes 4, only after checking 6, no 5 |
+| 6. Mind text going to an online service | yes 2, no 4, depends 9 |
+
+What it says, including what goes against the project's assumptions:
+
+- **Today's workflow is mostly the Arabic keyboard, not Yamli.** Nobody uses a transliteration site; 9 of 15 switch to
+  the Arabic keyboard, and 10 of 15 are slower on it than in Arabizi; 5 of 15 avoid Arabic script or send Arabizi
+  anyway. The timed comparison above (Yamli) measures a tool few people use; the common cost is a slower keyboard, or
+  not writing Arabic at all.
+- **The need is real but not everyone's.** 9 of 15 need Arabic script at least monthly. Of those 9, 3 would use a
+  converter, 3 only after checking its output, and 3 would not.
+- **Privacy matters.** 11 of 15 would mind, or it depends, if what they type went to an online service, which is why
+  Harfi runs on the computer.
+- **Limits.** 15 people from one person's contacts, self-reported; it shows who the users are and what they do now, not
+  how many Lebanese people would use Harfi.
 
 ## Today's workflow, timed (to fill in: Moustafa)
 
