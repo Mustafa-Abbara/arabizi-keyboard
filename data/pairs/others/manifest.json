@@ -1,9 +1,9 @@
 {
   "_comment": "Frozen \"others\" held-out set (ADR 0021): real messages by other people, scored with `evalrun ... --others`. `pairs validate` and CI fail if a listed file changes. Re-freeze with `pairs freeze --others --version ... --reason ...`.",
-  "version": "others-v1.3",
-  "frozen_on": "2026-11-18",
-  "reason": "SPELLING.md v2.0 fix: ايوا and عفوا keep their final ا (the plural rule had changed them); 1 row",
-  "previous_version": "others-v1.2",
+  "version": "others-v1.4",
+  "frozen_on": "2026-11-30",
+  "reason": "Labelled error analysis of v5 on dev (EVAL.md, Error analysis; drafted by Claude, checked by Moustafa): references that had corrected what the writer typed now follow the typing, and valid second spellings are accepted variants. Dev only; test rows unchanged.",
+  "previous_version": "others-v1.3",
   "unchecked_rows": 0,
   "files": {
     "others/test.jsonl": {
@@ -12,7 +12,7 @@
       "private": false
     },
     "others/dev.jsonl": {
-      "sha256": "62c3520278c2f833c404774aa44352db7e74a7de174e793efed87bc408f6048b",
+      "sha256": "a7e086520a4d773f44fdda6a5fa7e07258bda26394a4dcf2a8bb694637cfd831",
       "rows": 200,
       "private": false
     }

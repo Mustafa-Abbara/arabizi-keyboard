@@ -136,6 +136,7 @@ Design: **Recommendation** (14 Oct 2026), from roadmap P2 step 4.
 | `others-v1.0` (separate set, `data/pairs/others/manifest.json`) | 17 Oct 2026 | 499: 299 test + 200 dev, public; 0 unchecked | First import of the others set (ADR 0021); `testset-v1.0` unchanged. |
 | `others-v1.1` (separate set) | 17 Oct 2026 | 499, same rows and splits | SPELLING.md 4 applied: Arabic prefixes written apart from Latin words in 65 references (24 dev, 41 test), with `pairs split-prefixes --others` (ADR 0024). |
 | `testset-v1.1` | 25 Oct 2026 | 347: 243 test + 104 dev, all public; 0 unchecked | The 130 private test and 56 private dev rows were made public with `pairs publish-all` (ADR 0028): the same rows and splits, no text changed, so results on v1.0 and v1.1 are comparable. |
+| `testset-v1.3` and `others-v1.4` | 30 Nov 2026 | Same rows and splits; dev only (test rows unchanged) | The labelled error analysis of v5 on dev (EVAL.md, "Error analysis"; labels drafted by Claude, checked by Moustafa): 16 references that had corrected what the writer typed now follow the typing (for example `2osal` is اوصل, "I arrive", not يوصل), and 50 valid second spellings became accepted variants. Dev scores before and after are not comparable; v5's own answers did not change. |
 
 ## Writing pairs: the `pairs` tool
 

@@ -1,9 +1,9 @@
 {
   "_comment": "Frozen held-out data (roadmap P2 step 4). `pairs validate` and CI fail if a listed file changes. Private files: hash and row count only, checked where they exist. Do not edit by hand: use `pairs freeze --version ... --reason ...` with the testset-change label (docs/DATA.md).",
-  "version": "testset-v1.2",
-  "frozen_on": "2026-11-18",
-  "reason": "SPELLING.md v2.0 applied to the references (eval/src/arabizi_eval/spelling_v2.py): أ and إ written ا, verb plural وا written و, leh as ليه and hay as هي; same rows and splits",
-  "previous_version": "testset-v1.1",
+  "version": "testset-v1.3",
+  "frozen_on": "2026-11-30",
+  "reason": "Labelled error analysis of v5 on dev (EVAL.md, Error analysis; drafted by Claude, checked by Moustafa): references that had corrected what the writer typed now follow the typing, and valid second spellings are accepted variants. Dev only; test rows unchanged.",
+  "previous_version": "testset-v1.2",
   "unchecked_rows": 0,
   "files": {
     "public/test.jsonl": {
@@ -12,7 +12,7 @@
       "private": false
     },
     "public/dev.jsonl": {
-      "sha256": "274a510c26fe19c433ebe9c7446d474408b9eb4e6173f8b01615bf2e75d9cd00",
+      "sha256": "fa03f714671cbf95c000104ff47a310d6d42a720e8bd349af2f15734477b2fb5",
       "rows": 104,
       "private": false
     }
