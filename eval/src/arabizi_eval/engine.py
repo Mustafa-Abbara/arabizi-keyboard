@@ -37,15 +37,18 @@ def cli_path() -> Path:
 
 class EngineSystem(System):
     def __init__(self, model_id: str | None, deadline_ms: int = DEADLINE_MS, repair: bool = True,
-                 keyboard_deadline: bool = False, pin: bool = True) -> None:
+                 keyboard_deadline: bool = False, pin: bool = True, ablate: str = "") -> None:
         super().__init__(f"engine-{model_id or 'rules'}" + ("" if repair else "-norepair")
-                         + ("-kb" if keyboard_deadline else "") + ("" if pin else "-nopin"), {
+                         + ("-kb" if keyboard_deadline else "") + ("" if pin else "-nopin")
+                         + (f"-no{ablate.replace(',', '-no')}" if ablate else ""), {
             "kind": "swift-engine", "cli": "arabizi-cli", "model": model_id,
             "deadline_ms": "keyboard (config/engine.json, ADR 0025)" if keyboard_deadline else deadline_ms,
             "pipeline": "ProtectedSpans, saved prompt, model with deadline, clean, OutputChecks"
                         + (", token repair (ADR 0023)" if repair else "") + "; rules on fallback",
             "instruction": "decoded once and kept" if pin else "decoded for every conversion (--no-pin)",
+            **({"guards_off": ablate} if ablate else {}),
         })
+        self.ablate = ablate
         self.model_id = model_id
         self.repair = repair
         self.keyboard_deadline = keyboard_deadline
@@ -65,6 +68,7 @@ class EngineSystem(System):
         args += [] if self.repair else ["--no-repair"]
         args += ["--keyboard-deadline"] if self.keyboard_deadline else []
         args += [] if self.pin else ["--no-pin"]
+        args += ["--ablate", self.ablate] if self.ablate else []
         # On Windows the engine needs llama.dll from the pinned llama.cpp build (Apps/HarfiWindows/README.md); without
         # it on PATH the engine cannot start and only "no status line" is seen.
         env = dict(os.environ)

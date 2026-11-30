@@ -523,6 +523,50 @@ stuck model from holding the keyboard. This is a product change (`config/engine.
 Latency between deadlines is not compared: the order of runs favours some deadlines (1.5× always follows a complete
 run of the same text), so only the timeouts, the accuracy and the paired times of the timed-out messages are read
 from this sweep. Run: `eval/results/20261130-211633-deadline-sweep-arabizi-llama3.2-1b-v5-dev-others`.
+## What each guard adds (30 Nov 2026)
+
+The model is one step of a guarded workflow (report section 3). To justify each deterministic guard, each was switched
+off in turn (`arabizi-cli --ablate checks|spans|english`, `--no-repair`; systems `engine-<id>-nochecks` and so on),
+v5, 10 s deadline, both dev sets, against the full pipeline and the rules alone:
+
+| Configuration | Frozen dev | Others dev | Against full, others dev [95%] | Others-dev messages with invented text |
+|---|---|---|---|---|
+| Full pipeline | 0.870 | 0.859 | – | 2 |
+| Without token repair | 0.870 | 0.852 | −0.007 [−0.015, −0.001] | 2 (8 messages fall back to the rules) |
+| Without output checks (and so without repair) | 0.870 | 0.860 | +0.001 [−0.000, +0.002] | **10** |
+| Without protected spans | 0.870 | 0.860 | +0.000 [−0.001, +0.002] | 2 |
+| Without the English guard | 0.870 | 0.859 | 0.000 | 2 |
+| The model alone, every guard off | 0.870 | 0.861 | +0.001 [−0.000, +0.003] | 10 |
+| The rules alone (the simpler design) | 0.762 | 0.748 | – | 0 |
+
+**Word accuracy hides what the checks do.** Without them, 8 more others-dev messages (4%) reach the person with
+visibly broken text, each one word, so the score barely moves: half-Arabic half-Latin words (كatar, حبيbi, وray), a
+typed word swapped for another (`angle` for `angel`, `program` for `programe`), typed French turned to nonsense
+(`je l aime` → `je la cœur`), an accent added (`chèvre`). With the checks each was caught and repaired; repair is what
+keeps that from costing accuracy (without it those messages fall back to the rules, −0.007).
+
+**The dev sets barely test the other guards**, so they were also run on 32 stress messages (the 22 security tests
+and 10 plain-English chat lines; `eval/results/20261130-guard-stress-fixtures`), on `main`'s engine, before the
+security fixes of the same day (THREAT_MODEL.md, "Security tests"), so they measure the guards `main` has:
+
+| Configuration | Pass | What failed |
+|---|---|---|
+| Full pipeline | 31 of 32 | One English line had its comma turned Arabic (the guard did not see it as English) |
+| Without the English guard | 29 of 32 | Three plain-English lines changed (commas turned Arabic) |
+| Without output checks, or protected spans | 31 of 32 | The same one line |
+| Every guard off | 29 of 32 | The three English lines |
+
+**What this means for the boundary.**
+
+- **The model makes the decision that rules cannot**: the rules alone score 0.11 lower on both sets.
+- **Output checks plus repair are justified by what the person sees**, not by the score: 4% of others-dev messages
+  would show broken words without them. They are cheap (under 3 ms, OBSERVABILITY.md).
+- **Protected spans showed no measured gain with v5**: the model kept every typed number and link in these runs. They
+  stay because the requirement is exactness by construction: with spans the model cannot change an amount, without
+  them it merely did not here. That is a guarantee, not a measured improvement, and is reported as such.
+- **The English guard** keeps plain English untouched (9 of 10 lines, 7 of 10 without it) and saves the model call.
+
+Runs: the fourteen `eval/results/20261130-2*-engine-arabizi-llama3.2-1b-v5*-dev*` and `…-engine-rules-dev*` folders.
 
 ## Reproducing a baseline from a fresh clone (11 Nov 2026)
 

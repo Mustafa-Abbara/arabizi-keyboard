@@ -93,10 +93,10 @@ def ft_systems(manifest: Path = MODELS_MANIFEST) -> dict[str, Callable[[], Syste
 
 
 def _engine(model_id: str | None, repair: bool = True, keyboard_deadline: bool = False,
-            pin: bool = True) -> System:
+            pin: bool = True, ablate: str = "") -> System:
     from arabizi_eval import engine
 
-    return engine.EngineSystem(model_id, repair=repair, keyboard_deadline=keyboard_deadline, pin=pin)
+    return engine.EngineSystem(model_id, repair=repair, keyboard_deadline=keyboard_deadline, pin=pin, ablate=ablate)
 
 
 def engine_systems(manifest: Path = MODELS_MANIFEST) -> dict[str, Callable[[], System]]:
@@ -108,7 +108,12 @@ def engine_systems(manifest: Path = MODELS_MANIFEST) -> dict[str, Callable[[], S
     return {"engine-rules": partial(_engine, None), **{f"engine-{m['id']}": partial(_engine, m["id"]) for m in models},
             **{f"engine-{m['id']}-norepair": partial(_engine, m["id"], False) for m in models},
             **{f"engine-{m['id']}-kb": partial(_engine, m["id"], True, True) for m in models},
-            **{f"engine-{m['id']}-kb-nopin": partial(_engine, m["id"], True, True, False) for m in models}}
+            **{f"engine-{m['id']}-kb-nopin": partial(_engine, m["id"], True, True, False) for m in models},
+            # What each guard adds (docs/EVAL.md): one switched off at a time, and the model with none.
+            **{f"engine-{m['id']}-no{g}": partial(_engine, m["id"], True, False, True, g)
+               for m in models for g in ("checks", "spans", "english")},
+            **{f"engine-{m['id']}-raw": partial(_engine, m["id"], False, False, True, "checks,spans,english")
+               for m in models}}
 
 
 REGISTRY: dict[str, Callable[[], System]] = {

@@ -50,6 +50,20 @@ public final class Engine: @unchecked Sendable {  // immutable after init; the g
     /// Step 4 (token repair, ADR 0023); off only to measure what it adds (arabizi-cli --no-repair).
     public let repairTokens: Bool
 
+    /// Guards switched off to measure what each adds (docs/EVAL.md, "What each guard adds"); only arabizi-cli sets
+    /// them, never a keyboard.
+    public struct Ablation: OptionSet, Sendable {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        /// The model's finished answer is used as it is: no output checks, no repair.
+        public static let noChecks = Ablation(rawValue: 1)
+        /// Numbers, links and emails go to the model as typed instead of as placeholders.
+        public static let noProtectedSpans = Ablation(rawValue: 2)
+        /// Plain English goes to the model too.
+        public static let noEnglishGuard = Ablation(rawValue: 4)
+    }
+    public var ablation: Ablation = []
+
     /// For tests and hosts that build the parts themselves.
     public init(config: EngineConfig, rules: RuleConverter, generator: (any TextGenerator)?,
                 template: PromptTemplate?, modelState: ModelState, repairTokens: Bool = true,
@@ -182,7 +196,7 @@ public final class Engine: @unchecked Sendable {  // immutable after init; the g
             lap("route")
             return respond(text, .passthrough)
         }
-        if let englishGuard, englishGuard.isEnglish(text) {
+        if !ablation.contains(.noEnglishGuard), let englishGuard, englishGuard.isEnglish(text) {
             route = "english"
             reason = "english"
             lap("route")
@@ -201,7 +215,8 @@ public final class Engine: @unchecked Sendable {  // immutable after init; the g
             return fallback(.fallbackModelUnavailable)
         }
         lap("route")
-        let protected = ProtectedSpans.protect(text)
+        let protected = ablation.contains(.noProtectedSpans) ? ProtectedText(masked: text, spans: [])
+            : ProtectedSpans.protect(text)
         let words = protected.masked.split(whereSeparator: \.isWhitespace).count
         let limit = min(10 * words + 32, config.maxOutputTokens)
         lap("protect")
@@ -225,6 +240,13 @@ public final class Engine: @unchecked Sendable {  // immutable after init; the g
             reason = "token limit \(limit)"
             return fallback(.fallbackCheckFailed)
         case .endOfTurn:
+            if ablation.contains(.noChecks) {  // the answer as the model wrote it, its placeholders put back if it can
+                let answer = Self.clean(generation.text)
+                guard !answer.isEmpty else { return fallback(.fallbackCheckFailed) }
+                let restored = ProtectedSpans.restore(answer, spans: protected.spans) ?? answer
+                lap("check")
+                return respond(kept(restored, typed: text), .model)
+            }
             let checked = checks.check(Self.clean(generation.text), for: protected)
             lap("check")
             switch checked {
