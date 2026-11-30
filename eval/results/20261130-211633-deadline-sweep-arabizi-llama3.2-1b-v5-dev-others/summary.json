@@ -1,0 +1,100 @@
+{
+  "model": "arabizi-llama3.2-1b-v5",
+  "set": "others dev",
+  "messages": 200,
+  "data_sha256": "62c3520278c2f833c404774aa44352db7e74a7de174e793efed87bc408f6048b",
+  "git_sha": "c03a46b-dirty",
+  "created": "2026-11-30T21:16:33",
+  "factors": [
+    {
+      "factor": 0.5,
+      "word_accuracy": 0.7542,
+      "vs_no_limit": [
+        -0.1052,
+        -0.1233,
+        -0.0869
+      ],
+      "timeouts": 181,
+      "timeout_rate": 0.905,
+      "latency_ms_p50": 934,
+      "latency_ms_p95": 1419,
+      "seconds_lost_to_timeouts_per_100_messages": 92.67,
+      "mean_seconds_per_message": 0.999
+    },
+    {
+      "factor": 0.75,
+      "word_accuracy": 0.7754,
+      "vs_no_limit": [
+        -0.0839,
+        -0.1016,
+        -0.0661
+      ],
+      "timeouts": 141,
+      "timeout_rate": 0.705,
+      "latency_ms_p50": 1398,
+      "latency_ms_p95": 2119,
+      "seconds_lost_to_timeouts_per_100_messages": 108.94,
+      "mean_seconds_per_message": 1.422
+    },
+    {
+      "factor": 1.0,
+      "word_accuracy": 0.8427,
+      "vs_no_limit": [
+        -0.0166,
+        -0.0268,
+        -0.0073
+      ],
+      "timeouts": 27,
+      "timeout_rate": 0.135,
+      "latency_ms_p50": 1621,
+      "latency_ms_p95": 2662,
+      "seconds_lost_to_timeouts_per_100_messages": 28.02,
+      "mean_seconds_per_message": 1.642
+    },
+    {
+      "factor": 1.5,
+      "word_accuracy": 0.8593,
+      "vs_no_limit": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "latency_ms_p50": 1380,
+      "latency_ms_p95": 2521,
+      "seconds_lost_to_timeouts_per_100_messages": 0.0,
+      "mean_seconds_per_message": 1.483
+    },
+    {
+      "factor": 2.0,
+      "word_accuracy": 0.8593,
+      "vs_no_limit": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "latency_ms_p50": 1290,
+      "latency_ms_p95": 2346,
+      "seconds_lost_to_timeouts_per_100_messages": 0.0,
+      "mean_seconds_per_message": 1.384
+    },
+    {
+      "factor": "no limit",
+      "word_accuracy": 0.8593,
+      "vs_no_limit": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timeouts": 0,
+      "timeout_rate": 0.0,
+      "latency_ms_p50": 1300,
+      "latency_ms_p95": 2366,
+      "seconds_lost_to_timeouts_per_100_messages": 0.0,
+      "mean_seconds_per_message": 1.379
+    }
+  ]
+}

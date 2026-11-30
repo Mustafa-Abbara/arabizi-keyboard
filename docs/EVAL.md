@@ -490,6 +490,39 @@ writer groups, and v5 (10 s deadline) differs between them by more than the pool
 The groups span 0.034, about six times the pooled interval's half-width. So a new writer should expect roughly
 0.89 to 0.93, not 0.919 to 0.932. Recording a writer id on each held-out sentence would allow a proper interval over
 writers; with three groups, a bootstrap over them would mean little.
+## The deadline as the limiting condition (30 Nov 2026)
+
+The keyboard gives the model 1.5 s (+120 ms per word over 8, at most 3 s), then answers with the rules. On a
+laptop's processor that limit binds. `python -m arabizi_eval.deadline_sweep --others` converts every others-dev
+message (200, the longest set) at 0.5, 0.75, 1, 1.5 and 2 times that deadline and with no limit, the deadlines one
+after another for each message in a rotating order, so a change in the computer's speed falls on all of them alike.
+v5, the Windows laptop (Intel i7-10870H, processor only), **on a day it ran slower than usual** (other programs busy):
+at 1× it timed out on 27 messages, against 5 on 25 Nov.
+
+| Deadline | Word accuracy | Against no limit [95%] | Timeouts | Seconds waited on timed-out attempts, per 100 messages |
+|---|---|---|---|---|
+| 0.5× | 0.754 | −0.105 [−0.123, −0.087] | 181 | 92.7 |
+| 0.75× | 0.775 | −0.084 [−0.102, −0.066] | 141 | 108.9 |
+| **1× (today's keyboard)** | **0.843** | **−0.017 [−0.027, −0.007]** | **27** | **28.0** |
+| 1.5× | 0.859 | 0 | 0 | 0 |
+| 2× | 0.859 | 0 | 0 | 0 |
+| No limit (10 s) | 0.859 | – | 0 | 0 |
+
+**What the failed attempts cost.** The 27 messages that time out at 1× (median 13 words) wait 2.08 s on average and
+then get the rules' answer; at 1.5× the same messages finish with the model's answer in 2.11 s on average. The
+deadline is not saving the person time on them: it gives up just before the answer, and the rules' answer is worse
+(0.63 word accuracy against 0.86 for the model's, OBSERVABILITY.md). Counted in, the failed attempts cost 28 s of
+waiting per 100 messages and 0.017 of accuracy.
+
+**Where this changes the recommendation.** On a processor-only machine the keyboard should give the model 1.5 times
+the deadline (2.25 s, +180 ms per word over 8, at most 4.5 s): no timeouts here, full accuracy, and the person waits
+about as long on the slow messages. On the 8 GB Mac (Metal), v5 answers others dev in 328 ms at the median with no
+timeouts, so its deadline does not bind and stays as it is. The deadline still matters as a bound: it is what keeps a
+stuck model from holding the keyboard. This is a product change (`config/engine.json`, per platform), not made here.
+
+Latency between deadlines is not compared: the order of runs favours some deadlines (1.5× always follows a complete
+run of the same text), so only the timeouts, the accuracy and the paired times of the timed-out messages are read
+from this sweep. Run: `eval/results/20261130-211633-deadline-sweep-arabizi-llama3.2-1b-v5-dev-others`.
 
 ## Reproducing a baseline from a fresh clone (11 Nov 2026)
 
