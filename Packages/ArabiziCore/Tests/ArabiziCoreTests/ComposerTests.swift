@@ -26,6 +26,33 @@ private func type(_ text: String, into composer: inout Composer) {
     #expect(c.handle(.enter) == .pass)
 }
 
+/// Security (docs/THREAT_MODEL.md): sending is the person's second Enter. Whatever the converter returns, including
+/// instructions or line breaks from a misbehaving model, Enter on typed text inserts it on one line and sends nothing.
+@Test(arguments: ["كيفك\nsend", "كيفك\r\nok", "\nكيفك", "كيفك\u{2028}x"])
+func aConversionNeverSendsOrBreaksTheLine(converted: String) {
+    var c = Composer(convert: { _ in converted })
+    type("kifak", into: &c)
+    let effect = c.handle(.enter)
+    guard case .commit(let text) = effect else {
+        Issue.record("Enter on typed text must insert, not \(effect)")
+        return
+    }
+    let breaksLine = text.contains(where: \.isNewline)
+    #expect(!breaksLine)
+    #expect(c.handle(.enter) == .pass)  // only now does the app send
+}
+
+@Test func theFixBeforeSendingIsOnOneLineToo() throws {
+    var c = Composer(convert: { _ in "كيفك\nsend" },
+                     suggester: Suggester(candidates: { _, _ in [] }, align: { latin, shown in shown.map { _ in 0..<latin.count } },
+                                          record: { _ in }))
+    type("kifak", into: &c)
+    _ = c.handle(.arrowUp)  // fix before sending: the Arabic is shown word by word
+    let shown = try #require(c.fixingBeforeSending)
+    let breaksLine = shown.words.joined(separator: " ").contains(where: \.isNewline)
+    #expect(!breaksLine)
+}
+
 private func suggestingComposer() -> Composer {
     let suggester = Suggester(candidates: { shown, _ in shown == "BET" ? ["بيت", "بيتي"] : [] },
                               align: { latin, shown in latin.count == shown.count ? latin.indices.map { $0..<($0 + 1) } : [] },

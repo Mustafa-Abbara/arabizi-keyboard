@@ -325,7 +325,7 @@ public struct Composer {
         case .arrowUp where !buffer.isEmpty:
             // Fix before sending: the Arabic of what is typed, with the last word selected, before it is committed.
             let latin = buffer
-            guard var started = startSuggesting(Conversion(latin: latin, converted: ready(latin) ?? convert(latin)))
+            guard var started = startSuggesting(Conversion(latin: latin, converted: oneLineConversion(latin)))
             else { return .consume }
             started.beforeSending = true
             buffer = ""
@@ -627,9 +627,18 @@ public struct Composer {
     /// Converts and remembers what is committed: with direction marks when it mixes Arabic and English, so ⌘Z and ↑
     /// after converting find exactly the text the app holds.
     private mutating func convertAndRemember(_ latin: String) -> String {
-        let converted = DirectionMarks.marked(ready(latin) ?? convert(latin))
+        let converted = DirectionMarks.marked(oneLineConversion(latin))
         lastConversion = Conversion(latin: latin, converted: converted)
         return converted
+    }
+
+    /// The conversion of `latin` on one line. A line break inserted into a chat app can send the message, and
+    /// sending is the person's second Enter alone (docs/THREAT_MODEL.md): whatever the converter returns, its line
+    /// breaks become spaces. The engine already keeps only the model's first line; this holds for any converter.
+    private func oneLineConversion(_ latin: String) -> String {
+        let text = ready(latin) ?? convert(latin)
+        guard text.contains(where: \.isNewline) else { return text }
+        return String(text.map { $0.isNewline ? " " : $0 })
     }
 
     private mutating func take() -> String {

@@ -124,6 +124,9 @@ public final class LlamaModel: TextGenerator, WordGuessing, @unchecked Sendable 
     private var suffixLength: Int?
     private var lastPrompt: [llama_token] = []
     private var lastAnswer: [llama_token] = []
+    /// The prompt template (behind `lock`): with it, the person's text between its prefix and suffix is tokenized as
+    /// plain text, so typing `<|eot_id|>` cannot end the turn (docs/THREAT_MODEL.md, "Security tests").
+    private var template: PromptTemplate?
     private let lock = NSLock()
     private var freed = false
     /// Uptime in nanoseconds after which llama_decode aborts; read by the C abort callback.
@@ -198,6 +201,30 @@ public final class LlamaModel: TextGenerator, WordGuessing, @unchecked Sendable 
         cached = []
     }
 
+    /// Use `template` to tell the person's text from the template around it: the template's special tokens are
+    /// parsed, and text that only looks like one (`<|eot_id|>`, `<|im_start|>`) is plain text. Without a template,
+    /// or for a prompt that does not have this template around it, the whole prompt is parsed as before.
+    public func useTemplate(_ template: PromptTemplate) {
+        lock.lock()
+        defer { lock.unlock() }
+        self.template = template
+    }
+
+    /// The tokens of a rendered prompt: the template's prefix and suffix with their special tokens, the text between
+    /// them as plain text. For any normal text these are the tokens the whole prompt gives.
+    func promptTokens(_ prompt: String) throws -> [llama_token] {
+        guard let template, !template.prefix.isEmpty, prompt.hasPrefix(template.prefix),
+              prompt.hasSuffix(template.suffix) else { return try tokenize(prompt) }
+        let scalars = Array(prompt.unicodeScalars)
+        let start = template.prefix.unicodeScalars.count, end = scalars.count - template.suffix.unicodeScalars.count
+        guard end > start else { return try tokenize(prompt) }
+        let text = String(String.UnicodeScalarView(scalars[start..<end]))
+        var tokens = try tokenize(template.prefix)
+        tokens += try tokenize(text, special: false, addBOS: false)
+        if !template.suffix.isEmpty { tokens += try tokenize(template.suffix, special: true, addBOS: false) }
+        return tokens
+    }
+
     /// Free the model and context once; after this, `generate` throws. Waits for a running generation.
     fileprivate func freeResources() {
         lock.lock()
@@ -232,7 +259,7 @@ public final class LlamaModel: TextGenerator, WordGuessing, @unchecked Sendable 
         // A conversion never reuses the last one's text (reusing a part that varies changes the arithmetic, and so
         // a few greedy answers): it starts from an empty cache, or from the pinned instruction alone (`begin`). It
         // leaves its prompt and answer for the guesses.
-        let prompt = try tokenize(prompt)
+        let prompt = try promptTokens(prompt)
         let promptTokens = prompt.count
         guard prompt.count + maxTokens <= contextLength else {
             throw LlamaError.promptTooLong(tokens: prompt.count, limit: contextLength - maxTokens)
@@ -392,7 +419,7 @@ public final class LlamaModel: TextGenerator, WordGuessing, @unchecked Sendable 
         abortAt.pointee = deadline
         defer { abortAt.pointee = .max }
         let memory = llama_get_memory(context)
-        var tokens = try tokenize(prompt)
+        var tokens = try promptTokens(prompt)
         if !answerSoFar.isEmpty { tokens += try tokenize(answerSoFar, special: false) }
         guard tokens.count + depth + 1 <= contextLength else {
             throw LlamaError.promptTooLong(tokens: tokens.count, limit: contextLength - depth - 1)

@@ -111,7 +111,7 @@ nothing is ever sent.
 | 7. Traces and diagnosis | `docs/OBSERVABILITY.md`, `evalrun ops`, traces in every run's `predictions.jsonl` |
 | 8. Constraint and cost | `docs/EVAL.md` ("Speed on the Mac", "Speed on Windows"); Q4 against Q8 and Q3 (report §10) |
 | 9. Failure handling | `docs/FAILURE_MATRIX.md` |
-| 10. Security and human control | `docs/THREAT_MODEL.md`; `arabizi-engine-check` (Mac network blocked) |
+| 10. Security and human control | `docs/THREAT_MODEL.md`, "Security tests": what is protected, the control, and the test for each; 22 real-model injection tests (`python -m arabizi_eval.security`); `arabizi-engine-check` (Mac network blocked) |
 | 11. Error analysis and regression | `docs/EVAL.md` error tables; `docs/MODEL_V4.md` (fixes aimed at measured errors) |
 | 12. Engineering quality | `README.md` repository map; CI in `.github/workflows/` |
 | 13. Reproducibility and report | This page; the reproducibility drill in `docs/EVAL.md`; the technical report |
