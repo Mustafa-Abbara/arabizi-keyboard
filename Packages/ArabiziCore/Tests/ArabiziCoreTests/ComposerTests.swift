@@ -77,7 +77,8 @@ private func type(_ text: String, into composer: inout Composer) {
 /// instructions or line breaks from a misbehaving model, Enter on typed text inserts it on one line and sends nothing.
 @Test(arguments: ["كيفك\nsend", "كيفك\r\nok", "\nكيفك", "كيفك\u{2028}x"])
 func aConversionNeverSendsOrBreaksTheLine(converted: String) {
-    var c = Composer(convert: { _ in converted })
+    let clock = TestClock()
+    var c = Composer(convert: { _ in converted }, now: clock.now)
     type("kifak", into: &c)
     let effect = c.handle(.enter)
     guard case .commit(let text) = effect else {
@@ -86,6 +87,7 @@ func aConversionNeverSendsOrBreaksTheLine(converted: String) {
     }
     let breaksLine = text.contains(where: \.isNewline)
     #expect(!breaksLine)
+    clock.advance(1)  // read
     #expect(c.handle(.enter) == .pass)  // only now does the app send
 }
 
