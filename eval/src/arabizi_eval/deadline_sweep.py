@@ -1,4 +1,4 @@
-"""The deadline as the limiting condition (grading criterion 8; docs/EVAL.md, "The deadline").
+"""The deadline as the limiting condition (docs/EVAL.md, "The deadline").
 
   uv run --project eval python -m arabizi_eval.deadline_sweep [--others] [--model ID] [--factors 0.5,0.75,1,1.5,2,0]
 

@@ -1,8 +1,7 @@
 # Who needs Harfi: the evidence
 
-Grading criterion 1 asks who faces the problem and how often it matters, from records, observations or published
-evidence. This page holds all three: published studies, the messages the project collected, and (to be filled in by
-the team) a short survey and a timed run of today's workflow.
+Who faces the problem Harfi solves, and how often it matters. Three kinds of evidence: published studies, the
+messages the project collected, and (to be filled in by the team) a short survey and a timed run of today's workflow.
 
 ## Published evidence
 
