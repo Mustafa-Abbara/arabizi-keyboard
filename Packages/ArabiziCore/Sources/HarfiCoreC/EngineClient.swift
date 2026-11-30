@@ -23,7 +23,8 @@ final class EngineClient: @unchecked Sendable {  // `lastStart` is behind `lock`
     private let settings = UserSettingsFile()
 
     /// nil without the config, harfi-engine.exe or the account's SID: the keyboard then keeps to its own rules.
-    init?(folder: URL) {
+    /// `pipeName` replaces the engine's own pipe in tests, where a stand-in engine misbehaves on purpose.
+    init?(folder: URL, pipeName: String? = nil) {
         let engine = folder.appending(path: "harfi-engine.exe")
         guard FileManager.default.fileExists(atPath: engine.path),
               let config = try? EngineConfig(configDirectory: folder.appending(path: "config")),
@@ -31,7 +32,7 @@ final class EngineClient: @unchecked Sendable {  // `lastStart` is behind `lock`
         self.config = config
         self.engine = engine
         self.sid = sid
-        pipeName = EngineService.pipeName(sid: sid)
+        self.pipeName = pipeName ?? EngineService.pipeName(sid: sid)
     }
 
     /// Starts the engine early, when the keyboard is first used, so the model is loaded before the first Enter.
