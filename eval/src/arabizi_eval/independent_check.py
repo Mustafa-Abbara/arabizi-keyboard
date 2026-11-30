@@ -1,4 +1,4 @@
-"""An independent judge of Harfi's answers on fresh messages (grading criterion 5; docs/INDEPENDENT_CHECKS.md).
+"""An independent judge of Harfi's answers on fresh messages (docs/INDEPENDENT_CHECKS.md).
 
   uv run --project eval python -m arabizi_eval.independent_check sheet RUN_DIR ROWS.jsonl OUT_DIR [--n 100]
   uv run --project eval python -m arabizi_eval.independent_check score SHEET.csv KEY.json

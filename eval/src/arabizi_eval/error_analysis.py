@@ -1,4 +1,4 @@
-"""Every wrong word, sorted by cause and by consequence (grading criterion 11; docs/EVAL.md, "Error analysis").
+"""Every wrong word, sorted by cause and by consequence (docs/EVAL.md, "Error analysis").
 
   uv run --project eval python -m arabizi_eval.error_analysis RUN_DIR [RUN_DIR ...] [--out DIR]
 

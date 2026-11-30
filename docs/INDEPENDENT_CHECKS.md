@@ -1,7 +1,8 @@
 # Independent checks
 
-Two checks that only someone who did not build Harfi can make: rerunning the main result from scratch (grading
-criterion 13), and judging Harfi's answers on fresh messages without seeing the reference (criterion 5). Each takes
+Two checks that only someone who did not build Harfi can make: rerunning the main result from scratch, which shows
+the instructions work for a stranger, and judging Harfi's answers on fresh messages without seeing the reference,
+which checks the automatic scoring against a person's reading. Each takes
 one to two hours. Results go in `docs/EVAL.md` under the reviewer's name.
 
 ## 1. Rerun the main result from a fresh clone (about 2 hours, mostly downloads)

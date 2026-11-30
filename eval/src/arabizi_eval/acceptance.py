@@ -1,4 +1,4 @@
-"""The acceptance test and when a person should review (grading criterion 2; docs/EVAL.md, "Acceptance").
+"""The acceptance test and when a person should review (docs/EVAL.md, "Acceptance").
 
   uv run --project eval python -m arabizi_eval.acceptance collect ROWS.jsonl OUT_DIR [--model ID]
   uv run --project eval python -m arabizi_eval.acceptance calibrate RUN_DIR [RUN_DIR ...]
