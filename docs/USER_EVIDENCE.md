@@ -49,8 +49,25 @@ each, time two ways, from the moment the Arabizi is typed until the Arabic is in
 1. **Today:** copy, open Yamli in a browser, paste, accept or fix each word, copy, go back, paste.
 2. **Harfi:** press Enter, read, fix a word with ↑ if needed.
 
-| Message (words) | Today: seconds | Today: app switches | Today: words wrong | Harfi: seconds | Harfi: words wrong |
+**Done 30 Nov 2026 by Moustafa**, on three messages from the public dev set (so the references are known), timed with a
+stopwatch from "typed" to "ready to send", Yamli first for each message. The final texts were scored against the
+`testset-v1.3` references (`metrics.score_sentence`).
+
+| Message (words) | Today: seconds | Today: app switches | Today: words right | Harfi: seconds | Harfi: words right |
 |---|---|---|---|---|---|
-| *(to fill in)* | | | | | |
+| `eh sa7, bas mnee7 n3rf` (5) | 14 | 2 | 4 of 5 | 4 | 5 of 5 |
+| `el payslip tb3 hal shhr na2es 50$ w el mo7eseb 3emel 7alo msh sheyfne` (11) | 23 | 2 | 5 of 11 | 10 | 10 of 11 |
+| `el shaleh bleyle 250$, eza mn2ssma 3a 6 bttl3 mne7a` (9) | 18 | 2 | 3 of 9 | 7 | 6 of 9 |
+| **Total** | **55** | **6** | **12 of 25 (48%)** | **21** | **21 of 25 (84%)** |
+
+Today's way took 2.6 times as long, switched apps twice per message, sent each message to Yamli's server, and got
+half the words wrong: Yamli converts word by word, so it misread the English word (`payslip` → البيسلب), joins and
+numbers of letters (`hal shhr` → هل شهر, "is month") and the chalet (الشلح). Harfi kept the English word and the
+amounts and got most words right; its misses were the rare word `shaleh` (chalet) and `bleyle` (per night).
+
+**Limits.** Three messages, one person, who wrote these messages and built Harfi; Yamli was done first for each, so
+the second pass (Harfi) had the advantage of knowing the message, and in neither way were the remaining wrong words
+fixed, so the times are "to a draft ready to check". The accuracy gap matches the larger, automatic comparison on
+300 messages (Harfi 0.907, Yamli 0.514 on its 30; EVAL.md), which this small timing does not replace.
 
 Note that today's way sends each message to Yamli's server; Harfi's does not.
