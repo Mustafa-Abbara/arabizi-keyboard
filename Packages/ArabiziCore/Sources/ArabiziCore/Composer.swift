@@ -264,18 +264,32 @@ public struct Composer {
     /// A conversion already made for exactly this text (the live preview), used instead of converting again.
     private let ready: @Sendable (String) -> String?
     private let suggester: Suggester?
+    private let now: @Sendable () -> Date
+    /// When the last conversion was put into the app, for exactly one key press (as `lastConversion`).
+    private var convertedAt: Date?
+
+    /// The least time between a conversion appearing and an Enter that sends it. Sending is the person's second
+    /// Enter, after reading the Arabic; an Enter sooner than this was pressed before the Arabic could be read: a
+    /// double tap, or a key queued while a slow conversion ran (0.8 to 2.5 s on a laptop's processor), which would
+    /// otherwise send a message nobody read. People take at least about 0.2 s just to react to a change on screen, so
+    /// 0.3 s stops only Enters that cannot follow a reading (docs/THREAT_MODEL.md, "Security tests").
+    public static let minimumReadTime: TimeInterval = 0.3
 
     public init(convert: @escaping @Sendable (String) -> String, suggester: Suggester? = nil,
-                ready: @escaping @Sendable (String) -> String? = { _ in nil }) {
+                ready: @escaping @Sendable (String) -> String? = { _ in nil },
+                now: @escaping @Sendable () -> Date = { Date() }) {
         self.convert = convert
         self.suggester = suggester
         self.ready = ready
+        self.now = now
     }
 
     public mutating func handle(_ key: Key, context: Context = Context()) -> Effect {
         // A conversion can only be undone by the very next key press.
         let previous = lastConversion
         lastConversion = nil
+        let previousAt = convertedAt
+        convertedAt = nil
         if session != nil {
             return handleSuggestion(key)
         }
@@ -293,6 +307,9 @@ public struct Composer {
             if let at { caret = at + character.count }
             return .update(marked: buffer)
         case .enter:
+            if buffer.isEmpty, previous != nil, let previousAt, now().timeIntervalSince(previousAt) < Self.minimumReadTime {
+                return .consume  // too soon to have read the conversion: not sent; the next Enter sends
+            }
             return buffer.isEmpty ? .pass : .commit(convertAndRemember(take()))
         case .convertSelection:
             if !buffer.isEmpty {
@@ -629,6 +646,7 @@ public struct Composer {
     private mutating func convertAndRemember(_ latin: String) -> String {
         let converted = DirectionMarks.marked(oneLineConversion(latin))
         lastConversion = Conversion(latin: latin, converted: converted)
+        convertedAt = now()  // after the conversion: a slow one counts from when its text appears
         return converted
     }
 

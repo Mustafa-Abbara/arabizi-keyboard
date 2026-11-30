@@ -2,8 +2,22 @@ import Foundation
 import Testing
 @testable import ArabiziCore
 
+/// A clock that the test moves by hand (`advance`): Enter's timing against the conversion it follows.
+final class TestClock: @unchecked Sendable {
+    private let lock = NSLock()
+    private var time = Date(timeIntervalSinceReferenceDate: 0)
+    var now: @Sendable () -> Date { { [self] in lock.withLock { time } } }
+    func advance(_ seconds: TimeInterval) { lock.withLock { time += seconds } }
+}
+
+/// A person who reads: every look at the clock is a second later, so an Enter always follows a reading.
+private func readerClock() -> @Sendable () -> Date {
+    let clock = TestClock()
+    return { clock.advance(1); return clock.now() }
+}
+
 private func composer() -> Composer {
-    Composer(convert: { "<" + $0 + ">" })
+    Composer(convert: { "<" + $0 + ">" }, now: readerClock())
 }
 
 private func type(_ text: String, into composer: inout Composer) {
@@ -16,6 +30,39 @@ private func type(_ text: String, into composer: inout Composer) {
     var c = composer()
     #expect(c.handle(.text("k")) == .update(marked: "k"))
     #expect(c.handle(.text("i")) == .update(marked: "ki"))
+}
+
+/// Security (docs/THREAT_MODEL.md): an Enter too soon after a conversion to have read it (a double tap, or one
+/// queued while a slow conversion ran) is not sent; the person's next Enter sends.
+@Test func anEnterTooSoonAfterAConversionDoesNotSend() {
+    let clock = TestClock()
+    var c = Composer(convert: { "<" + $0 + ">" }, now: clock.now)
+    type("shu 3am", into: &c)
+    #expect(c.handle(.enter) == .commit("<shu 3am>"))
+    clock.advance(0.05)  // the second tap of a double tap, or a key queued during the conversion
+    #expect(c.handle(.enter) == .consume)
+    clock.advance(1)
+    #expect(c.handle(.enter) == .pass)  // read, then sent
+}
+
+@Test func anEnterAfterAReadingSends() {
+    let clock = TestClock()
+    var c = Composer(convert: { "<" + $0 + ">" }, now: clock.now)
+    type("shu 3am", into: &c)
+    _ = c.handle(.enter)
+    clock.advance(Composer.minimumReadTime)
+    #expect(c.handle(.enter) == .pass)
+}
+
+@Test func onlyTheKeyRightAfterAConversionIsTimed() {
+    let clock = TestClock()
+    var c = Composer(convert: { "<" + $0 + ">" }, now: clock.now)
+    _ = c.handle(.enter)  // nothing typed: no conversion, the app's own Enter
+    #expect(c.handle(.enter) == .pass)  // never held back
+    type("kifak", into: &c)
+    _ = c.handle(.enter)
+    _ = c.handle(.other)  // something else happened in between
+    #expect(c.handle(.enter) == .pass)
 }
 
 @Test func enterConvertsWithoutSendingThenSecondEnterSends() {
