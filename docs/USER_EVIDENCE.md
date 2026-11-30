@@ -61,8 +61,9 @@ stopwatch from "typed" to "ready to send", Yamli first for each message. The fin
 | **Total** | **55** | **6** | **12 of 25 (48%)** | **21** | **21 of 25 (84%)** |
 
 Today's way took 2.6 times as long, switched apps twice per message, sent each message to Yamli's server, and got
-half the words wrong: Yamli converts word by word, so it misread the English word (`payslip` → البيسلب), joins and
-numbers of letters (`hal shhr` → هل شهر, "is month") and the chalet (الشلح). Harfi kept the English word and the
+half the words wrong: Yamli converts word by word, so it turned the English word into Arabic letters (`payslip` →
+البيسلب), kept `hal shhr` as two words with the wrong meaning (هل شهر, "is month?" for "this month") and misread
+the chalet (الشلح). Harfi kept the English word and the
 amounts and got most words right; its misses were the rare word `shaleh` (chalet) and `bleyle` (per night).
 
 **Limits.** Three messages, one person, who wrote these messages and built Harfi; Yamli was done first for each, so
