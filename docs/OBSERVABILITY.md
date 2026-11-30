@@ -107,6 +107,54 @@ What the traces show:
 The run folders are `eval/results/20261125-072719-…-v5-kb-dev-others` and `20261125-072904-…-v5-kb-dev`; the
 summaries come from `evalrun ops` on each.
 
+## A fault found from a trace (30 Nov 2026)
+
+**The trace.** In the 25 Nov run on frozen dev, one message fell back to the rules (`hw-0019`, `3amte 3emle regime mn
+3 snen …`). Its trace said where:
+
+```json
+{"route": "model", "outcome": "fallbackCheckFailed", "reason": "check: new Latin words (1)", "stop": "endOfTurn",
+ "spans": [… {"name": "generate", "ms": 1459.59}, {"name": "check", "ms": 1.16}, {"name": "repair", "ms": 1.71},
+           {"name": "rules", "ms": 0.33}]}
+```
+
+The model finished its answer, the output check found one Latin word that was not typed, and token repair ran and
+gave up. So the fault was between the model's answer and the repair, not in the model's speed or in the rules.
+
+**The cause.** The model's raw answer for that message (printed once, by hand, for this diagnosis only):
+
+```
+typed:  3amte 3emle regime mn ⟦0⟧ snen w b3da btekon halawet jbn kl ahad
+model:  عمتي عاملة régime من ⟦0⟧ سنين وبعدا بتكون حلاوة جبن كل احد
+```
+
+The model kept the French word but wrote it with its accent. `régime` is not a typed word, so the check was right to
+stop it. The repair is meant to fix exactly such a word, but it keeps only the ASCII letters of the word before
+searching the input (`rgime`), found no input word containing that, and gave up. So the whole answer went to the
+rules, though only one word was wrong.
+
+**The fix.** When an answer word equals a typed word once its accents are removed, the repair writes the word as it
+was typed (`Engine.repair`, `withoutAccents`). An accented word that was not typed still fails the check. Regression
+tests: `anInputWordWrittenWithAccentsGetsItsTypedSpellingBack` (this message, and a capital `Café` for the typed
+`Cafe`) and `anAccentedWordThatWasNotTypedStillGivesTheRules`.
+
+**The retest.** Both dev sets with a 10 s deadline, so that no timeout can hide the change, against the runs of 23
+Nov made the same way before the fix:
+
+| Dev set | Before | After | Messages that changed |
+|---|---|---|---|
+| Frozen dev (104) | 0.870, 1 fallback | 0.870, 0 fallbacks | `hw-0019`: the model's answer kept, `regime` as typed; 8 of 13 words either way |
+| Others dev (200) | 0.857, 1 fallback | 0.859, 0 fallbacks | `hw-7037`: the same fault (`chèvre` for the typed `chevre`), 9 → 15 of 20 words right |
+
+No other message changed on either set. The retest found a second case of the same fault that the first trace did
+not show. Runs: `eval/results/20261123-091437-…-v5-dev` and `20261123-091302-…-v5-dev-others` (before),
+`20261130-191045-…-v5-dev` and `20261130-191550-…-v5-dev-others` (after).
+
+**A second finding from the same day's traces.** The keyboard-deadline rerun of frozen dev (`20261130-190333-…-v5-kb-
+dev`) scored 0.860 instead of 0.870. Its traces showed why: 6 timeouts, and they were the first 6 messages after the
+model loaded (`hw-0003` to `hw-0019`). Every later message finished in time. It was a cold start on the Windows
+laptop, not a change in the model or the fix. On the 25 Nov run the same messages had all finished in time.
+
 ## What is not done, on purpose
 
 **No telemetry.** Harfi never sends traces anywhere, and there is no dashboard of real use: monitoring real use would
