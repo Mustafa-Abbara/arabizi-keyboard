@@ -1,4 +1,4 @@
-# Build Roadmap, Phase 1: Fine-tuned Arabizi Translator + macOS Keyboard (EECE 503N/798S, Fall 2026)
+# Build Roadmap, Phase 1: Fine-tuned Arabizi Translator + macOS Keyboard (EECE 503P, Fall 2026)
 
 > **This roadmap replaces the v1 agentic roadmap for now** ([ADR 0010](decisions/0010-phase1-pivot.md)). **Moustafa builds Phase 1 alone** ([ADR 0011](decisions/0011-solo-build.md)), so every stage is owned by Moustafa and stages run mostly one after another. The v1 plan is kept unchanged in [archive/ROADMAP_v1_agentic.md](archive/ROADMAP_v1_agentic.md) and is still a valid reference for anything this file does not cover (IME details, CI, security). Choices tagged `[recommendation]` came from the assistant, not from the team, the instructor or the course brief.
 

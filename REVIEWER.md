@@ -4,7 +4,7 @@ Harfi is a keyboard for macOS and Windows. You type a message in Lebanese Arabiz
 message becomes Lebanese Arabic script in place; a second Enter sends it. A fine-tuned 1B model runs on the user's
 own computer, inside a workflow of deterministic checks that falls back to rules whenever the model is slow or wrong.
 This page gives one representative case, one difficult case, the commands that reproduce the main result, and where
-the evidence for each grading criterion is. Path A (application), EECE 503N/798S, Fall 2026.
+the evidence for each grading criterion is. Path A (application), EECE 503P, Fall 2026.
 
 ## Who needs it, and the claim
 
