@@ -1,5 +1,14 @@
 Harfi turns Lebanese Arabizi into Arabic as you type, entirely on your own computer.
 
+**New in 0.5.4** (Mac and Windows)
+
+- **No message is sent before you could read it:** every Enter pressed within 0.3 s of a conversion appearing is held back, so a double tap, or an Enter pressed while a slow conversion runs, no longer sends the Arabic unread. The next Enter sends as before.
+- **Typed text cannot take over the model:** chat-template words such as `<|eot_id|>` are read as plain text, and an answer with a number you did not type, or with invisible formatting characters, is never inserted: Harfi repairs it or converts with its rules. A conversion is always one line, since a line break can send in a chat app.
+- **English words typed with accents** (`régime`) come back as you typed them instead of sending the message to the rules.
+- The keyboard ignores an engine answer meant for another request and converts that message with its rules (a safeguard).
+
+The model is unchanged (v5): if you have it, it is not downloaded again.
+
 **New in 0.5.3** (Mac)
 
 - **The conversion engine no longer stops a minute after it starts:** in 0.5.x the Mac's engine crashed about a minute after each start. Harfi carried on with its rules and started it again, so typing never stopped, but some sentences came out from the less accurate rules and the model was loaded again each time. It now keeps running until 30 minutes without use, as intended.
