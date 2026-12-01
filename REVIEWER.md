@@ -98,7 +98,7 @@ eval/results/<run>/predictions.jsonl --split dev` rescores any run.
 **Reproduced independently** by Mohammad on 1 Dec 2026, from a fresh clone on his own laptop (Intel i7-1355U, Windows
 11): 0.770 and 0.886, the model's SHA-256 matched, 100% of answers from the model, and the failure case word for word
 (`docs/EVAL.md`, "Independent check: the main result rerun"). He also judged 100 answers to fresh real chats
-without the references: 88 to 95 he would send, and every one he judged wrong was also scored wrong, so the automatic
+without the references: 89 he would send as they stand, and every one he judged wrong was also scored wrong, so the automatic
 scores understate rather than overstate (`docs/EVAL.md`, "Independent check: a person judges 100 answers"). Latency depends on the machine (p50 186 ms on the Air, 783 ms on the Windows laptop's processor).
 Committed runs to compare with: `eval/results/20261122-080633-b0-dev`,
 `eval/results/20261125-072904-engine-arabizi-llama3.2-1b-v5-kb-dev` and
