@@ -451,7 +451,7 @@ that line up (8,321 words, 495 wrong):
   real chats only once.
 - **What the rest needs.** The ↑ list already starts on the least sure word and fixes most wrong words with one pick
   (README); the words no flag finds are mostly the model being confidently wrong about a rare word, which only more
-  data from new writers fixes (report section 10).
+  data from new writers fixes ([report](REPORT.pdf), section 11).
 ## Harfi against other tools (17–19 Nov 2026, rescored 1 Dec 2026)
 
 300 messages drawn at random (seed 20261117) from every set Harfi is measured on: 50 frozen test, 50 others test, 100
@@ -534,7 +534,7 @@ separate the causes: 66 were data faults (the reference), 195 the model's, none 
 
 **What remains, by consequence.** Of the 2,380 words of the messages that line up, 141 (5.9%) are wrong in a way
 that changes the meaning and 54 (2.3%) are misspelled with the meaning intact. The meaning-changing ones are the
-target: reading them (not counted), many are rare words, names and verb forms (person, tense, an object pronoun), which the ↑ list and more data from new writers address (report section 10). Scores on earlier dev
+target: reading them (not counted), many are rare words, names and verb forms (person, tense, an object pronoun), which the ↑ list and more data from new writers address ([report](REPORT.pdf), section 11). Scores on earlier dev
 versions are not comparable with these; the test sets are unchanged.
 
 ## Independent check: the main result rerun (1 Dec 2026)
@@ -635,7 +635,7 @@ run of the same text), so only the timeouts, the accuracy and the paired times o
 from this sweep. Run: `eval/results/20261130-211633-deadline-sweep-arabizi-llama3.2-1b-v5-dev-others`.
 ## What each guard adds (30 Nov 2026)
 
-The model is one step of a guarded workflow (report section 3). To justify each deterministic guard, each was switched
+The model is one step of a guarded workflow ([report](REPORT.pdf), section 3). To justify each deterministic guard, each was switched
 off in turn (`arabizi-cli --ablate checks|spans|english`, `--no-repair`; systems `engine-<id>-nochecks` and so on),
 v5, 10 s deadline, both dev sets, against the full pipeline and the rules alone:
 

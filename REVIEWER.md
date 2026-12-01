@@ -3,7 +3,7 @@
 Harfi is a keyboard for macOS and Windows. You type a message in Lebanese Arabizi, press Enter, and the whole
 message becomes Lebanese Arabic script in place; a second Enter sends it. A fine-tuned 1B model runs on the user's
 own computer, inside a workflow of deterministic checks that falls back to rules whenever the model is slow or wrong.
-This page gives one representative case, one difficult case, the commands that reproduce the main result, and where
+The technical report is [docs/REPORT.pdf](docs/REPORT.pdf). This page gives one representative case, one difficult case, the commands that reproduce the main result, and where
 the evidence for each grading criterion is. Path A (application), EECE 503P, Fall 2026.
 
 ## Who needs it, and the claim
@@ -146,7 +146,7 @@ sent.
 | 10. Security and human control | `docs/THREAT_MODEL.md`, "Security tests": what is protected, the control, and the test for each; 22 real-model injection tests (`python -m arabizi_eval.security`); `arabizi-engine-check` (Mac network blocked) |
 | 11. Error analysis and regression | `docs/EVAL.md` error tables; `docs/MODEL_V4.md` (fixes aimed at measured errors) |
 | 12. Engineering quality | `README.md` repository map; CI in `.github/workflows/` |
-| 13. Reproducibility and report | This page; the reproducibility drill in `docs/EVAL.md`; the technical report |
+| 13. Reproducibility and report | This page; the reproducibility drill in `docs/EVAL.md`; the technical report, [docs/REPORT.pdf](docs/REPORT.pdf) |
 
 **Known limits** (report §11): one annotator, the frozen test mostly by one writer, the Windows engine not sandboxed
 and slower on the processor, no study with outside users, desktop only.
