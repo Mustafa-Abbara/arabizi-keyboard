@@ -85,14 +85,18 @@ public final class EngineClient: @unchecked Sendable {  // `link` is behind `loc
         let deadlineMs = config.deadlineMs(for: text)  // longer messages get longer (ADR 0025)
         // "Faster preview" switched off: the service converts every text on its own.
         let incremental: Bool? = fasterPreview() ? nil : false
-        guard let proxy = proxy(),
-              let request = try? encoder.encode(ConvertRequest(text: text, deadlineMs: deadlineMs,
-                                                               incremental: incremental)) else { return nil }
+        let asked = ConvertRequest(text: text, deadlineMs: deadlineMs, incremental: incremental)
+        guard let proxy = proxy(), let request = try? encoder.encode(asked) else { return nil }
         let box = ReplyBox()
         proxy.convert(request) { data in box.set(data) }
         guard let data = box.wait(milliseconds: deadlineMs + Self.replyMarginMs),
               let response = try? JSONDecoder().decode(ConvertResponse.self, from: data) else {
             log.error("engine service did not answer in time: rules in the keyboard")
+            return nil
+        }
+        // An answer to another request is never taken for this one's (API_CONTRACTS.md): the rules answer instead.
+        guard response.id == asked.id else {
+            log.error("engine service answered another request: rules in the keyboard")
             return nil
         }
         log.info("converted by the engine: \(response.outcome.rawValue, privacy: .public) in \(response.latencyMs) ms")
@@ -106,13 +110,13 @@ public final class EngineClient: @unchecked Sendable {  // `link` is behind `loc
     /// there are none in time (no service, no model yet, the deadline passed): the ↑ list then stays as it is.
     public func wordGuesses(_ text: String, before: String) -> WordGuesses.Guesses? {
         let deadlineMs = WordGuesses.deadlineMs
-        guard let proxy = proxy(),
-              let request = try? encoder.encode(WordGuessRequest(text: text, before: before, count: WordGuesses.count,
-                                                                 deadlineMs: deadlineMs)) else { return nil }
+        let asked = WordGuessRequest(text: text, before: before, count: WordGuesses.count, deadlineMs: deadlineMs)
+        guard let proxy = proxy(), let request = try? encoder.encode(asked) else { return nil }
         let box = ReplyBox()
         proxy.wordGuesses(request) { data in box.set(data) }
         guard let data = box.wait(milliseconds: deadlineMs + Self.guessMarginMs),
-              let response = try? JSONDecoder().decode(WordGuessResponse.self, from: data) else {
+              let response = try? JSONDecoder().decode(WordGuessResponse.self, from: data),
+              response.id == asked.id else {  // an answer to another request is not this one's
             log.info("no word guesses in time")
             return nil
         }

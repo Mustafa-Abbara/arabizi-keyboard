@@ -24,27 +24,33 @@ private func installedFolder() throws -> URL {
     return folder
 }
 
-/// A stand-in engine: one pipe instance, one request read, then `behave` with the pipe.
+/// A stand-in engine: for each behaviour in turn, one connection, one request read, then the behaviour with the pipe
+/// and the request's id (the client opens a new connection for every request).
 private final class StandInEngine: @unchecked Sendable {
     let name = #"\\.\pipe\harfi-test-"# + UUID().uuidString
     private let ready = DispatchSemaphore(value: 0)
     private let finished = DispatchSemaphore(value: 0)
 
-    init(_ behave: @escaping @Sendable (HANDLE) -> Void) {
+    convenience init(_ behave: @escaping @Sendable (HANDLE, String) -> Void) { self.init([behave]) }
+
+    init(_ behaviours: [@Sendable (HANDLE, String) -> Void]) {
         Thread.detachNewThread { [name, ready, finished] in
-            let pipe = name.withCString(encodedAs: UTF16.self) {
-                CreateNamedPipeW($0, DWORD(PIPE_ACCESS_DUPLEX), DWORD(PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT),
-                                 1, 65_536, 65_536, 0, nil)
+            for (n, behave) in behaviours.enumerated() {
+                let pipe = name.withCString(encodedAs: UTF16.self) {
+                    CreateNamedPipeW($0, DWORD(PIPE_ACCESS_DUPLEX),
+                                     DWORD(PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT), 1, 65_536, 65_536, 0, nil)
+                }
+                if n == 0 { ready.signal() }
+                guard let pipe, pipe != HANDLE(bitPattern: -1) else { break }
+                if ConnectNamedPipe(pipe, nil) || GetLastError() == DWORD(ERROR_PIPE_CONNECTED) {
+                    var buffer = [UInt8](repeating: 0, count: 65_536)
+                    var read: DWORD = 0
+                    _ = ReadFile(pipe, &buffer, DWORD(buffer.count), &read, nil)  // the request
+                    let request = try? JSONSerialization.jsonObject(with: Data(buffer[..<Int(read)])) as? [String: Any]
+                    behave(pipe, request?["id"] as? String ?? "")
+                }
+                CloseHandle(pipe)
             }
-            ready.signal()
-            guard let pipe, pipe != HANDLE(bitPattern: -1) else { finished.signal(); return }
-            if ConnectNamedPipe(pipe, nil) || GetLastError() == DWORD(ERROR_PIPE_CONNECTED) {
-                var buffer = [UInt8](repeating: 0, count: 65_536)
-                var read: DWORD = 0
-                _ = ReadFile(pipe, &buffer, DWORD(buffer.count), &read, nil)  // the request
-                behave(pipe)
-            }
-            CloseHandle(pipe)
             finished.signal()
         }
         ready.wait()
@@ -59,6 +65,11 @@ private final class StandInEngine: @unchecked Sendable {
         _ = finished.wait(timeout: .now() + 10)
         lock.withLock { done = true }
     }
+}
+
+/// A well-formed answer line for request `id` (a real engine echoes the request's id).
+private func answer(_ text: String, _ outcome: String = "model", id: String) -> String {
+    #"{"v":1,"id":"\#(id)","text":"\#(text)","outcome":"\#(outcome)","latencyMs":5}"# + "\n"
 }
 
 private func reply(_ text: String, on pipe: HANDLE) {
@@ -80,16 +91,26 @@ private func ask(_ engine: StandInEngine) throws -> (text: String?, seconds: Dou
 private let patience = 1.5 + Double(EngineClient.replyMarginMs) / 1000 + 0.5
 
 @Test func aWellBehavedEngineIsAnswered() throws {
-    let engine = StandInEngine { pipe in
-        reply(#"{"v":1,"id":"00000000-0000-0000-0000-000000000001","text":"كيفك","outcome":"model","latencyMs":5}"# + "\n",
-              on: pipe)
-    }
+    let engine = StandInEngine { pipe, id in reply(answer("كيفك", id: id), on: pipe) }
     defer { engine.wait() }
     #expect(try ask(engine).text == "كيفك")  // the stand-in works: the cases below fail for their own reasons
 }
 
+/// An answer that carries another request's id is never taken for this one's: the keyboard uses its rules, and the
+/// next request, answered with its own id, gets the engine's text (found by Omar's review, 1 Dec 2026).
+@Test func anAnswerToAnotherRequestIsNotTakenAndTheNextOneWorks() throws {
+    let engine = StandInEngine([
+        { pipe, _ in reply(answer("كيفك", id: UUID().uuidString), on: pipe) },
+        { pipe, id in reply(answer("كيفك", id: id), on: pipe) },
+    ])
+    defer { engine.wait() }
+    let client = try #require(EngineClient(folder: try installedFolder(), pipeName: engine.name))
+    #expect(client.convert("kifak") == nil)
+    #expect(client.convert("kifak") == "كيفك")
+}
+
 @Test func anEngineThatDiesMidRequestGivesTheRulesAtOnce() throws {
-    let engine = StandInEngine { _ in }  // reads the request, then its pipe is closed: a crash
+    let engine = StandInEngine { _, _ in }  // reads the request, then its pipe is closed: a crash
     defer { engine.wait() }
     let (text, seconds) = try ask(engine)
     #expect(text == nil)
@@ -98,21 +119,21 @@ private let patience = 1.5 + Double(EngineClient.replyMarginMs) / 1000 + 0.5
 
 @Test(arguments: ["not json at all\n", "{\"v\":1,\"text\":\n", "\n"])
 func aMalformedReplyIsNeverTakenForAnAnswer(line: String) throws {
-    let engine = StandInEngine { pipe in reply(line, on: pipe) }
+    let engine = StandInEngine { pipe, _ in reply(line, on: pipe) }
     defer { engine.wait() }
     let (text, seconds) = try ask(engine)
     #expect(text == nil && seconds < patience)
 }
 
 @Test func halfAReplyAndAHangUpGivesTheRules() throws {
-    let engine = StandInEngine { pipe in reply(#"{"v":1,"id":"00000000-0000-0000-0000-0000"#, on: pipe) }
+    let engine = StandInEngine { pipe, id in reply(#"{"v":1,"id":"\#(id)"#, on: pipe) }
     defer { engine.wait() }
     let (text, seconds) = try ask(engine)
     #expect(text == nil && seconds < patience)
 }
 
 @Test func aSilentEngineIsGivenUpAfterTheDeadline() throws {
-    let engine = StandInEngine { _ in Thread.sleep(forTimeInterval: patience + 1) }  // alive, never answers
+    let engine = StandInEngine { _, _ in Thread.sleep(forTimeInterval: patience + 1) }  // alive, never answers
     defer { engine.wait() }
     let (text, seconds) = try ask(engine)
     #expect(text == nil)
@@ -131,10 +152,7 @@ private func eventually(_ seconds: Double = 3, _ condition: () -> Bool) -> Bool 
 }
 
 @Test func aPreviewIsUsedOnlyForTheTextItWasMadeFor() throws {
-    let engine = StandInEngine { pipe in
-        reply(#"{"v":1,"id":"00000000-0000-0000-0000-000000000001","text":"كيفك","outcome":"model","latencyMs":5}"# + "\n",
-              on: pipe)
-    }
+    let engine = StandInEngine { pipe, id in reply(answer("كيفك", id: id), on: pipe) }
     defer { engine.wait() }
     let client = try #require(EngineClient(folder: try installedFolder(), pipeName: engine.name))
     let previews = PreviewConversions(engine: client)
@@ -145,10 +163,7 @@ private func eventually(_ seconds: Double = 3, _ condition: () -> Bool) -> Bool 
 }
 
 @Test func aRuleFallbackIsNeverKeptForEnter() throws {
-    let engine = StandInEngine { pipe in
-        reply(#"{"v":1,"id":"00000000-0000-0000-0000-000000000001","text":"كيفاك","outcome":"fallbackTimeout","latencyMs":1500}"#
-              + "\n", on: pipe)
-    }
+    let engine = StandInEngine { pipe, id in reply(answer("كيفاك", "fallbackTimeout", id: id), on: pipe) }
     defer { engine.wait() }
     let client = try #require(EngineClient(folder: try installedFolder(), pipeName: engine.name))
     let previews = PreviewConversions(engine: client)
