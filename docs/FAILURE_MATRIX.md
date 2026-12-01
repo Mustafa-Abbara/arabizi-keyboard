@@ -103,8 +103,16 @@ The same rule holds: a failure never stops typing. On Windows the model runs in 
 | 22 Nov 2026 | Windows laptop, 0.5.1 | Store app (app container) | Pass: `icacls %LOCALAPPDATA%\Harfi\words` lists only `NT AUTHORITY\SYSTEM` and the account |
 | 22 Nov 2026 | Windows laptop, 0.5.1 | An app still holds an older build | `status.ps1` runs and reports the installed build (2026-11-20) and the engine's state; no app had Harfi loaded at the time, so the "OLDER" mark was not exercised |
 | 22 Nov 2026 | Windows laptop | Installer closed while installing; output kept open | Pass with stand-in scripts (rows above) |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Engine not running | Pass: with `harfi-engine` stopped, Enter gave the rules' Arabic at once, Notepad did not freeze, and a message about 5 s later got the model's Arabic (the engine had restarted) |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Engine crashes (killed during a conversion) | Pass: `harfi-engine` killed just as Enter was pressed on a 14-word message; Arabic appeared within about 2 to 3 s, inserted once, nothing sent or frozen |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Engine still loading the model | Pass: a message sent before the engine was back got the rules' Arabic; the next one, seconds later, the model's (the rules' answer was not reused) |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | The app ends the composition | Pass: `kifak shu` stayed as Latin after a click elsewhere; the next word started fresh |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Switching keyboards while typing | Pass: Win+Space while typing left the Latin as typed; nothing froze |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Engine started from an app running as administrator | Pass: Notepad run as administrator converted the same as normal Notepad |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | App reports no text position | Pass: in the Run box and Windows Terminal the preview and the list sat near the caret; typing worked |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Keyboard files in use by open apps | Pass: `Harfi-Setup.exe` installed with Notepad and a browser open and using Harfi |
 
-Still by hand and not yet dated: on Windows, the engine killed or not running while typing, a model download that drops, keyboard files in use, an app with no text position, ending the composition, switching keyboards while typing, and the pipe rows (another account, an administrator app, a pipe error). On the Mac: the rows in `MAC_HANDOFF.md` §5b.
+Still by hand and not yet dated: on Windows, a model download that drops (the installer's resume is checked part by part), and two pipe rows that need a second account or a broken pipe (another account taking the pipe name, a pipe error). On the Mac: the rows in `MAC_HANDOFF.md` §5b.
 
 ## Gaps to close for the P7 gate
 
