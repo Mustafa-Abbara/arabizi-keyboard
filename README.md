@@ -4,7 +4,7 @@ Lebanese users chat in Arabizi (`b3at 100$ la mohammad`) but often need Arabic s
 Today that means word-by-word web tools and copy-paste, which get context wrong (`لا محمد` instead of `لمحمد`) and send typed text to a server.
 This project builds **Harfi, a local, private keyboard for macOS and Windows**: type Arabizi, press Enter, and the whole message becomes Lebanese Arabic script. The conversion is done by a **small open model we fine-tune ourselves**, running only on your computer, with a rule-based fallback. Agentic features (asking about ambiguous words, learning personal habits) are a possible Phase 2.
 
-> EECE 503N/798S — Agentic Systems, Fall 2026. Path A (application). Phase 1 scope approved by Dr. Mohanna (see [ADR 0010](docs/decisions/0010-phase1-pivot.md)).
+> EECE 503P — Agentic Systems, Fall 2026. Path A (application). Phase 1 scope approved by Dr. Mohanna (see [ADR 0010](docs/decisions/0010-phase1-pivot.md)).
 >
 > **Reviewing this project? Start at [REVIEWER.md](REVIEWER.md):** one representative case, one difficult case with its trace, the commands and expected results, and where the evidence for each grading criterion is.
 
@@ -70,7 +70,7 @@ You need `git` and [uv](https://docs.astral.sh/uv/). The model runs need Swift 6
    ```
    uv run --project eval evalrun run --system b0 --split dev
    ```
-   Word accuracy 0.762 on dev.
+   Word accuracy 0.770 on dev.
 3. **Get the model** (808 MB, checked part by part):
    ```
    python3 scripts/fetch_models.py --shipped --accept-licence llama
@@ -90,7 +90,7 @@ You need `git` and [uv](https://docs.astral.sh/uv/). The model runs need Swift 6
    ```
    uv run --project eval evalrun run --system engine-arabizi-llama3.2-1b-v5-kb --split dev
    ```
-   Word accuracy 0.870 on dev with nothing else running. This system uses the keyboard's own deadline, so a busy computer sends some messages to the rules and scores lower. For the timings, run on power: on battery the Mac's were 2–4 times slower (the accuracy was the same).
+   Word accuracy 0.886 on dev with nothing else running. This system uses the keyboard's own deadline, so a busy computer sends some messages to the rules and scores lower. For the timings, run on power: on battery the Mac's were 2–4 times slower (the accuracy was the same).
 
 Each run writes its answers and scores to `eval/results/`. The test sets need `--final` and are run once per final system ([docs/EVAL.md](docs/EVAL.md)). Installing the keyboard itself: [docs/INSTALL.md](docs/INSTALL.md).
 

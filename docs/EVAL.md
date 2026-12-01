@@ -537,6 +537,26 @@ that changes the meaning and 54 (2.3%) are misspelled with the meaning intact. T
 target: reading them (not counted), many are rare words, names and verb forms (person, tense, an object pronoun), which the ↑ list and more data from new writers address (report section 10). Scores on earlier dev
 versions are not comparable with these; the test sets are unchanged.
 
+## Independent check: the main result rerun (1 Dec 2026)
+
+Mohammad, who did not build Harfi, followed `REVIEWER.md` steps 1 to 5 and the failure case from a fresh clone
+(`docs/INDEPENDENT_CHECKS.md`, check 1), on his own laptop: HP 17-cn3xxx, Intel i7-1355U, 64 GB, Windows 11 Pro,
+Swift 6.4.3, CMake 4.4.4, Visual Studio 2026 C++ tools.
+
+| What | Expected (then) | What he got |
+|---|---|---|
+| Step 1: rules on dev | 0.762 | 0.770; the commit before `testset-v1.3` gives exactly 0.762 |
+| Step 2: model download, SHA-256 | matched | matched, all 8 parts (808 MB, 38 min on a slow connection) |
+| Step 4: the model on dev | 0.870 | 0.886 [0.857, 0.914], p50 526 ms |
+| Step 5: model answer kept | about 99% | 100%: 0 timeouts, 0 rule fallbacks |
+| Failure case (300 ms deadline) | `fallbackTimeout`, the rules' text | `fallbackTimeout` at 303 ms; the rules' text word for word |
+| Time taken | | about 1 h 10 min, mostly downloads |
+
+Both differences come from the page, not his machine: `REVIEWER.md` still gave the scores against the dev references
+before `testset-v1.3`. Rescoring the committed runs against today's references gives the same 0.770 [0.735, 0.807]
+and 0.886 [0.857, 0.914], so the expected values are corrected. His report has no entry for anything missing or unclear in the steps.
+Check 2 (judging 100 fresh answers) is still with him.
+
 ## Accuracy differs by writer group more than the intervals say (30 Nov 2026)
 
 The intervals in this file resample sentences as if each were independent. Sentences by one writer are not: they

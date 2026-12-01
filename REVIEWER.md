@@ -4,7 +4,7 @@ Harfi is a keyboard for macOS and Windows. You type a message in Lebanese Arabiz
 message becomes Lebanese Arabic script in place; a second Enter sends it. A fine-tuned 1B model runs on the user's
 own computer, inside a workflow of deterministic checks that falls back to rules whenever the model is slow or wrong.
 This page gives one representative case, one difficult case, the commands that reproduce the main result, and where
-the evidence for each grading criterion is. Path A (application), EECE 503N/798S, Fall 2026.
+the evidence for each grading criterion is. Path A (application), EECE 503P, Fall 2026.
 
 ## Who needs it, and the claim
 
@@ -80,18 +80,24 @@ Full setup, including Windows build notes: `README.md`, "Reproduce the results".
 
 | Step | Command | Expected |
 |---|---|---|
-| 1. Rules on dev (Python only) | `uv run --project eval evalrun run --system b0 --split dev` | Word accuracy 0.762 |
+| 1. Rules on dev (Python only) | `uv run --project eval evalrun run --system b0 --split dev` | Word accuracy 0.770 [0.735, 0.807] |
 | 2. The model (808 MB, checked part by part) | `python3 scripts/fetch_models.py --shipped --accept-licence llama` | SHA-256 matches `config/models.json` |
 | 3. The engine | `swift build -c release --package-path Packages/ArabiziEngine --product arabizi-cli` (Windows: add `-Xcc -D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH`, after building llama.cpp) | Build complete |
-| 4. The model through the keyboard engine | `uv run --project eval evalrun run --system engine-arabizi-llama3.2-1b-v5-kb --split dev` | Word accuracy 0.870 [0.840, 0.899] |
-| 5. Its operational metrics | `uv run --project eval evalrun ops eval/results/<the run from step 4>` | Model answer kept about 99%; generation 100% of the time |
+| 4. The model through the keyboard engine | `uv run --project eval evalrun run --system engine-arabizi-llama3.2-1b-v5-kb --split dev` | Word accuracy 0.886 [0.857, 0.914] |
+| 5. Its operational metrics | `uv run --project eval evalrun ops eval/results/<the run from step 4>` | Model answer kept about 99–100%; generation 100% of the time |
 
 **Tolerance.** Decoding is greedy and deterministic, so accuracy is identical on a rerun unless a message misses its
 deadline. Step 4 uses the keyboard's own deadline, so a slow or busy computer sends some messages to the rules and
-scores lower. Of the five committed runs of this step, four scored 0.870 (Mac and Windows, 19 to 25 Nov); one on
-the Windows laptop on 30 Nov scored 0.860, because the first 6 messages after the model loaded missed their deadline.
-`evalrun ops` shows such timeouts. The same model with a 10 s deadline (`engine-arabizi-llama3.2-1b-v5`) scores 0.870
-on every run. Latency depends on the machine (p50 186 ms on the Air, 783 ms on the Windows laptop's processor).
+scores lower. Of the five committed runs of this step, four score 0.886 (Mac and Windows, 19 to 25 Nov); one on
+the Windows laptop on 30 Nov scores 0.876, because the first 6 messages after the model loaded missed their deadline.
+`evalrun ops` shows such timeouts. The same model with a 10 s deadline (`engine-arabizi-llama3.2-1b-v5`) scores 0.886
+on every run. These are scores against today's dev references (`testset-v1.3`, 1 Dec 2026): the runs were made
+earlier and scored 0.762 and 0.870 against the older ones, with the same answers; `evalrun score
+eval/results/<run>/predictions.jsonl --split dev` rescores any run.
+
+**Reproduced independently** by Mohammad on 1 Dec 2026, from a fresh clone on his own laptop (Intel i7-1355U, Windows
+11): 0.770 and 0.886, the model's SHA-256 matched, 100% of answers from the model, and the failure case word for word
+(`docs/EVAL.md`, "Independent check: the main result rerun"). Latency depends on the machine (p50 186 ms on the Air, 783 ms on the Windows laptop's processor).
 Committed runs to compare with: `eval/results/20261122-080633-b0-dev`,
 `eval/results/20261125-072904-engine-arabizi-llama3.2-1b-v5-kb-dev` and
 `eval/results/20261130-191045-engine-arabizi-llama3.2-1b-v5-dev`.
