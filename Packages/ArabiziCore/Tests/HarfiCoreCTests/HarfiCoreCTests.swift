@@ -48,6 +48,7 @@ private func json(_ text: String) -> [String: Any] {
     #expect(fix["word"] as? String == "عم")  // the word being fixed, shown first in the chip row
     let sent = key(#"{"key":"enter"}"#)
     #expect(sent["effect"] as? String == "commit" && sent["text"] as? String == "شو عم")
+    Thread.sleep(forTimeInterval: Composer.minimumReadTime)  // the person reads the Arabic
     #expect(key(#"{"key":"enter"}"#)["effect"] as? String == "pass")  // Enter again sends
 }
 
