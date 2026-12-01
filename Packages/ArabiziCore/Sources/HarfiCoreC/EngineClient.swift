@@ -50,8 +50,8 @@ final class EngineClient: @unchecked Sendable {  // `lastStart` is behind `lock`
         let deadlineMs = config.deadlineMs(for: text)  // longer messages get longer (ADR 0025)
         // "Faster preview" switched off (ADR 0037): the engine converts every text on its own.
         let incremental: Bool? = settings.current.fasterPreview ? nil : false
-        guard var request = try? Contract.encoder().encode(
-            ConvertRequest(text: text, deadlineMs: deadlineMs, incremental: incremental)) else { return nil }
+        let asked = ConvertRequest(text: text, deadlineMs: deadlineMs, incremental: incremental)
+        guard var request = try? Contract.encoder().encode(asked) else { return nil }
         guard let pipe = open() else {
             start()
             return nil
@@ -60,16 +60,18 @@ final class EngineClient: @unchecked Sendable {  // `lastStart` is behind `lock`
         request.append(10)
         let started = Date()
         guard write(request, to: pipe),
-              let line = readLine(from: pipe, within: deadlineMs + Self.replyMarginMs, since: started) else { return nil }
-        return try? JSONDecoder().decode(ConvertResponse.self, from: line)
+              let line = readLine(from: pipe, within: deadlineMs + Self.replyMarginMs, since: started),
+              let response = try? JSONDecoder().decode(ConvertResponse.self, from: line) else { return nil }
+        // An answer to another request is never taken for this one's (API_CONTRACTS.md): the rules answer instead.
+        return response.id == asked.id ? response : nil
     }
 
     /// The model's guesses for the word after `before` in its answer to `text` (ADR 0036 #5), best first; nil when
     /// there are none in time (no engine, no model yet, the deadline passed): the ↑ list then stays as it is.
     func wordGuesses(_ text: String, before: String) -> WordGuesses.Guesses? {
         let deadlineMs = WordGuesses.deadlineMs
-        guard var request = try? Contract.encoder().encode(
-            WordGuessRequest(text: text, before: before, count: WordGuesses.count, deadlineMs: deadlineMs)),
+        let asked = WordGuessRequest(text: text, before: before, count: WordGuesses.count, deadlineMs: deadlineMs)
+        guard var request = try? Contract.encoder().encode(asked),
               let pipe = open() else { return nil }  // no engine: a conversion starts one, not a guess
         defer { CloseHandle(pipe) }
         request.append(10)
@@ -77,7 +79,7 @@ final class EngineClient: @unchecked Sendable {  // `lastStart` is behind `lock`
         guard write(request, to: pipe),
               let line = readLine(from: pipe, within: deadlineMs + Self.guessMarginMs, since: started),
               let response = try? JSONDecoder().decode(WordGuessResponse.self, from: line),
-              response.outcome == .model else { return nil }
+              response.id == asked.id, response.outcome == .model else { return nil }
         return response.guesses.map { (word: $0.word, logProbability: $0.logProbability) }
     }
 

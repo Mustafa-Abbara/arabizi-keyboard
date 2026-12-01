@@ -265,8 +265,10 @@ public struct Composer {
     private let ready: @Sendable (String) -> String?
     private let suggester: Suggester?
     private let now: @Sendable () -> Date
-    /// When the last conversion was put into the app, for exactly one key press (as `lastConversion`).
-    private var convertedAt: Date?
+    /// Until when an Enter on an empty buffer is held back after a conversion. Timed, not counted in keys: every Enter
+    /// before it is held, so holding Enter or pressing it several times during a slow conversion sends nothing.
+    /// Separate from `lastConversion`, which lasts exactly one key for ⌘Z.
+    private var holdEnterUntil: Date?
 
     /// The least time between a conversion appearing and an Enter that sends it. Sending is the person's second
     /// Enter, after reading the Arabic; an Enter sooner than this was pressed before the Arabic could be read: a
@@ -288,8 +290,6 @@ public struct Composer {
         // A conversion can only be undone by the very next key press.
         let previous = lastConversion
         lastConversion = nil
-        let previousAt = convertedAt
-        convertedAt = nil
         if session != nil {
             return handleSuggestion(key)
         }
@@ -307,8 +307,9 @@ public struct Composer {
             if let at { caret = at + character.count }
             return .update(marked: buffer)
         case .enter:
-            if buffer.isEmpty, previous != nil, let previousAt, now().timeIntervalSince(previousAt) < Self.minimumReadTime {
-                return .consume  // too soon to have read the conversion: not sent; the next Enter sends
+            if buffer.isEmpty, let until = holdEnterUntil {
+                if now() < until { return .consume }  // too soon to have read the conversion: not sent
+                holdEnterUntil = nil
             }
             return buffer.isEmpty ? .pass : .commit(convertAndRemember(take()))
         case .convertSelection:
@@ -646,7 +647,7 @@ public struct Composer {
     private mutating func convertAndRemember(_ latin: String) -> String {
         let converted = DirectionMarks.marked(oneLineConversion(latin))
         lastConversion = Conversion(latin: latin, converted: converted)
-        convertedAt = now()  // after the conversion: a slow one counts from when its text appears
+        holdEnterUntil = now().addingTimeInterval(Self.minimumReadTime)  // from when the text appears, however slow
         return converted
     }
 

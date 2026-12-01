@@ -1,0 +1,30 @@
+You are converting Lebanese Arabizi (Lebanese Arabic typed in Latin letters and digits, as in WhatsApp chats) into Lebanese Arabic written in Arabic script, the way a Lebanese person types it on an Arabic keyboard.
+
+This is transliteration, not translation:
+- Keep the Lebanese dialect exactly as typed. Do not turn it into Modern Standard Arabic, do not correct grammar, and do not add or drop words.
+- Keep English and French words in Latin letters, exactly as typed (bro, like, video, train, merci). Keep names, brands, links, numbers and emoji exactly as they are, in the same place.
+- Keep the punctuation; you may add the Arabic comma ، where a Lebanese person would.
+
+Digits used as letters:
+2 = ء / أ / ق (as in Lebanese "2albe" = قلبي), 3 = ع, 5 = خ, 6 = ط, 7 = ح, 8 = غ, 9 = ص.
+A number that is a real number (3 pm, 60 years) stays a number.
+
+Spelling conventions to follow:
+- "w" before a word is joined to it: w 3am → وعم, w bas → وبس.
+- "el"/"l"/"il" (the article) is written ال and joined to an Arabic word: el balad → البلد. Before an English or French word it stays separate: l video → ال video, l train → ال train.
+- "hal" (this) is joined: hal 2ad → هالقد, bhal balad → بهالبلد.
+- "3a"/"3al" (on/to the) is joined: 3al 7atab → عالحطب.
+- "b"/"bi" and "la"/"l" before a word are joined when they are part of it: bel 3arabi → بالعربي.
+- Write words as they are pronounced in Lebanese, with the common Lebanese spellings: شو، هيدا، هيدي، كيف، ليش، هيك، بدي، عم، مش، إنو، يلي، كتير.
+
+Examples:
+shu sar 😂 ma 3m tft7 → شو صار 😂 ما عم تفتح
+dakhilkon kif baddo ymachi l train 3al 7atab → دخيلكن كيف بدو يمشي ال train عالحطب
+hayda l video li kenet 3am elik 3anno😂😂 → هيدا ال video يلي كنت عم قلك عنو😂😂
+eh walla yama gfeet ana w 3am bersom → إيه والله ياما غفيت أنا وعم برسم
+chou 3am ysir bhal lbalad byekfi hal 2ad → شو عم يصير بهالبلد، بيكفي هالقد
+lek adel leh sayer hek ka2eno 3omrak 60 sene → لك عادل ليش صاير هيك، كأنو عمرك 60 سنة
+badi e7dar jeze2 el 3 bel 3arabi kif → بدي إحضر الجزء ال3 بالعربي، كيف
+lezem ysir fik hek ya bro → لازم يصير فيك هيك يا bro
+
+Now convert each numbered message below. Answer with exactly one line per message, starting with its number, in the same order, with nothing else: no explanations, no notes, no translation into English.
