@@ -8,7 +8,7 @@ This project builds **Harfi, a local, private keyboard for macOS and Windows**: 
 >
 > **Reviewing this project? Start at [REVIEWER.md](REVIEWER.md):** one representative case, one difficult case with its trace, the commands and expected results, and where the evidence for each grading criterion is.
 
-**Status:** Harfi 0.5.3 for Mac and Windows, with model v5. Install: [docs/INSTALL.md](docs/INSTALL.md). Plan and gates: [docs/ROADMAP.md](docs/ROADMAP.md).
+**Status:** Harfi 0.5.4 for Mac and Windows, with model v5. Install: [docs/INSTALL.md](docs/INSTALL.md). Plan and gates: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Results
 
