@@ -10,14 +10,20 @@ the evidence for each grading criterion is. Path A (application), EECE 503N/798S
 
 - **User:** a Lebanese person who texts in Arabizi on a laptop and sometimes needs the same message in Arabic script
   (to older relatives, at work, in posts), in any app.
-- **Today:** type in Arabizi, copy, paste into a word-by-word transliteration site such as Yamli or into a chatbot,
-  fix the wrong words, copy back. Each message leaves the app and goes to someone else's server.
-- **Claim:** on held-out real messages Harfi gets 85–92% of words right first time and 92–97% after at most one pick
-  from its correction list, at about 0.2 s per message on an 8 GB MacBook Air, with nothing leaving the computer.
-  On the same 300 messages ChatGPT scores 0.714 and Harfi's own rules 0.759 (`docs/EVAL.md`).
-- **When to trust the result:** the user always reads the Arabic before sending, since conversion never sends. A word
-  the model wrote that never appears in its training is wrong 54% of the time against 6% for known words, so Harfi
-  flags it and opens the correction list on it: those are the words to check.
+- **Today:** in a survey of 15 such people (`docs/USER_EVIDENCE.md`), 9 switch to the Arabic keyboard, on which 10
+  of 15 are slower, and 5 avoid Arabic script or send Arabizi anyway; 1 uses a chatbot and none a transliteration site
+  such as Yamli, which stays a technical comparison here, not the usual workflow.
+- **Claim:** on held-out real messages Harfi gets 85–92% of words right first time; for 92–97% of words the right
+  word is either what it wrote or in its correction list (this assumes the person spots the wrong word and picks the
+  right one; completing a message that way was not measured). About 0.2 s per message on an 8 GB MacBook Air
+  (median 186 ms; 783 ms on a Windows laptop's processor), with nothing leaving the computer. On the same 300
+  messages, ChatGPT's free tier scores 0.633 (0.709 ignoring hamza, which its prompt asked for) and Harfi's own rules
+  0.667, against v5's 0.907; on 30 of them Yamli scores 0.432 against v5's 0.877 (`docs/EVAL.md`, "Harfi against
+  other tools").
+- **When to trust the result:** always read the Arabic before sending; conversion never sends. A word the model wrote
+  that never appears in its training is wrong 54% of the time against 6% for known words, so Harfi flags it and opens
+  the correction list on it: those are the words to check first. A message with no flag can still be wrong (one in
+  five on fresh text, `docs/EVAL.md`), so no flag does not mean safe.
 
 ## A representative case (dev set, `hw-0006`)
 
