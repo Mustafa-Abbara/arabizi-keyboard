@@ -70,7 +70,7 @@ You need `git` and [uv](https://docs.astral.sh/uv/). The model runs need Swift 6
    ```
    uv run --project eval evalrun run --system b0 --split dev
    ```
-   Word accuracy 0.762 on dev.
+   Word accuracy 0.770 on dev.
 3. **Get the model** (808 MB, checked part by part):
    ```
    python3 scripts/fetch_models.py --shipped --accept-licence llama
@@ -90,7 +90,7 @@ You need `git` and [uv](https://docs.astral.sh/uv/). The model runs need Swift 6
    ```
    uv run --project eval evalrun run --system engine-arabizi-llama3.2-1b-v5-kb --split dev
    ```
-   Word accuracy 0.870 on dev with nothing else running. This system uses the keyboard's own deadline, so a busy computer sends some messages to the rules and scores lower. For the timings, run on power: on battery the Mac's were 2–4 times slower (the accuracy was the same).
+   Word accuracy 0.886 on dev with nothing else running. This system uses the keyboard's own deadline, so a busy computer sends some messages to the rules and scores lower. For the timings, run on power: on battery the Mac's were 2–4 times slower (the accuracy was the same).
 
 Each run writes its answers and scores to `eval/results/`. The test sets need `--final` and are run once per final system ([docs/EVAL.md](docs/EVAL.md)). Installing the keyboard itself: [docs/INSTALL.md](docs/INSTALL.md).
 
