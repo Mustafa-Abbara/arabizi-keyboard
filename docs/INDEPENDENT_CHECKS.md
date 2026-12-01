@@ -19,10 +19,10 @@ connection for an 808 MB download. You do not need to read Arabic.
 | What | Expected | What you got |
 |---|---|---|
 | Your machine (model, processor, memory, system) | | |
-| Step 1: rules on dev, word accuracy | 0.762 | |
+| Step 1: rules on dev, word accuracy | 0.770 | |
 | Step 2: model download, SHA-256 matched? | yes | |
-| Step 4: the model on dev, word accuracy | 0.870 (lower if your computer is slow; see Tolerance) | |
-| Step 5: `evalrun ops`, model answer kept | about 99% | |
+| Step 4: the model on dev, word accuracy | 0.886 (lower if your computer is slow; see Tolerance) | |
+| Step 5: `evalrun ops`, model answer kept | about 99–100% | |
 | Failure case: outcome | `fallbackTimeout`, and the rules' text | |
 | Anything in the instructions that was missing, wrong or unclear | | |
 | Time taken, start to finish | | |
