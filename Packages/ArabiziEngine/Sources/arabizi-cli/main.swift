@@ -27,6 +27,7 @@ func json(_ value: Any) -> String {
 var configDirectory = "config", rulesDirectory = "data/rules", modelsDirectory = "models"
 var modelOverride: String?, noModel = false, verifyHash = true, explain = false, trace = false, repair = true
 var keyboardDeadline = false, pin = true, incremental = true
+var ablation: Engine.Ablation = []
 var arguments = CommandLine.arguments.dropFirst().makeIterator()
 @MainActor func value(after flag: String) -> String {
     guard let value = arguments.next() else { fail("\(flag) needs a value") }
@@ -43,6 +44,15 @@ while let argument = arguments.next() {
     case "--explain": explain = true
     case "--trace": trace = true
     case "--no-repair": repair = false
+    case "--ablate":  // guards off, comma-separated: checks, spans, english (docs/EVAL.md, "What each guard adds")
+        for name in value(after: argument).split(separator: ",") {
+            switch name {
+            case "checks": ablation.insert(.noChecks)
+            case "spans": ablation.insert(.noProtectedSpans)
+            case "english": ablation.insert(.noEnglishGuard)
+            default: fail("unknown guard \(name): checks, spans or english")
+            }
+        }
     case "--no-pin": pin = false  // the whole prompt decoded for every conversion, as before the instruction was kept
     case "--no-incremental": incremental = false  // every text converted on its own (ADR 0037)
     case "--keyboard-deadline": keyboardDeadline = true
@@ -71,6 +81,7 @@ do {
     fail("could not start the engine: \(error)")
 }
 
+engine.ablation = ablation
 let loadMs = Int((ContinuousClock.now - started).components.seconds * 1000
                  + (ContinuousClock.now - started).components.attoseconds / 1_000_000_000_000_000)
 var status: [String: Any] = ["load_ms": loadMs, "deadline_ms": engine.config.deadlineMs]

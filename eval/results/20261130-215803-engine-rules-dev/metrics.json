@@ -1,0 +1,52 @@
+{
+  "run_id": "20261130-215803-engine-rules-dev",
+  "system": "engine-rules",
+  "describe": {
+    "kind": "swift-engine",
+    "cli": "arabizi-cli",
+    "model": null,
+    "deadline_ms": 10000,
+    "pipeline": "ProtectedSpans, saved prompt, model with deadline, clean, OutputChecks, token repair (ADR 0023); rules on fallback",
+    "instruction": "decoded once and kept",
+    "status": {
+      "load_ms": 119,
+      "deadline_ms": 1500,
+      "state": "off"
+    },
+    "outcomes": {
+      "fallbackModelUnavailable": 104
+    },
+    "fallback_reasons": {
+      "no model": 104
+    },
+    "repairs": {}
+  },
+  "split": "dev",
+  "subset": "all",
+  "set": "testset",
+  "private_sentences": 0,
+  "sentences": 104,
+  "data_sha256": "274a510c26fe19c433ebe9c7446d474408b9eb4e6173f8b01615bf2e75d9cd00",
+  "git_sha": "c7da729-dirty",
+  "created": "2026-11-30T21:58:03",
+  "metrics": {
+    "sentences": 104,
+    "word_accuracy": 0.7615499254843517,
+    "word_accuracy_lenient": 0.7630402384500745,
+    "exact_match": 0.28846153846153844,
+    "punctuation_match": 0.9423076923076923,
+    "cer": 0.08630759247242051,
+    "keep_latin_precision": 0.9714285714285714,
+    "keep_latin_recall": 0.7727272727272727,
+    "keep_latin_f1": 0.8607594936708862,
+    "number_preservation": 1.0,
+    "msa_rewrite_rate": 0.0,
+    "hallucination_rate": 0.0,
+    "latency_ms_p50": 0.44189998880028725,
+    "latency_ms_p95": 0.6267999997362494,
+    "word_accuracy_ci95": [
+      0.7246585545986504,
+      0.7985542232975165
+    ]
+  }
+}

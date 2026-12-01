@@ -1,0 +1,55 @@
+{
+  "run_id": "20261130-213317-engine-arabizi-llama3.2-1b-v5-norepair-dev-others",
+  "system": "engine-arabizi-llama3.2-1b-v5-norepair",
+  "describe": {
+    "kind": "swift-engine",
+    "cli": "arabizi-cli",
+    "model": "arabizi-llama3.2-1b-v5",
+    "deadline_ms": 10000,
+    "pipeline": "ProtectedSpans, saved prompt, model with deadline, clean, OutputChecks; rules on fallback",
+    "instruction": "decoded once and kept",
+    "status": {
+      "deadline_ms": 1500,
+      "state": "ready",
+      "load_ms": 8906,
+      "model": "arabizi-llama3.2-1b-v5"
+    },
+    "outcomes": {
+      "model": 192,
+      "fallbackCheckFailed": 8
+    },
+    "fallback_reasons": {
+      "check: new Latin words (1)": 7,
+      "check: new Latin words (2)": 1
+    },
+    "repairs": {}
+  },
+  "split": "dev",
+  "subset": "all",
+  "set": "others",
+  "private_sentences": 0,
+  "sentences": 200,
+  "data_sha256": "62c3520278c2f833c404774aa44352db7e74a7de174e793efed87bc408f6048b",
+  "git_sha": "c7da729-dirty",
+  "created": "2026-11-30T21:33:17",
+  "metrics": {
+    "sentences": 200,
+    "word_accuracy": 0.852087114337568,
+    "word_accuracy_lenient": 0.852087114337568,
+    "exact_match": 0.29,
+    "punctuation_match": 0.405,
+    "cer": 0.05526904738736985,
+    "keep_latin_precision": 0.963302752293578,
+    "keep_latin_recall": 0.8076923076923077,
+    "keep_latin_f1": 0.8786610878661087,
+    "number_preservation": 1.0,
+    "msa_rewrite_rate": 0.0,
+    "hallucination_rate": 0.01,
+    "latency_ms_p50": 1212.9889000207186,
+    "latency_ms_p95": 2190.1151000056416,
+    "word_accuracy_ci95": [
+      0.832372247140425,
+      0.8707295392735246
+    ]
+  }
+}

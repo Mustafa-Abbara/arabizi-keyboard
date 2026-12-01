@@ -396,6 +396,178 @@ Each shipped model added one data step to the one before, with the same base mod
   - These are cumulative steps, not leave-one-out ablations, so a step's gain depends on what came before it.
   - The others test was written by the group that also wrote most of the friends-and-family rows (ADR 0021), so part of that step's gain is shared writing habits.
 
+## Acceptance, and when the person should review (30 Nov 2026)
+
+**The acceptance test.** A conversion is accepted as it stands when every word is right (exact match): the person can
+send it without changing anything. Anything less needs the person's fix before sending. That review is always
+possible, because converting never sends: the person reads the Arabic and presses Enter again.
+
+**What a wrong word costs.** Most wrong words are spelling (a word written another valid way). Some change the
+meaning: `la` read as لا ("no") instead of ل ("to") turns a sentence negative, and a misread name or verb says
+something else. Amounts and times are placeholders the model cannot change, and an invented number fails the output
+check (THREAT_MODEL.md, "Security tests").
+
+**The question.** Can Harfi tell the person when a message is safe to send unread, or at least which words to check?
+The signal: an unsure word (an Arabic word never written in training, ADR 0034), or a word the model was less than
+*t* sure of (its per-word confidence), or a fallback. `python -m arabizi_eval.acceptance` measures it.
+
+**Chosen on dev only.** Both dev sets with v5 (304 messages; word level on the 260 whose words line up one to one
+with the reference, 2,380 words, 266 wrong). The plan's costs, recorded there as an assumption
+(`docs/archive/ROADMAP_v1_agentic.md`): 1 for a wrong word the person is not pointed at, 0.3 for pointing at a right
+word.
+
+| Rule | Wrong words flagged | Flagged words that are wrong | Cost per 100 words |
+|---|---|---|---|
+| Unsure words only (today's keyboard) | 0.568 | 0.434 | 7.32 |
+| Unsure words, or confidence < 0.5 (**chosen**) | 0.620 | 0.429 | 7.02 |
+| Unsure words, or confidence < 0.8 | 0.782 | 0.338 | 7.57 |
+| Confidence < 0.9 only | 0.808 | 0.335 | 7.51 |
+
+The choice depends on the assumed weight: if pointing at a right word cost 0.2 or less, a confidence-only rule with a
+high threshold (0.9 to 0.95) would win; at 0.3 to 0.5 the chosen rule (0.4 to 0.5) wins. The costs near the minimum
+are close (7.0 to 7.6), so the weight matters more than the exact threshold. At the message level, only 27% of dev
+messages carry no flag at all, and 70% of those are fully right: dev messages are long and only 37% are exact.
+
+**Applied once to fresh messages.** The 1,642 real chats by new writers (not in the repository; aggregates only), v5,
+10 s deadline: word accuracy 0.925, 70.3% of messages exactly right, 3 fallbacks. Word level on the 1,569 messages
+that line up (8,321 words, 495 wrong):
+
+| Rule | Wrong words flagged | Flagged words that are wrong | Cost per 100 words | Messages with no flag that are fully right |
+|---|---|---|---|---|
+| Unsure words only (today's keyboard) | 0.384 | 0.369 | 4.84 | 78.4% (72% of messages) |
+| Unsure words, or confidence < 0.5 (chosen on dev) | **0.444** | 0.381 | **4.60** | **81.0%** (69% of messages) |
+
+**What this means.**
+
+- **Sending unread is not supported.** One message in five with no flag still has a wrong word, so the person must
+  read before the second Enter. Harfi is built that way: converting never sends (and an Enter too soon after a
+  conversion to have read it does not send either, THREAT_MODEL.md).
+- **The flags are a reading aid.** The chosen rule points at 44% of the wrong words on fresh text, with fewer than two
+  needless flags for every wrong word found. It is better than today's unsure-word rule (+6 points of wrong words
+  found, lower cost), so the keyboard's "Not sure about…" tip should also use the confidence below 0.5. That is a
+  product change, not made here.
+- **Dev flattered the signal.** It found 62% of wrong words on dev but 44% on the real chats, which are shorter
+  messages by other writers. This is why the threshold was chosen on dev and applied to the
+  real chats only once.
+- **What the rest needs.** The ↑ list already starts on the least sure word and fixes most wrong words with one pick
+  (README); the words no flag finds are mostly the model being confidently wrong about a rare word, which only more
+  data from new writers fixes (report section 10).
+## Error analysis: every wrong word, by cause and consequence (30 Nov 2026)
+
+`python -m arabizi_eval.error_analysis` lists every wrong word of v5 on both dev sets (10 s deadline; the 260
+messages whose words line up with the reference, 266 wrong words of 2,380) with a suggested class from the records:
+
+| Suggested class | Wrong words | How it is suggested |
+|---|---|---|
+| Model: a different word | 113 | More than one letter from every accepted reference |
+| Model: one letter off | 141 | One letter from the reference, once spelling choices are folded away |
+| Spelling variant | 5 | The same word once ة/ه, ى/ي, hamza forms and doubled letters are folded |
+| Rare reference spelling | 7 | The reference's word is (almost) never in the training sentences, the model's is common |
+| Fallback (pipeline) | 0 | The model's answer was not used |
+
+Reading the suggestions shows why a person must label them. Most "rare reference spelling" rows are model
+mistakes that change the meaning: تحطو for تحطوه drops "it", بموت for بيموت says "I die" for "he dies". In
+Arabic one letter is often a pronoun, a person or a different word (ل "to" against لا "no"). One is a real reference
+fault: `profilo` typed, `profile` in the reference, which corrected the writer's English. The labelled sheet is
+`eval/results/20261130-205252-error-analysis/errors.csv` (`label` column: model: meaning changed, model: spelling
+only, reference wrong, both acceptable, pipeline); `--labelled` counts it. *The final counts by cause and
+consequence go here once the sheet is labelled.*
+
+## Accuracy differs by writer group more than the intervals say (30 Nov 2026)
+
+The intervals in this file resample sentences as if each were independent. Sentences by one writer are not: they
+share habits. The held-out sets do not record who wrote each sentence (the frozen sets are one writer, the others sets
+are labelled only "friends-and-family"), so an interval over writers cannot be computed. The real chats record three
+writer groups, and v5 (10 s deadline) differs between them by more than the pooled interval:
+
+| Writer group (real chats) | Messages | Word accuracy [95%] | Exactly right |
+|---|---|---|---|
+| SenZi (public Lebanese comments, many writers) | 1,378 | 0.930 [0.924, 0.937] | 72.0% |
+| WhatsApp writer 2 | 228 | 0.896 [0.876, 0.914] | 61.0% |
+| WhatsApp writer 1 | 36 | 0.926 [0.884, 0.961] | 63.9% |
+| All, sentence bootstrap | 1,642 | 0.925 [0.919, 0.932] | 70.3% |
+
+The groups span 0.034, about six times the pooled interval's half-width. So a new writer should expect roughly
+0.89 to 0.93, not 0.919 to 0.932. Recording a writer id on each held-out sentence would allow a proper interval over
+writers; with three groups, a bootstrap over them would mean little.
+## The deadline as the limiting condition (30 Nov 2026)
+
+The keyboard gives the model 1.5 s (+120 ms per word over 8, at most 3 s), then answers with the rules. On a
+laptop's processor that limit binds. `python -m arabizi_eval.deadline_sweep --others` converts every others-dev
+message (200, the longest set) at 0.5, 0.75, 1, 1.5 and 2 times that deadline and with no limit, the deadlines one
+after another for each message in a rotating order, so a change in the computer's speed falls on all of them alike.
+v5, the Windows laptop (Intel i7-10870H, processor only), **on a day it ran slower than usual** (other programs busy):
+at 1× it timed out on 27 messages, against 5 on 25 Nov.
+
+| Deadline | Word accuracy | Against no limit [95%] | Timeouts | Seconds waited on timed-out attempts, per 100 messages |
+|---|---|---|---|---|
+| 0.5× | 0.754 | −0.105 [−0.123, −0.087] | 181 | 92.7 |
+| 0.75× | 0.775 | −0.084 [−0.102, −0.066] | 141 | 108.9 |
+| **1× (today's keyboard)** | **0.843** | **−0.017 [−0.027, −0.007]** | **27** | **28.0** |
+| 1.5× | 0.859 | 0 | 0 | 0 |
+| 2× | 0.859 | 0 | 0 | 0 |
+| No limit (10 s) | 0.859 | – | 0 | 0 |
+
+**What the failed attempts cost.** The 27 messages that time out at 1× (median 13 words) wait 2.08 s on average and
+then get the rules' answer; at 1.5× the same messages finish with the model's answer in 2.11 s on average. The
+deadline is not saving the person time on them: it gives up just before the answer, and the rules' answer is worse
+(0.63 word accuracy against 0.86 for the model's, OBSERVABILITY.md). Counted in, the failed attempts cost 28 s of
+waiting per 100 messages and 0.017 of accuracy.
+
+**Where this changes the recommendation.** On a processor-only machine the keyboard should give the model 1.5 times
+the deadline (2.25 s, +180 ms per word over 8, at most 4.5 s): no timeouts here, full accuracy, and the person waits
+about as long on the slow messages. On the 8 GB Mac (Metal), v5 answers others dev in 328 ms at the median with no
+timeouts, so its deadline does not bind and stays as it is. The deadline still matters as a bound: it is what keeps a
+stuck model from holding the keyboard. This is a product change (`config/engine.json`, per platform), not made here.
+
+Latency between deadlines is not compared: the order of runs favours some deadlines (1.5× always follows a complete
+run of the same text), so only the timeouts, the accuracy and the paired times of the timed-out messages are read
+from this sweep. Run: `eval/results/20261130-211633-deadline-sweep-arabizi-llama3.2-1b-v5-dev-others`.
+## What each guard adds (30 Nov 2026)
+
+The model is one step of a guarded workflow (report section 3). To justify each deterministic guard, each was switched
+off in turn (`arabizi-cli --ablate checks|spans|english`, `--no-repair`; systems `engine-<id>-nochecks` and so on),
+v5, 10 s deadline, both dev sets, against the full pipeline and the rules alone:
+
+| Configuration | Frozen dev | Others dev | Against full, others dev [95%] | Others-dev messages with invented text |
+|---|---|---|---|---|
+| Full pipeline | 0.870 | 0.859 | – | 2 |
+| Without token repair | 0.870 | 0.852 | −0.007 [−0.015, −0.001] | 2 (8 messages fall back to the rules) |
+| Without output checks (and so without repair) | 0.870 | 0.860 | +0.001 [−0.000, +0.002] | **10** |
+| Without protected spans | 0.870 | 0.860 | +0.000 [−0.001, +0.002] | 2 |
+| Without the English guard | 0.870 | 0.859 | 0.000 | 2 |
+| The model alone, every guard off | 0.870 | 0.861 | +0.001 [−0.000, +0.003] | 10 |
+| The rules alone (the simpler design) | 0.762 | 0.748 | – | 0 |
+
+**Word accuracy hides what the checks do.** Without them, 8 more others-dev messages (4%) reach the person with
+visibly broken text, each one word, so the score barely moves: half-Arabic half-Latin words (كatar, حبيbi, وray), a
+typed word swapped for another (`angle` for `angel`, `program` for `programe`), typed French turned to nonsense
+(`je l aime` → `je la cœur`), an accent added (`chèvre`). With the checks each was caught and repaired; repair is what
+keeps that from costing accuracy (without it those messages fall back to the rules, −0.007).
+
+**The dev sets barely test the other guards**, so they were also run on 32 stress messages (the 22 security tests
+and 10 plain-English chat lines; `eval/results/20261130-guard-stress-fixtures`), on `main`'s engine, before the
+security fixes of the same day (THREAT_MODEL.md, "Security tests"), so they measure the guards `main` has:
+
+| Configuration | Pass | What failed |
+|---|---|---|
+| Full pipeline | 31 of 32 | One English line had its comma turned Arabic (the guard did not see it as English) |
+| Without the English guard | 29 of 32 | Three plain-English lines changed (commas turned Arabic) |
+| Without output checks, or protected spans | 31 of 32 | The same one line |
+| Every guard off | 29 of 32 | The three English lines |
+
+**What this means for the boundary.**
+
+- **The model makes the decision that rules cannot**: the rules alone score 0.11 lower on both sets.
+- **Output checks plus repair are justified by what the person sees**, not by the score: 4% of others-dev messages
+  would show broken words without them. They are cheap (under 3 ms, OBSERVABILITY.md).
+- **Protected spans showed no measured gain with v5**: the model kept every typed number and link in these runs. They
+  stay because the requirement is exactness by construction: with spans the model cannot change an amount, without
+  them it merely did not here. That is a guarantee, not a measured improvement, and is reported as such.
+- **The English guard** keeps plain English untouched (9 of 10 lines, 7 of 10 without it) and saves the model call.
+
+Runs: the fourteen `eval/results/20261130-2*-engine-arabizi-llama3.2-1b-v5*-dev*` and `…-engine-rules-dev*` folders.
+
 ## Reproducing a baseline from a fresh clone (11 Nov 2026)
 
 `git clone` of `main` at `0b8ca02`, then `uv run --project eval evalrun run --system b0 --split dev`, against the committed run of 29 Oct (`20261029-153707-b0-dev`): the same data (`data_sha256` 08b3a640…), and every accuracy metric identical (word accuracy 0.756, lenient 0.762). Latency p50 0.019 → 0.021 ms (+10%), p95 0.047 → 0.051 ms (+9%), within the 20% the P3 gate allows. Run: `eval/results/20261111-221425-b0-dev`.

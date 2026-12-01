@@ -37,15 +37,18 @@ def cli_path() -> Path:
 
 class EngineSystem(System):
     def __init__(self, model_id: str | None, deadline_ms: int = DEADLINE_MS, repair: bool = True,
-                 keyboard_deadline: bool = False, pin: bool = True) -> None:
+                 keyboard_deadline: bool = False, pin: bool = True, ablate: str = "") -> None:
         super().__init__(f"engine-{model_id or 'rules'}" + ("" if repair else "-norepair")
-                         + ("-kb" if keyboard_deadline else "") + ("" if pin else "-nopin"), {
+                         + ("-kb" if keyboard_deadline else "") + ("" if pin else "-nopin")
+                         + (f"-no{ablate.replace(',', '-no')}" if ablate else ""), {
             "kind": "swift-engine", "cli": "arabizi-cli", "model": model_id,
             "deadline_ms": "keyboard (config/engine.json, ADR 0025)" if keyboard_deadline else deadline_ms,
             "pipeline": "ProtectedSpans, saved prompt, model with deadline, clean, OutputChecks"
                         + (", token repair (ADR 0023)" if repair else "") + "; rules on fallback",
             "instruction": "decoded once and kept" if pin else "decoded for every conversion (--no-pin)",
+            **({"guards_off": ablate} if ablate else {}),
         })
+        self.ablate = ablate
         self.model_id = model_id
         self.repair = repair
         self.keyboard_deadline = keyboard_deadline
@@ -56,6 +59,7 @@ class EngineSystem(System):
         self.reasons: Counter = Counter()
         self.repairs: Counter = Counter()
         self.last_trace: dict | None = None
+        self.last_confidence: list[float] | None = None  # the model's per-word confidence (wordConfidence)
 
     def start(self) -> None:
         args = [str(cli_path()), "--config", str(P.ROOT / "config"), "--rules", str(P.ROOT / "data" / "rules"),
@@ -64,6 +68,7 @@ class EngineSystem(System):
         args += [] if self.repair else ["--no-repair"]
         args += ["--keyboard-deadline"] if self.keyboard_deadline else []
         args += [] if self.pin else ["--no-pin"]
+        args += ["--ablate", self.ablate] if self.ablate else []
         # On Windows the engine needs llama.dll from the pinned llama.cpp build (Apps/HarfiWindows/README.md); without
         # it on PATH the engine cannot start and only "no status line" is seen.
         env = dict(os.environ)
@@ -102,6 +107,7 @@ class EngineSystem(System):
         self.outcomes[response["outcome"]] += 1
         explained = json.loads(self.process.stderr.readline())  # --explain --trace: one line per request
         reason, self.last_trace = explained.get("reason"), explained.get("trace")
+        self.last_confidence = response.get("wordConfidence")
         if response["outcome"] not in ("model", "passthrough"):
             self.reasons[reason or "?"] += 1
         elif reason:  # a model answer repaired token by token (ADR 0023)

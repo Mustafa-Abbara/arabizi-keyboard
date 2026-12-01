@@ -9,6 +9,11 @@ public struct ProtectedText: Equatable, Sendable {
     public let masked: String
     /// The original text of each placeholder, in order: spans[0] is ⟦0⟧.
     public let spans: [String]
+
+    public init(masked: String, spans: [String]) {
+        self.masked = masked
+        self.spans = spans
+    }
 }
 
 public enum ProtectedSpans {
