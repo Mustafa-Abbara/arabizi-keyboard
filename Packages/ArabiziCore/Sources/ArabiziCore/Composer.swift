@@ -264,18 +264,32 @@ public struct Composer {
     /// A conversion already made for exactly this text (the live preview), used instead of converting again.
     private let ready: @Sendable (String) -> String?
     private let suggester: Suggester?
+    private let now: @Sendable () -> Date
+    /// When the last conversion was put into the app, for exactly one key press (as `lastConversion`).
+    private var convertedAt: Date?
+
+    /// The least time between a conversion appearing and an Enter that sends it. Sending is the person's second
+    /// Enter, after reading the Arabic; an Enter sooner than this was pressed before the Arabic could be read: a
+    /// double tap, or a key queued while a slow conversion ran (0.8 to 2.5 s on a laptop's processor), which would
+    /// otherwise send a message nobody read. People take at least about 0.2 s just to react to a change on screen, so
+    /// 0.3 s stops only Enters that cannot follow a reading (docs/THREAT_MODEL.md, "Security tests").
+    public static let minimumReadTime: TimeInterval = 0.3
 
     public init(convert: @escaping @Sendable (String) -> String, suggester: Suggester? = nil,
-                ready: @escaping @Sendable (String) -> String? = { _ in nil }) {
+                ready: @escaping @Sendable (String) -> String? = { _ in nil },
+                now: @escaping @Sendable () -> Date = { Date() }) {
         self.convert = convert
         self.suggester = suggester
         self.ready = ready
+        self.now = now
     }
 
     public mutating func handle(_ key: Key, context: Context = Context()) -> Effect {
         // A conversion can only be undone by the very next key press.
         let previous = lastConversion
         lastConversion = nil
+        let previousAt = convertedAt
+        convertedAt = nil
         if session != nil {
             return handleSuggestion(key)
         }
@@ -293,6 +307,9 @@ public struct Composer {
             if let at { caret = at + character.count }
             return .update(marked: buffer)
         case .enter:
+            if buffer.isEmpty, previous != nil, let previousAt, now().timeIntervalSince(previousAt) < Self.minimumReadTime {
+                return .consume  // too soon to have read the conversion: not sent; the next Enter sends
+            }
             return buffer.isEmpty ? .pass : .commit(convertAndRemember(take()))
         case .convertSelection:
             if !buffer.isEmpty {
@@ -325,7 +342,7 @@ public struct Composer {
         case .arrowUp where !buffer.isEmpty:
             // Fix before sending: the Arabic of what is typed, with the last word selected, before it is committed.
             let latin = buffer
-            guard var started = startSuggesting(Conversion(latin: latin, converted: ready(latin) ?? convert(latin)))
+            guard var started = startSuggesting(Conversion(latin: latin, converted: oneLineConversion(latin)))
             else { return .consume }
             started.beforeSending = true
             buffer = ""
@@ -627,9 +644,19 @@ public struct Composer {
     /// Converts and remembers what is committed: with direction marks when it mixes Arabic and English, so ⌘Z and ↑
     /// after converting find exactly the text the app holds.
     private mutating func convertAndRemember(_ latin: String) -> String {
-        let converted = DirectionMarks.marked(ready(latin) ?? convert(latin))
+        let converted = DirectionMarks.marked(oneLineConversion(latin))
         lastConversion = Conversion(latin: latin, converted: converted)
+        convertedAt = now()  // after the conversion: a slow one counts from when its text appears
         return converted
+    }
+
+    /// The conversion of `latin` on one line. A line break inserted into a chat app can send the message, and
+    /// sending is the person's second Enter alone (docs/THREAT_MODEL.md): whatever the converter returns, its line
+    /// breaks become spaces. The engine already keeps only the model's first line; this holds for any converter.
+    private func oneLineConversion(_ latin: String) -> String {
+        let text = ready(latin) ?? convert(latin)
+        guard text.contains(where: \.isNewline) else { return text }
+        return String(text.map { $0.isNewline ? " " : $0 })
     }
 
     private mutating func take() -> String {

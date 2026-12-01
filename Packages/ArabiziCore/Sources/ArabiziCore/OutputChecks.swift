@@ -17,6 +17,14 @@ public struct OutputChecks: Equatable, Sendable {
         /// Letters of another script (Chinese, Cyrillic, Hebrew…) that were not in the input: a multilingual model
         /// slipping into another language mid-word (`الم模型`, size study 18 Nov 2026).
         case otherScript
+        /// A number the model wrote that was not typed (`500`, `٥٠٠`): typed numbers are placeholders, so any other
+        /// digit outside a typed word is invented, and in a message about money or a time it changes the meaning
+        /// (docs/THREAT_MODEL.md, "Security tests").
+        case newNumber
+        /// An invisible formatting character that was not typed: a direction override (U+202E), an isolate, a
+        /// zero-width space or joiner outside an emoji. The text would then read differently from what it holds
+        /// ("Trojan Source"). The keyboard adds its own direction marks after the engine (DirectionMarks).
+        case controlCharacter
     }
 
     /// The output may have between `minWordRatio × n − wordSlack` and `maxWordRatio × n + wordSlack` words for
@@ -52,6 +60,16 @@ public struct OutputChecks: Equatable, Sendable {
                 && !Self.isInputWord(core, allowed, keptLatin: keptLatin)
         }
         guard invented.isEmpty else { return .failure(.newLatin(invented)) }
+        guard Self.formatCharacters(in: answer).isSubset(of: Self.formatCharacters(in: input.masked)) else {
+            return .failure(.controlCharacter)
+        }
+        // Placeholders hold the typed numbers; a digit anywhere else must belong to a typed word (`mp3`, `ps5`).
+        let withoutPlaceholders = { (text: String) in Self.words(text.replacing(/⟦\d+⟧/, with: " ")).map { Token($0).core } }
+        let typedWords = Set(withoutPlaceholders(input.masked).map { $0.lowercased() })
+        let numbered = withoutPlaceholders(answer).filter { core in
+            core.unicodeScalars.contains { $0.properties.numericType == .decimal } && !typedWords.contains(core.lowercased())
+        }
+        guard numbered.isEmpty else { return .failure(.newNumber) }
         let inputWords = Self.words(input.masked).count
         let outputWords = Self.words(answer).count
         let lowest = minWordRatio * Double(inputWords) - Double(wordSlack)
@@ -84,6 +102,12 @@ public struct OutputChecks: Equatable, Sendable {
         case 0x0600...0x06FF, 0x0750...0x077F, 0x08A0...0x08FF, 0xFB50...0xFDFF, 0xFE70...0xFEFF: return false  // Arabic
         default: return true
         }
+    }
+
+    /// The invisible formatting characters (Unicode category Cf) of a text, outside emoji, whose joiners and tags
+    /// belong to the emoji.
+    static func formatCharacters(in text: String) -> Set<Unicode.Scalar> {
+        Set(text.filter { !ProtectedSpans.isEmoji($0) }.unicodeScalars.filter { $0.properties.generalCategory == .format })
     }
 
     /// The emoji of a text in order, as typed (skin tones and flags kept whole).

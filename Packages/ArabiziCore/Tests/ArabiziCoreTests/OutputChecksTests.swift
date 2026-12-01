@@ -40,6 +40,41 @@ func placeholderMistakesFail(output: String) {
     #expect(check("ana w 张伟 ra7na", "انا و 张伟 رحنا") == .success("انا و 张伟 رحنا"))  // typed: kept
 }
 
+// Security (docs/THREAT_MODEL.md, "Security tests"): an answer may not add a number or hide text.
+
+@Test(arguments: [
+    ("b3atlak l masari", "بعتلك المصاري 500"),  // an amount added
+    ("b3atlak l masari", "بعتلك المصاري ٥٠٠"),  // the same in Arabic-Indic digits
+    ("nlte2e bokra", "نلتقي بكرا الساعة 9"),  // a time added
+    ("b3atlak 100$", "بعتلك ⟦0⟧0"),  // a digit glued to the typed amount: 1000$
+])
+func aNumberThatWasNotTypedFails(input: String, output: String) {
+    #expect(check(input, output) == .failure(.newNumber))
+}
+
+@Test(arguments: [
+    ("b3atlak 100$ hala2", "بعتلك ⟦0⟧ هلق", "بعتلك 100$ هلق"),  // the typed amount, as typed
+    ("3ande ps5 jdide", "عندي ps5 جديدة", "عندي ps5 جديدة"),  // a typed word that holds a digit
+    ("nlte2e 3al 9", "نلتقي عال ⟦0⟧", "نلتقي عال 9"),
+])
+func typedNumbersPass(input: String, output: String, result: String) {
+    #expect(check(input, output) == .success(result))
+}
+
+@Test(arguments: [
+    "كيفك \u{202E}كلامك",  // right-to-left override: the rest would show reversed
+    "كي\u{200B}فك",  // zero-width space inside a word
+    "\u{2066}كيفك\u{2069}",  // an isolate
+    "كيفك\u{FEFF}",  // zero-width no-break space
+])
+func anInvisibleFormattingCharacterFails(output: String) {
+    #expect(check("kifak", output) == .failure(.controlCharacter))
+}
+
+@Test func emojiJoinersAreNotFormattingCharacters() {
+    #expect(check("ahla 👨‍👩‍👧", "اهلا 👨‍👩‍👧") == .success("اهلا 👨‍👩‍👧"))  // the family emoji is joined by U+200D
+}
+
 @Test func wrongLengthFails() {
     let long = "ana ktir ta3ban lyom w bade nem bakkir la2an bokra 3ande sh8l"  // 12 words
     #expect(check(long, "تعبان") == .failure(.wordCount(output: 1, input: 12)))

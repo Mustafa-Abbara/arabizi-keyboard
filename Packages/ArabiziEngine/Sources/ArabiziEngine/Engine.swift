@@ -117,6 +117,8 @@ public final class Engine: @unchecked Sendable {  // immutable after init; the g
         settings.contextLength = Int32(config.contextLength)
         do {
             let generator = try LlamaModel(path: path.path, settings: settings)
+            // The person's text is plain text: typing a special token cannot end the turn (THREAT_MODEL.md).
+            generator.useTemplate(PromptTemplate(prefix: model.promptPrefix, suffix: model.promptSuffix))
             // The instruction is decoded once and kept; each conversion decodes only its own text.
             // A text that continues the last one keeps what they share and checks the last answer (ADR 0037).
             if pinInstruction {
@@ -438,6 +440,8 @@ public final class Engine: @unchecked Sendable {  // immutable after init; the g
         case .wordCount(let output, let input): "check: word count \(output) for \(input) input words"
         case .emoji: "check: emoji changed"
         case .otherScript: "check: letters of another script"
+        case .newNumber: "check: a number that was not typed"
+        case .controlCharacter: "check: an invisible formatting character"
         }
     }
 
