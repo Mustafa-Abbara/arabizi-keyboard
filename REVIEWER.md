@@ -17,8 +17,8 @@ the evidence for each grading criterion is. Path A (application), EECE 503N/798S
   word is either what it wrote or in its correction list (this assumes the person spots the wrong word and picks the
   right one; completing a message that way was not measured). About 0.2 s per message on an 8 GB MacBook Air
   (median 186 ms; 783 ms on a Windows laptop's processor), with nothing leaving the computer. On the same 300
-  messages, ChatGPT's free tier scores 0.633 (0.709 ignoring hamza, which its prompt asked for) and Harfi's own rules
-  0.667, against v5's 0.907; on 30 of them Yamli scores 0.432 against v5's 0.877 (`docs/EVAL.md`, "Harfi against
+  messages, with every answer written in spelling v2.0 before scoring, ChatGPT's free tier scores 0.711 and Harfi's own
+  rules 0.759, against v5's 0.907; on 30 of them Yamli scores 0.514 against v5's 0.877 (`docs/EVAL.md`, "Harfi against
   other tools").
 - **When to trust the result:** always read the Arabic before sending; conversion never sends. A word the model wrote
   that never appears in its training is wrong 54% of the time against 6% for known words, so Harfi flags it and opens

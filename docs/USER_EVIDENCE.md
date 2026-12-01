@@ -94,7 +94,7 @@ the second pass (Harfi) had the advantage of knowing the message, and in neither
 fixed, so the times are "to a draft ready to check", not to a finished message. A matched completion test (typing,
 switching, converting, reading and fixing until the message is right, the order of the two ways alternated, failures
 counted) is still to do, and should compare with the Arabic keyboard, which the survey shows is what people use. On
-accuracy alone, the larger comparison has Yamli at 0.432 of words right on 30 messages against Harfi's 0.877 on the
+accuracy alone, the larger comparison has Yamli at 0.514 of words right on 30 messages against Harfi's 0.877 on the
 same 30 (`docs/EVAL.md`, "Harfi against other tools").
 
 Note that today's way sends each message to Yamli's server; Harfi's does not.

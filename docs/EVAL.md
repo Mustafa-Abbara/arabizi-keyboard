@@ -460,35 +460,35 @@ order (`eval/comparison/make_set.py`). Every tool got the same messages; all are
 references (`eval/comparison/score.py`). The messages and the tools' answers stay out of the repository, since 100 are
 private real chats; the full report, scores only, is `eval/results/20261201-comparison/report.md`.
 
-| Tool (300 messages) | Word accuracy [95%] | Lenient | Whole message right |
-|---|---|---|---|
-| **Harfi, model v5** | **0.907** [0.892, 0.922] | **0.907** | **58%** |
-| Harfi's rules alone (its fallback) | 0.667 [0.647, 0.687] | 0.759 | 9% |
-| ChatGPT, free tier | 0.633 [0.611, 0.654] | 0.709 | 9% |
+Every answer is scored after it is written in spelling v2.0 (ADR 0040: ا for أ/إ, plural و), as the README scores
+v4: the references follow v2.0, while ChatGPT's prompt and Yamli use the older spelling, and no tool should lose a word
+for following the convention it was given. "As written" scores the answers unchanged.
 
-| Tool (the first 30 messages only) | Word accuracy [95%] | Lenient |
+| Tool (300 messages) | Word accuracy [95%] | As written | Whole message right |
+|---|---|---|---|
+| **Harfi, model v5** | **0.907** [0.892, 0.922] | 0.907 | **58%** |
+| Harfi's rules alone (its fallback) | 0.759 [0.739, 0.780] | 0.667 | 23% |
+| ChatGPT, free tier | 0.711 [0.688, 0.735] | 0.633 | 22% |
+
+| Tool (the first 30 messages only) | Word accuracy [95%] | As written |
 |---|---|---|
-| **Harfi, model v5** | **0.877** [0.821, 0.934] | **0.877** |
-| ChatGPT, free tier | 0.610 [0.533, 0.680] | 0.722 |
-| Yamli | 0.432 [0.367, 0.507] | 0.518 |
+| **Harfi, model v5** | **0.877** [0.821, 0.934] | 0.877 |
+| ChatGPT, free tier | 0.735 [0.656, 0.809] | 0.610 |
+| Yamli | 0.514 [0.428, 0.601] | 0.432 |
 
 - **How each tool was run.** ChatGPT: the free tier on 17 Nov 2026, the 300 messages in one paste after the prompt
   in `eval/comparison/prompt.txt` (rules, the digit letters, Lebanese spellings and 8 examples), one line back per
   message; the model version was not recorded. Yamli: typed by hand by a person on 17 Nov 2026 (its terms allow no
   automated use), instructed to take its first answer and not pick among suggestions; only the first 30 messages, so
   it is compared on those 30. Harfi: the engine with the keyboard's deadline, on the Windows laptop.
-- **Lenient is the fairer column for ChatGPT.** Its prompt asked for the hamza spellings (إنو، أنا) that spelling v2.0
-  later dropped from the references, so strict scoring marks some of its words wrong for a convention it was told to
-  follow. Lenient ignores hamza, final ة/ه and ى/ي. Harfi writes spelling v2.0, so its two scores are the same.
-  Either way Harfi is ahead by about 0.2 (lenient) to 0.27 (strict).
-- The report also lists the other models tried (Qwen, Gemma). Its v4 row (0.802) is v4's own older spelling scored
-  as written; converted to spelling v2.0 first, as in the README, v4 scores 0.907.
+- **Harfi is ahead under any scoring**: by 0.20 to 0.27 over ChatGPT and by 0.36 to 0.45 over Yamli, whether the
+  answers are converted, scored as written, or scored ignoring hamza and final letters (the report's lenient column).
+- The report also lists the other models tried (Qwen, Gemma) and v4 (0.906 converted, 0.802 as written).
 - **What it does not show.** One run of each tool, on one day; ChatGPT answers vary between runs and models, and a
   paid model or a better prompt may do better. Yamli on 30 messages has a wide interval. The comparison measures the
   converted text only, not the time or the app switches each way costs (`docs/USER_EVIDENCE.md`).
-- An earlier version of `REVIEWER.md` quoted ChatGPT 0.714 and the rules 0.759, and `docs/USER_EVIDENCE.md` Yamli
-  0.514: lenient scores, or scores against earlier references, beside Harfi's strict one. The figures above replace
-  them.
+- These are the figures first reported on 19 Nov (ChatGPT 0.714, rules 0.759, Yamli 0.514), now reproducible from the
+  repository; ChatGPT's moves to 0.711 with today's references and converter.
 
 ## Error analysis: every wrong word, by cause and consequence (30 Nov 2026)
 

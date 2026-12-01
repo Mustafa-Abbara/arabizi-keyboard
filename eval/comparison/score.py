@@ -57,8 +57,13 @@ def read_workbook(path):
             print(f"read {sheet}: {len(outputs)} answers {('(' + version + ')') if version else ''}")
 
 
-def scores_for(outputs):
-    return {k["id"]: M.score_sentence(row(k), outputs.get(k["id"], "")) for k in KEY}
+def scores_for(outputs, respell=True):
+    """Each answer's scores. By default the answer is first written in spelling v2.0 (ADR 0040: ا for أ/إ, plural و),
+    as the README scores v4: the references follow v2.0, the tools were given or trained on the older spelling, and
+    no tool should lose a word for following the convention it was told. `respell=False` scores it as written."""
+    from arabizi_eval.spelling_v2 import Converter
+    convert = Converter().text if respell else (lambda s: s)
+    return {k["id"]: M.score_sentence(row(k), convert(outputs.get(k["id"], ""))) for k in KEY}
 
 
 def acc(scores):
@@ -81,11 +86,12 @@ def report(path=None):
     full = [t for t in order if t not in few]
     lines = ["# Harfi against other tools", "",
              f"{len(KEY)} messages (comparison_key.jsonl), every tool given the same ones. Word accuracy is the share "
-             "of words exactly right; lenient ignores hamza, final ة/ه and ى/ي. A message a tool left empty counts as "
-             "all wrong. [95% interval] by bootstrap over messages.", "",
-             "| Tool | Answered | Word acc. [95%] | Lenient | Whole message right | CER | English kept (F1) "
-             "| Numbers kept | MSA words | Invented |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "of words exactly right after the answer is written in spelling v2.0 (as the README scores v4); 'as "
+             "written' scores the answer unchanged; lenient also ignores hamza, final ة/ه and ى/ي. A message a tool "
+             "left empty counts as all wrong. [95% interval] by bootstrap over messages.", "",
+             "| Tool | Answered | Word acc. [95%] | As written | Lenient | Whole message right | CER "
+             "| English kept (F1) | Numbers kept | MSA words | Invented |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     by_slice = {}
     for tool in full:
         sc = scores_for(tools[tool])
@@ -94,8 +100,9 @@ def report(path=None):
         lo, hi = interval(listed)
         f = lambda v: "–" if v is None else f"{v:.3f}"  # noqa: E731
         p = lambda v: "–" if v is None else f"{v:.0%}"  # noqa: E731
+        written = acc([s for s in scores_for(tools[tool], respell=False).values()])
         lines.append(f"| {tool} | {len(tools[tool])}/{len(KEY)} | **{f(a['word_accuracy'])}** [{lo:.3f}, {hi:.3f}] | "
-                     f"{f(a['word_accuracy_lenient'])} | {p(a['exact_match'])} | {f(a['cer'])} | "
+                     f"{written:.3f} | {f(a['word_accuracy_lenient'])} | {p(a['exact_match'])} | {f(a['cer'])} | "
                      f"{f(a['keep_latin_f1'])} | "
                      f"{p(a['number_preservation'])} | {p(a['msa_rewrite_rate'])} | {p(a['hallucination_rate'])} |")
         groups = defaultdict(list)
@@ -114,13 +121,15 @@ def report(path=None):
         ids = set(tools[few[0]])
         part = [k for k in KEY if k["id"] in ids]
         lines += ["", f"## On the {len(part)} messages {few[0]} was given", "",
-                  "| Tool | Word acc. [95%] | Lenient |", "|---|---|---|"]
+                  "| Tool | Word acc. [95%] | As written | Lenient |", "|---|---|---|---|"]
         for tool in order:
             sc = scores_for(tools[tool])
             listed = [sc[k["id"]] for k in part]
             a = M.aggregate(listed)
             lo, hi = interval(listed)
-            lines.append(f"| {tool} | **{a['word_accuracy']:.3f}** [{lo:.3f}, {hi:.3f}] | "
+            as_is = scores_for(tools[tool], respell=False)
+            written = acc([as_is[k["id"]] for k in part])
+            lines.append(f"| {tool} | **{a['word_accuracy']:.3f}** [{lo:.3f}, {hi:.3f}] | {written:.3f} | "
                          f"{a['word_accuracy_lenient']:.3f} |")
     out = Path(path) if path else HERE / "report.md"
     out.parent.mkdir(parents=True, exist_ok=True)
