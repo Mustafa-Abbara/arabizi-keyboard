@@ -39,7 +39,30 @@ answer.
 | 5. Would you send a message converted for you if you could read it before sending? | Yes / only after checking / no |
 | 6. Would you mind if what you type went to an online service to be converted? | Yes / no / depends |
 
-Results: *(to fill in: number asked, the count for each answer, the date)*
+**Results, 30 Nov 2026:** 15 people who text in Lebanese, reached by Moustafa over WhatsApp (his contacts: not a
+random sample; not counting Moustafa or Mohammad), answering before seeing Harfi.
+
+| Question | Answers |
+|---|---|
+| 1. Usually type | Arabizi 4, Arabic letters 3, both 8 |
+| 2. Need Arabic script | daily 2, weekly 3, monthly 4, rarely 4, never 2 (9 at least monthly) |
+| 3. When they need it | Arabic keyboard 9, a site such as Yamli 0, ChatGPT or similar 1, avoid it or send Arabizi anyway 5 |
+| 4. Speed on the Arabic keyboard | much slower 2, slower 8, about the same 5, faster 0 |
+| 5. Would use a converter they read before sending | yes 4, only after checking 6, no 5 |
+| 6. Mind text going to an online service | yes 2, no 4, depends 9 |
+
+What it says, including what goes against the project's assumptions:
+
+- **Today's workflow is mostly the Arabic keyboard, not Yamli.** Nobody uses a transliteration site; 9 of 15 switch to
+  the Arabic keyboard, and 10 of 15 are slower on it than in Arabizi; 5 of 15 avoid Arabic script or send Arabizi
+  anyway. The timed comparison above (Yamli) measures a tool few people use; the common cost is a slower keyboard, or
+  not writing Arabic at all.
+- **The need is real but not everyone's.** 9 of 15 need Arabic script at least monthly. Of those 9, 3 would use a
+  converter, 3 only after checking its output, and 3 would not.
+- **Privacy matters.** 11 of 15 would mind, or it depends, if what they type went to an online service, which is why
+  Harfi runs on the computer.
+- **Limits.** 15 people from one person's contacts, self-reported; it shows who the users are and what they do now, not
+  how many Lebanese people would use Harfi.
 
 ## Today's workflow, timed (to fill in: Moustafa)
 
@@ -49,8 +72,26 @@ each, time two ways, from the moment the Arabizi is typed until the Arabic is in
 1. **Today:** copy, open Yamli in a browser, paste, accept or fix each word, copy, go back, paste.
 2. **Harfi:** press Enter, read, fix a word with ↑ if needed.
 
-| Message (words) | Today: seconds | Today: app switches | Today: words wrong | Harfi: seconds | Harfi: words wrong |
+**Done 30 Nov 2026 by Moustafa**, on three messages from the public dev set (so the references are known), timed with a
+stopwatch from "typed" to "ready to send", Yamli first for each message. The final texts were scored against the
+`testset-v1.3` references (`metrics.score_sentence`).
+
+| Message (words) | Today: seconds | Today: app switches | Today: words right | Harfi: seconds | Harfi: words right |
 |---|---|---|---|---|---|
-| *(to fill in)* | | | | | |
+| `eh sa7, bas mnee7 n3rf` (5) | 14 | 2 | 4 of 5 | 4 | 5 of 5 |
+| `el payslip tb3 hal shhr na2es 50$ w el mo7eseb 3emel 7alo msh sheyfne` (11) | 23 | 2 | 5 of 11 | 10 | 10 of 11 |
+| `el shaleh bleyle 250$, eza mn2ssma 3a 6 bttl3 mne7a` (9) | 18 | 2 | 3 of 9 | 7 | 6 of 9 |
+| **Total** | **55** | **6** | **12 of 25 (48%)** | **21** | **21 of 25 (84%)** |
+
+Today's way took 2.6 times as long, switched apps twice per message, sent each message to Yamli's server, and got
+half the words wrong: Yamli converts word by word, so it turned the English word into Arabic letters (`payslip` →
+البيسلب), kept `hal shhr` as two words with the wrong meaning (هل شهر, "is month?" for "this month") and misread
+the chalet (الشلح). Harfi kept the English word and the
+amounts and got most words right; its misses were the rare word `shaleh` (chalet) and `bleyle` (per night).
+
+**Limits.** Three messages, one person, who wrote these messages and built Harfi; Yamli was done first for each, so
+the second pass (Harfi) had the advantage of knowing the message, and in neither way were the remaining wrong words
+fixed, so the times are "to a draft ready to check". The accuracy gap matches the larger, automatic comparison on
+300 messages (Harfi 0.907, Yamli 0.514 on its 30; EVAL.md), which this small timing does not replace.
 
 Note that today's way sends each message to Yamli's server; Harfi's does not.

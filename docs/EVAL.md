@@ -470,8 +470,34 @@ mistakes that change the meaning: تحطو for تحطوه drops "it", بموت f
 Arabic one letter is often a pronoun, a person or a different word (ل "to" against لا "no"). One is a real reference
 fault: `profilo` typed, `profile` in the reference, which corrected the writer's English. The labelled sheet is
 `eval/results/20261130-205252-error-analysis/errors.csv` (`label` column: model: meaning changed, model: spelling
-only, reference wrong, both acceptable, pipeline); `--labelled` counts it. *The final counts by cause and
-consequence go here once the sheet is labelled.*
+only, reference wrong, both acceptable, pipeline); `--labelled` counts it.
+
+**The labels** (drafted by Claude with a reason for each, then checked by Moustafa; 266 wrong words):
+
+| Label | Wrong words | Share |
+|---|---|---|
+| Model: meaning changed (a different word, person, tense or pronoun, or not a word) | 141 | 53% |
+| Model: spelling only (the same word misspelled, or an English word not kept in Latin) | 54 | 20% |
+| Both acceptable (two valid spellings; the reference allowed only one) | 50 | 19% |
+| Reference wrong (the reference corrected what the writer typed) | 16 | 6% |
+| Not a real error (words compared out of line after the model joined two words) | 5 | 2% |
+
+So 73% of what dev scored as wrong words are the model's mistakes, and a quarter were scoring artifacts. The records
+separate the causes: 66 were data faults (the reference), 195 the model's, none the pipeline's.
+
+**Fixed and rerun.** The 16 references now follow the typing and the 50 second spellings are accepted variants
+(`testset-v1.3`, `others-v1.4`, dev only; DATA.md, freeze log). v5's answers are identical before and after (304 of
+304); only the scoring changed:
+
+| Dev set | Word accuracy before | after | Exactly right messages before | after | Wrong words before | after |
+|---|---|---|---|---|---|---|
+| Frozen dev (104) | 0.870 | 0.886 | 51.9% | 57.7% | 87 | 76 |
+| Others dev (200) | 0.859 | 0.884 | 29.0% | 39.5% | 310 | 255 |
+
+**What remains, by consequence.** Of the 2,380 words of the messages that line up, 141 (5.9%) are wrong in a way
+that changes the meaning and 54 (2.3%) are misspelled with the meaning intact. The meaning-changing ones are the
+target: reading them (not counted), many are rare words, names and verb forms (person, tense, an object pronoun), which the ↑ list and more data from new writers address (report section 10). Scores on earlier dev
+versions are not comparable with these; the test sets are unchanged.
 
 ## Accuracy differs by writer group more than the intervals say (30 Nov 2026)
 
