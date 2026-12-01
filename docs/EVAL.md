@@ -452,6 +452,44 @@ that line up (8,321 words, 495 wrong):
 - **What the rest needs.** The ↑ list already starts on the least sure word and fixes most wrong words with one pick
   (README); the words no flag finds are mostly the model being confidently wrong about a rare word, which only more
   data from new writers fixes (report section 10).
+## Harfi against other tools (17–19 Nov 2026, rescored 1 Dec 2026)
+
+300 messages drawn at random (seed 20261117) from every set Harfi is measured on: 50 frozen test, 50 others test, 100
+real chats by new writers (60 SenZi, 25 and 15 from two WhatsApp writers) and 100 held-out synthetic, mixed in one
+order (`eval/comparison/make_set.py`). Every tool got the same messages; all are scored with today's metrics and
+references (`eval/comparison/score.py`). The messages and the tools' answers stay out of the repository, since 100 are
+private real chats; the full report, scores only, is `eval/results/20261201-comparison/report.md`.
+
+Every answer is scored after it is written in spelling v2.0 (ADR 0040: ا for أ/إ, plural و), as the README scores
+v4: the references follow v2.0, while ChatGPT's prompt and Yamli use the older spelling, and no tool should lose a word
+for following the convention it was given. "As written" scores the answers unchanged.
+
+| Tool (300 messages) | Word accuracy [95%] | As written | Whole message right |
+|---|---|---|---|
+| **Harfi, model v5** | **0.907** [0.892, 0.922] | 0.907 | **58%** |
+| Harfi's rules alone (its fallback) | 0.759 [0.739, 0.780] | 0.667 | 23% |
+| ChatGPT, free tier | 0.711 [0.688, 0.735] | 0.633 | 22% |
+
+| Tool (the first 30 messages only) | Word accuracy [95%] | As written |
+|---|---|---|
+| **Harfi, model v5** | **0.877** [0.821, 0.934] | 0.877 |
+| ChatGPT, free tier | 0.735 [0.656, 0.809] | 0.610 |
+| Yamli | 0.514 [0.428, 0.601] | 0.432 |
+
+- **How each tool was run.** ChatGPT: the free tier on 17 Nov 2026, the 300 messages in one paste after the prompt
+  in `eval/comparison/prompt.txt` (rules, the digit letters, Lebanese spellings and 8 examples), one line back per
+  message; the model version was not recorded. Yamli: typed by hand by a person on 17 Nov 2026 (its terms allow no
+  automated use), instructed to take its first answer and not pick among suggestions; only the first 30 messages, so
+  it is compared on those 30. Harfi: the engine with the keyboard's deadline, on the Windows laptop.
+- **Harfi is ahead under any scoring**: by 0.20 to 0.27 over ChatGPT and by 0.36 to 0.45 over Yamli, whether the
+  answers are converted, scored as written, or scored ignoring hamza and final letters (the report's lenient column).
+- The report also lists the other models tried (Qwen, Gemma) and v4 (0.906 converted, 0.802 as written).
+- **What it does not show.** One run of each tool, on one day; ChatGPT answers vary between runs and models, and a
+  paid model or a better prompt may do better. Yamli on 30 messages has a wide interval. The comparison measures the
+  converted text only, not the time or the app switches each way costs (`docs/USER_EVIDENCE.md`).
+- These are the figures first reported on 19 Nov (ChatGPT 0.714, rules 0.759, Yamli 0.514), now reproducible from the
+  repository; ChatGPT's moves to 0.711 with today's references and converter.
+
 ## Error analysis: every wrong word, by cause and consequence (30 Nov 2026)
 
 `python -m arabizi_eval.error_analysis` lists every wrong word of v5 on both dev sets (10 s deadline; the 260
@@ -513,9 +551,10 @@ writer groups, and v5 (10 s deadline) differs between them by more than the pool
 | WhatsApp writer 1 | 36 | 0.926 [0.884, 0.961] | 63.9% |
 | All, sentence bootstrap | 1,642 | 0.925 [0.919, 0.932] | 70.3% |
 
-The groups span 0.034, about six times the pooled interval's half-width. So a new writer should expect roughly
-0.89 to 0.93, not 0.919 to 0.932. Recording a writer id on each held-out sentence would allow a proper interval over
-writers; with three groups, a bootstrap over them would mean little.
+The groups span 0.034 (0.896 to 0.930), about six times the pooled interval's half-width, so the pooled interval
+(0.919 to 0.932) understates how much one writer can differ from the average. Three groups cannot give a range for new
+writers in general: a new writer may well fall outside 0.896–0.930. Recording a writer id on each held-out sentence
+would allow a proper interval over writers; with three groups, a bootstrap over them would mean little.
 ## The deadline as the limiting condition (30 Nov 2026)
 
 The keyboard gives the model 1.5 s (+120 ms per word over 8, at most 3 s), then answers with the rules. On a

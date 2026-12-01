@@ -54,15 +54,43 @@ private func type(_ text: String, into composer: inout Composer) {
     #expect(c.handle(.enter) == .pass)
 }
 
-@Test func onlyTheKeyRightAfterAConversionIsTimed() {
+/// Every Enter inside the reading window is held back, not only the first: holding Enter, or pressing it three times
+/// while a slow conversion runs, would otherwise send on the third (found by Omar's review, 1 Dec 2026).
+@Test(arguments: [0.0, 0.05, 0.1, 0.299])
+func everyEnterInsideTheWindowIsHeldBack(at seconds: Double) {
+    let clock = TestClock()
+    var c = Composer(convert: { "<" + $0 + ">" }, now: clock.now)
+    type("shu 3am", into: &c)
+    #expect(c.handle(.enter) == .commit("<shu 3am>"))
+    #expect(c.handle(.enter) == .consume)  // queued, at once
+    #expect(c.handle(.enter) == .consume)  // the third press too
+    clock.advance(seconds)
+    #expect(c.handle(.enter) == .consume)  // key repeat, still inside the window
+    clock.advance(Composer.minimumReadTime - seconds)
+    #expect(c.handle(.enter) == .pass)  // at the boundary: one deliberate send
+    #expect(c.handle(.enter) == .pass)  // the composer adds nothing after it; the app decides
+}
+
+@Test func theWindowIsTimedNotCountedInKeys() {
     let clock = TestClock()
     var c = Composer(convert: { "<" + $0 + ">" }, now: clock.now)
     _ = c.handle(.enter)  // nothing typed: no conversion, the app's own Enter
     #expect(c.handle(.enter) == .pass)  // never held back
     type("kifak", into: &c)
     _ = c.handle(.enter)
-    _ = c.handle(.other)  // something else happened in between
+    _ = c.handle(.other)  // another key inside the window does not end it
+    #expect(c.handle(.enter) == .consume)
+    clock.advance(Composer.minimumReadTime)
     #expect(c.handle(.enter) == .pass)
+}
+
+@Test func typingAgainStartsANewMessageAtOnce() {
+    let clock = TestClock()
+    var c = Composer(convert: { "<" + $0 + ">" }, now: clock.now)
+    type("kifak", into: &c)
+    _ = c.handle(.enter)
+    type("ya", into: &c)  // a new message inside the window: Enter converts it as usual
+    #expect(c.handle(.enter) == .commit("<ya>"))
 }
 
 @Test func enterConvertsWithoutSendingThenSecondEnterSends() {

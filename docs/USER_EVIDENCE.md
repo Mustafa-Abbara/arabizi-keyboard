@@ -91,7 +91,10 @@ amounts and got most words right; its misses were the rare word `shaleh` (chalet
 
 **Limits.** Three messages, one person, who wrote these messages and built Harfi; Yamli was done first for each, so
 the second pass (Harfi) had the advantage of knowing the message, and in neither way were the remaining wrong words
-fixed, so the times are "to a draft ready to check". The accuracy gap matches the larger, automatic comparison on
-300 messages (Harfi 0.907, Yamli 0.514 on its 30; EVAL.md), which this small timing does not replace.
+fixed, so the times are "to a draft ready to check", not to a finished message. A matched completion test (typing,
+switching, converting, reading and fixing until the message is right, the order of the two ways alternated, failures
+counted) is still to do, and should compare with the Arabic keyboard, which the survey shows is what people use. On
+accuracy alone, the larger comparison has Yamli at 0.514 of words right on 30 messages against Harfi's 0.877 on the
+same 30 (`docs/EVAL.md`, "Harfi against other tools").
 
 Note that today's way sends each message to Yamli's server; Harfi's does not.
