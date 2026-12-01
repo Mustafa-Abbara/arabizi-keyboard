@@ -564,22 +564,22 @@ random (seed 2026) from the run used for the acceptance test, without seeing the
 check 2). Each answer: 1 right as it stands, 2 right in another valid spelling, 3 wrong. The sheet and its key stay
 in `eval/results/private/` (real chats); the comparison is `python -m arabizi_eval.independent_check score`.
 
-He marked 88 right as they stand, 7 right in another spelling and 5 wrong. Seven of the answers he marked 2 also name
-a word in the "wrong words" column, some of which are not valid spellings, so both readings are reported:
+He judged 89 right as they stand and 11 wrong (none in "another valid spelling"). His first sheet had marked seven
+lines 2 while naming a wrong word in them; his corrected sheet makes six of them wrong, each with the word it should
+have been, and one right. Against exact match with the reference:
 
-| Reading | Judged right | Exact match with the reference | Agreement | Cohen's kappa | Judged right, scored wrong | Judged wrong, scored right |
-|---|---|---|---|---|---|---|
-| As marked (1 or 2) | 95 | 70 | 0.75 | 0.22 | 25 | **0** |
-| Strict (a 2 that names a wrong word counts as wrong) | 88 | 70 | 0.82 | 0.48 | 18 | **0** |
+| Judged right | Exact match with the reference | Agreement | Cohen's kappa | Judged right, scored wrong | Judged wrong, scored right |
+|---|---|---|---|---|---|
+| 89 | 70 | 0.81 | 0.45 | 19 | **0** |
 
 - **The automatic scoring never calls a wrong answer right.** Every message he judged wrong was also scored wrong, in
-  both readings. All the disagreement runs one way: 18 to 25 answers that a reader would send are marked wrong by exact
-  match, because the reference allows one spelling of a word that has several, or differs in a letter that does not
+  his corrected sheet as in his first. All the disagreement runs one way: 19 answers that a reader would send are
+  marked wrong by exact match, because the reference allows one spelling of a word that has several, or differs in a letter that does not
   change the meaning. Exact match therefore understates how often the answer is usable; the word accuracy and
   exact-match figures in this file are lower bounds, not overstatements.
 - **Kappa is low for that reason, not because the two disagree at random:** kappa penalises a one-sided difference in
-  how often each says "right" (88–95 against 70). The useful reading is the zero in the last column.
-- **Limits.** One judge, 100 messages, one reading of his sheet's seven ambiguous lines until he confirms them.
+  how often each says "right" (89 against 70). The useful reading is the zero in the last column.
+- **Limits.** One judge and 100 messages; 89% of whole messages right is a sample estimate (about ±6 points).
 
 
 ## Accuracy differs by writer group more than the intervals say (30 Nov 2026)
