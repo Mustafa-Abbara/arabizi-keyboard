@@ -62,7 +62,9 @@ The same rule holds: a failure never stops typing. On Windows the model runs in 
 | Engine still loading the model | Arabic from the rules; the preview shows the model's Arabic once it is ready, and the rules' answers are not kept for Enter | `withoutAModelTheRulesAnswer`; the not-kept rule: **manual** (same check as above) |
 | Model too slow for the message's deadline | Arabic from the rules for that message | as on the Mac (`badAnswersGiveTheRules`); measured on 1,401 unseen sentences: 27 timeouts (1.9%) |
 | Model file missing or damaged | Arabic from the rules; `status.ps1` says "model unavailable" with the reason; `install.ps1` downloads the model again and checks each part | `aModelFileWithTheWrongHashIsNotUsed`, `withoutAModelTheRulesAnswer`; the installer's check: **manual** |
-| Engine crashes, or does not answer in time | The keyboard's own rules after the deadline plus 0.5 s; it starts the engine again (at most every 15 s) | **manual**: kill `harfi-engine` while typing |
+| Engine crashes, or does not answer in time | The keyboard's own rules after the deadline plus 0.5 s; it starts the engine again (at most every 15 s) | `anEngineThatDiesMidRequestGivesTheRulesAtOnce` (seen at once, not after the deadline), `aSilentEngineIsGivenUpAfterTheDeadline` (HarfiCoreCTests/EngineClientTests: a stand-in engine on the real pipe); **manual**: kill `harfi-engine` while typing |
+| Engine replies with something that is not an answer (garbage, half a line, an empty line) | Never taken for an answer: the keyboard's own rules | `aMalformedReplyIsNeverTakenForAnAnswer`, `halfAReplyAndAHangUpGivesTheRules` |
+| A conversion made ahead for the preview no longer matches the text, or was a rule fallback | Enter uses a ready conversion only for exactly its text, and never keeps a fallback: it asks the engine again | `aPreviewIsUsedOnlyForTheTextItWasMadeFor`, `aRuleFallbackIsNeverKeptForEnter` |
 | Another account on the PC takes the engine's pipe name | Arabic from the rules; nothing is sent to that process (the keyboard checks the server is this account's engine) | **manual**: the identity check in `EngineClient.isOurEngine`; no test can create a second account in CI |
 | Engine started from an app running as administrator | Nothing different: the pipe is open to the account's own normal apps too | **manual**: pipe access is granted to the account's SID (`harfi-engine` `makePipe`) |
 | Engine cannot open its pipe for another reason | Arabic from the rules; `engine.log` names the error | **manual** |
@@ -101,8 +103,16 @@ The same rule holds: a failure never stops typing. On Windows the model runs in 
 | 22 Nov 2026 | Windows laptop, 0.5.1 | Store app (app container) | Pass: `icacls %LOCALAPPDATA%\Harfi\words` lists only `NT AUTHORITY\SYSTEM` and the account |
 | 22 Nov 2026 | Windows laptop, 0.5.1 | An app still holds an older build | `status.ps1` runs and reports the installed build (2026-11-20) and the engine's state; no app had Harfi loaded at the time, so the "OLDER" mark was not exercised |
 | 22 Nov 2026 | Windows laptop | Installer closed while installing; output kept open | Pass with stand-in scripts (rows above) |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Engine not running | Pass: with `harfi-engine` stopped, Enter gave the rules' Arabic at once, Notepad did not freeze, and a message about 5 s later got the model's Arabic (the engine had restarted) |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Engine crashes (killed during a conversion) | Pass: `harfi-engine` killed just as Enter was pressed on a 14-word message; Arabic appeared within about 2 to 3 s, inserted once, nothing sent or frozen |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Engine still loading the model | Pass: a message sent before the engine was back got the rules' Arabic; the next one, seconds later, the model's (the rules' answer was not reused) |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | The app ends the composition | Pass: `kifak shu` stayed as Latin after a click elsewhere; the next word started fresh |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Switching keyboards while typing | Pass: Win+Space while typing left the Latin as typed; nothing froze |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Engine started from an app running as administrator | Pass: Notepad run as administrator converted the same as normal Notepad |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | App reports no text position | Pass: in the Run box and Windows Terminal the preview and the list sat near the caret; typing worked |
+| 1 Dec 2026 | Windows laptop, 0.5.3 (Moustafa) | Keyboard files in use by open apps | Pass: `Harfi-Setup.exe` installed with Notepad and a browser open and using Harfi |
 
-Still by hand and not yet dated: on Windows, the engine killed or not running while typing, a model download that drops, keyboard files in use, an app with no text position, ending the composition, switching keyboards while typing, and the pipe rows (another account, an administrator app, a pipe error). On the Mac: the rows in `MAC_HANDOFF.md` §5b.
+Still by hand and not yet dated: on Windows, a model download that drops (the installer's resume is checked part by part), and two pipe rows that need a second account or a broken pipe (another account taking the pipe name, a pipe error). On the Mac: the rows in `MAC_HANDOFF.md` §5b.
 
 ## Gaps to close for the P7 gate
 
