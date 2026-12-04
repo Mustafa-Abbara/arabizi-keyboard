@@ -468,6 +468,7 @@ for following the convention it was given. "As written" scores the answers uncha
 |---|---|---|---|
 | **Harfi, model v5** | **0.907** [0.892, 0.922] | 0.907 | **58%** |
 | Harfi's rules alone (its fallback) | 0.759 [0.739, 0.780] | 0.667 | 23% |
+| Letter rules only, no word dictionary | 0.480 [0.458, 0.502] | 0.480 | 2% |
 | ChatGPT, free tier | 0.711 [0.688, 0.735] | 0.633 | 22% |
 
 | Tool (the first 30 messages only) | Word accuracy [95%] | As written |
@@ -481,6 +482,9 @@ for following the convention it was given. "As written" scores the answers uncha
   message; the model version was not recorded. Yamli: typed by hand by a person on 17 Nov 2026 (its terms allow no
   automated use), instructed to take its first answer and not pick among suggestions; only the first 30 messages, so
   it is compared on those 30. Harfi: the engine with the keyboard's deadline, on the Windows laptop.
+- **Letter rules only** is the first baseline we built: the same rules with the word dictionary and the list of words
+  kept in Latin removed, so every word goes letter by letter (`score.py letters`). It shows how much the dictionary,
+  and then the model, add: 0.48, 0.76, 0.91.
 - **Harfi is ahead under any scoring**: by 0.20 to 0.27 over ChatGPT and by 0.36 to 0.45 over Yamli, whether the
   answers are converted, scored as written, or scored ignoring hamza and final letters (the report's lenient column).
 - The report also lists the other models tried (Qwen, Gemma) and v4 (0.906 converted, 0.802 as written).

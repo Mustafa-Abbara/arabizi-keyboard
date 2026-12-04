@@ -4,6 +4,7 @@
   uv run --project eval --with openpyxl python eval/comparison/score.py harfi            # Harfi v4 + rules, saved
   uv run --project eval --with openpyxl python eval/comparison/score.py <filled.xlsx>    # + every filled tool sheet
   uv run --project eval --with openpyxl python eval/comparison/score.py model <id> <label>
+  uv run --project eval --with openpyxl python eval/comparison/score.py letters          # rules without dictionary
 
 The set (make_set.py) and each tool's answers stay in build/comparison/, out of git: 100 of the 300 messages are
 private real chats. Only the report, which holds scores and no text, is committed: --report <path> (default
@@ -148,6 +149,15 @@ def run_model(model_id, label):
     print("saved", label, system.describe.get("outcomes"))
 
 
+def run_letters():
+    """The rules with no word dictionary (and so no list of words kept in Latin): letter rules and clitics only."""
+    from arabizi_eval.b0 import RuleConverter
+    rules = RuleConverter(lexicon={"words": {}, "keep_latin": [], "built_from": {}})
+    outputs = {k["id"]: rules.convert(k["arabizi"]) for k in KEY}
+    (OUT / "Letter rules (no dictionary).json").write_text(json.dumps(outputs, ensure_ascii=False, indent=0), "utf-8")
+    print("saved Letter rules (no dictionary)")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     args = sys.argv[1:]
@@ -159,6 +169,8 @@ if __name__ == "__main__":
     arg = args[0] if args else ""
     if arg == "harfi":
         run_harfi()
+    elif arg == "letters":
+        run_letters()
     elif arg == "model":  # score.py model <model id> <label>
         run_model(args[1], args[2])
     elif arg:
