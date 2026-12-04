@@ -3,7 +3,7 @@
 Harfi is a keyboard for macOS and Windows. You type a message in Lebanese Arabizi, press Enter, and the whole
 message becomes Lebanese Arabic script in place; a second Enter sends it. A fine-tuned 1B model runs on the user's
 own computer, inside a workflow of deterministic checks that falls back to rules whenever the model is slow or wrong.
-The technical report is [docs/REPORT.pdf](docs/REPORT.pdf); the presentation slides are [docs/presentation/Harfi_presentation.pdf](docs/presentation/Harfi_presentation.pdf). This page gives one representative case, one difficult case, the commands that reproduce the main result, and where
+The technical report is [docs/REPORT.pdf](docs/REPORT.pdf). This page gives one representative case, one difficult case, the commands that reproduce the main result, and where
 the evidence for each grading criterion is. Path A (application), EECE 503P, Fall 2026.
 
 ## Who needs it, and the claim
@@ -77,10 +77,6 @@ Fallbacks went from 1 to 0 on each set. The full account: `docs/OBSERVABILITY.md
 ## Reproduce the main result
 
 Full setup, including Windows build notes: `README.md`, "Reproduce the results". Clone into a short folder on Windows.
-
-**Short of time?** Step 1 needs only Python and takes about a minute. Step 2 downloads 808 MB (minutes on a fast line,
-over an hour on a slow one), so start it first and read on while it runs. Without the model, `evalrun score
-eval/results/<run>/predictions.jsonl --split dev` rescores any committed run, the model's included.
 
 | Step | Command | Expected |
 |---|---|---|
