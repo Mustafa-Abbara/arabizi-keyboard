@@ -120,7 +120,23 @@ Each run writes its answers and scores to `eval/results/`. The test sets need `-
 
 ## Team
 
-Built by **Moustafa Abbara** (all stages; see [ADR 0011](docs/decisions/0011-solo-build.md)).
+Built by **Moustafa Abbara** (all stages; see [ADR 0011](docs/decisions/0011-solo-build.md)). Omar Al Itani and Mohammad Al Masri took part in the planning and setup (S0).
+
+**Omar Al Itani** contributed to:
+
+- **Review (1 Dec 2026):** found two bugs, fixed in #127: a repeated Enter during a slow conversion could send text nobody had read, and an answer carrying another request's id could be taken for the current one.
+- **Submission:** grading review, submission materials and a poster build script (branch `docs/harfi-grading-submission`, not merged).
+
+**Mohammad Al Masri** contributed to:
+
+- **Base-model baseline (B1):** wrote the first version (`eval/src/arabizi_eval/b1.py`, [ADR 0011](docs/decisions/0011-solo-build.md), amendment). It showed that off-the-shelf models cannot convert Lebanese Arabizi (best word accuracy 0.169, against 0.547 for the rules; [EVAL.md](docs/EVAL.md), "B1"): the evidence that the model had to be fine-tuned.
+- **Base-model comparison:** trained Qwen3-1.7B with the same data and recipe as the shipped Llama 3.2 1B model (v5) (branch `feat/qwen3-1.7b-v1`, not merged).
+- **Data:** gathered training and test pairs from two sources: AI-generated Arabizi–Arabic pairs and exported real chats.
+- **Testing:** tested the keyboard hands-on, focused on word correction after conversion: found bugs in fixing converted words and suggested improvements to how a wrong word is corrected through the ↑ suggestion list ([ADR 0036](docs/decisions/0036-candidate-list-v2.md)); co-decider of the Windows port proposal ([ADR 0032](docs/decisions/0032-windows-port.md)).
+- **Independent checks (1 Dec 2026):** reran the main results from a fresh clone on his Windows laptop, and checked 100 of the model's answers to fresh real chats by hand, without seeing the references ([INDEPENDENT_CHECKS.md](docs/INDEPENDENT_CHECKS.md); [EVAL.md](docs/EVAL.md), "Independent check").
+
+The three share the copyright ([LICENSE](LICENSE)).
+
 ## Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
